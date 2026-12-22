@@ -71,8 +71,13 @@
   V8.totals = function () {
     var all = S.cart.map(function (c) { return { c: c, l: V8.lineFor(c) }; }).filter(function (x) { return x.l; });
     var sub = all.reduce(function (a, x) { return a + x.l.price * x.c.qty; }, 0);
-    var bl = all.filter(function (x) { return x.c.b; }), rest = all.filter(function (x) { return !x.c.b; });
+    var bl = all.filter(function (x) { return x.c.b; }), rest = all.filter(function (x) { return !x.c.b && !x.c.pk; });
     var pr = pairOff(rest), lines = [];
+    all.filter(function (x) { return x.c.pk && x.c.pd; }).forEach(function (x) {
+      var need = V8.packIds(x.c.id, x.c.pk), n = x.c.qty;
+      need.forEach(function (id) { var m = all.filter(function (y) { return y.c.id === id && y.c.pk === x.c.pk; }).reduce(function (a, y) { return a + y.c.qty; }, 0); n = Math.min(n, m); });
+      if (n > 0) lines.push([(x.c.pk === "c" ? "Complete" : "Essential") + " bundle · " + x.l.p.name, Math.round(x.c.pd * n * 100) / 100]);
+    });
     if (pr.disc) lines.push(["Nursery set · 15% off", pr.disc]);
     var bq = bl.length ? V8.bundleQuote(bl.map(function (x) { return { price: x.l.price, type: x.l.p.type, qty: x.c.qty }; })) : null;
     if (bq && bq.disc) lines.push(["Bundle & Save · " + bq.n + " pieces", bq.disc]);
@@ -80,11 +85,22 @@
     return { sub: sub, disc: disc, lines: lines, pairs: pr.pairs + (bq ? bq.pairs : 0), bundle: bq, total: sub - disc, count: V8.cartCount() };
   };
   V8.discRows = function (t) { return t.lines.map(function (d) { return '<div class="sum-row" style="color:var(--orange-ink);font-weight:700"><span>' + esc(d[0]) + "</span><span>−" + money(d[1]) + "</span></div>"; }).join(""); };
+  // product-page bundles for a crib: Essential = crib + toddler rail, Complete = + Newton mattress; both come with a free organic sheet
+  V8.packIds = function (cribId, tier) { var k = cribId === "jolly" ? "kit-jolly" : "kit"; return tier === "c" ? [k, "newton", "sheet-organic"] : tier === "e" ? [k, "sheet-organic"] : []; };
+  V8.PACK_OFF = { e: 0.10, c: 0.12 }; // placeholder rates until dadada confirms
+  V8.packQuote = function (crib, f, tier) {
+    var cp = (crib.finishes[f] || crib.finishes[0]).price, ids = V8.packIds(crib.id, tier), was = cp, gift = 0;
+    ids.forEach(function (id) { var x = P[id]; if (!x) return; var pr = x.type === "kit" ? (crib.kit || x.finishes[0].price) : x.finishes[0].price; if (id === "sheet-organic") gift = pr; else was += pr; });
+    if (!tier) return { price: cp, was: cp, save: 0, gift: 0 };
+    var price = Math.round(was * (1 - V8.PACK_OFF[tier]) / 10) * 10 - 1;
+    return { price: price, was: was, gift: gift, save: Math.round((was + gift - price) * 100) / 100 };
+  };
   V8.add = function (id, f, qty, opts) {
     f = f || 0; qty = qty || 1;
     var b = opts && opts.bundle ? 1 : 0;
-    var ex = S.cart.find(function (c) { return c.id === id && c.f === f && (c.b || 0) === b; });
-    if (ex) ex.qty = Math.min(9, ex.qty + qty); else S.cart.push(b ? { id: id, f: f, qty: qty, b: 1 } : { id: id, f: f, qty: qty });
+    var pk = opts && opts.pack || 0;
+    var ex = S.cart.find(function (c) { return c.id === id && c.f === f && (c.b || 0) === b && (c.pk || 0) === pk && (!pk || c.pd === opts.pd); });
+    if (ex) ex.qty = Math.min(9, ex.qty + qty); else { var ln = { id: id, f: f, qty: qty }; if (b) ln.b = 1; if (pk) { ln.pk = pk; if (opts.pd) ln.pd = opts.pd; } S.cart.push(ln); }
     save(); syncBadges(); renderBag();
     if (!(opts && opts.silent)) openBag(true);
   };
@@ -208,7 +224,7 @@
       foot.innerHTML = ""; return;
     }
     body.innerHTML = (added ? '<p class="small" style="color:var(--orange-ink);font-weight:700;margin-bottom:6px">✓ Added to your bag</p>' : "") +
-      S.cart.map(function (c, i) { var l = V8.lineFor(c); if (!l) return ""; return '<div class="line-item"><a class="li-img" href="' + V8.url(l.p) + '"><img src="' + l.f.img + '" alt=""></a><div><a class="li-name" href="' + V8.url(l.p) + '">' + esc(l.p.full) + '</a><div class="li-meta">' + esc(l.f.name) + (c.b ? ' · <span class="li-tag">Bundle</span>' : "") + '</div><div class="qty" role="group" aria-label="Quantity for ' + esc(l.p.full) + '"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease">−</button><span>' + c.qty + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase">+</button></div> <button type="button" class="li-remove" data-rm="' + i + '">Remove</button></div><b class="price">' + money(l.price * c.qty) + "</b></div>"; }).join("") +
+      S.cart.map(function (c, i) { var l = V8.lineFor(c); if (!l) return ""; return '<div class="line-item"><a class="li-img" href="' + V8.url(l.p) + '"><img src="' + l.f.img + '" alt=""></a><div><a class="li-name" href="' + V8.url(l.p) + '">' + esc(l.p.full) + '</a><div class="li-meta">' + esc(l.f.name) + (c.b || c.pk ? ' · <span class="li-tag">Bundle</span>' : "") + '</div><div class="qty" role="group" aria-label="Quantity for ' + esc(l.p.full) + '"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease">−</button><span>' + c.qty + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase">+</button></div> <button type="button" class="li-remove" data-rm="' + i + '">Remove</button></div><b class="price">' + money(l.price * c.qty) + "</b></div>"; }).join("") +
       V8.asmRow() + (t.pairs ? "" : setNudge());
     foot.innerHTML = '<div class="sum-row"><span>Subtotal</span><span class="price">' + money(t.sub) + "</span></div>" +
       V8.discRows(t) +

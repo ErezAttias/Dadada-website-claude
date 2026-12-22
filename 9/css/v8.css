@@ -1130,3 +1130,24 @@ p.buy-perks { font-size: 13px; color: var(--ink-2); }
 .os-perks { list-style: none; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; padding-block: 14px 22px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
 .os-perks li::before { content: "✓ "; color: var(--ink); font-weight: 700; }
 .co-sum .os-lines, .co-sum .os-perks { padding-inline: 24px; }
+
+/* product page: Choose your bundle */
+.pk { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pk legend { margin-bottom: 10px; }
+.pk-opt { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 18px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .2s, background .2s; }
+.pk-opt:hover { border-color: var(--ink-3); }
+.pk-opt:has(input:checked) { background: var(--white); border-color: var(--ink); }
+.pk-opt input { appearance: none; width: 22px; height: 22px; margin: 0; border: 2px solid var(--ink); border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.pk-opt input::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); transform: scale(0); transition: transform .15s; }
+.pk-opt input:checked::after { transform: scale(1); }
+.pk-opt input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.pk-tx { display: grid; gap: 2px; min-width: 0; }
+.pk-name { font-size: 18px; font-weight: 800; font-style: italic; letter-spacing: -.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pk-pop { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--white); padding: 4px 9px; border-radius: 99px; }
+.pk-tx small { font-size: 13px; color: var(--ink-2); }
+.pk-tx .pk-gift { color: var(--orange-ink); font-weight: 600; }
+.pk-tx .pk-gift:empty { display: none; }
+.pk-p { display: grid; justify-items: end; gap: 1px; }
+.pk-p b { font-size: 18px; font-weight: 800; }
+.pk-p s { font-size: 13px; color: var(--ink-3); }
+.addon[hidden] { display: none; }

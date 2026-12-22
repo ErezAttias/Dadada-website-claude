@@ -107,7 +107,8 @@
           (BADGES.length ? '<ul class="pd-badges" role="list">' + BADGES.map(function (b) { return '<li><span class="pd-bi pd-bi-' + b[0] + '" aria-hidden="true"></span>' + esc(b[1]) + "</li>"; }).join("") + "</ul>" : "") +
           '<div class="buy-meta"><span id="pdPrice">' + V8.priceHTML(p, 0) + "</span></div>" +
           (p.finishes.length > 1 ? (p.finishes.every(function (f) { return f.sw; }) ? '<div class="fin-sws" role="group" aria-label="' + esc(p.opt || "Finish") + '">' + p.finishes.map(function (f, i) { return '<button type="button" class="fin-sw" aria-pressed="' + !i + '" data-pf="' + i + '" aria-label="' + esc(f.name) + '" title="' + esc(f.name) + '"><i style="background:' + f.sw + '"></i></button>'; }).join("") + "</div>" : '<div class="fin-pills" role="group" aria-label="' + esc(p.opt || "Finish") + '">' + p.finishes.map(function (f, i) { return '<button type="button" class="fin-pill" aria-pressed="' + !i + '" data-pf="' + i + '">' + esc(f.name) + (V8.hasRange(p) && p.type !== "gift" ? " · " + money(f.price) : "") + "</button>"; }).join("") + "</div>") : "") +
-          (addOns.length ? '<fieldset class="addons"><legend class="label">Pairs well with</legend>' + addOns.map(function (a) { var x = P[a.id], pr = a.kit ? (p.kit || x.finishes[0].price) : x.finishes[0].price; return '<label class="addon"><input type="checkbox" data-addon="' + x.id + '" data-price="' + pr + '"' + (a.kit ? " data-kit" : "") + '><span class="addon-im"><img src="' + x.finishes[0].img + '" alt="" loading="lazy"></span><span class="addon-tx"><b>' + esc(x.full) + "</b><small>" + esc(a.note) + '</small></span><span class="addon-p">+' + money(pr) + "</span></label>"; }).join("") + "</fieldset>" : "") +
+          (isCrib ? '<fieldset class="pk" id="pk"><legend class="label">Choose your bundle</legend>' + [["", "Crib only"], ["e", "Essential"], ["c", "Complete"]].map(function (t) { return '<label class="pk-opt"><input type="radio" name="pk" value="' + t[0] + '"' + (t[0] === "e" ? " checked" : "") + '><span class="pk-tx"><b class="pk-name">' + t[1] + (t[0] === "e" ? ' <span class="pk-pop">Most popular</span>' : "") + '</b><small data-pkd="' + t[0] + '"></small><small class="pk-gift" data-pkg="' + t[0] + '"></small></span><span class="pk-p"><b data-pkp="' + t[0] + '"></b><s data-pkw="' + t[0] + '"></s></span></label>'; }).join("") + "</fieldset>" : "") +
+          (addOns.length ? '<fieldset class="addons"><legend class="label">Pairs well with</legend>' + addOns.map(function (a) { var x = P[a.id], pr = a.kit ? (p.kit || x.finishes[0].price) : x.finishes[0].price; return '<label class="addon" data-addfor="' + x.id + '"><input type="checkbox" data-addon="' + x.id + '" data-price="' + pr + '"' + (a.kit ? " data-kit" : "") + '><span class="addon-im"><img src="' + x.finishes[0].img + '" alt="" loading="lazy"></span><span class="addon-tx"><b>' + esc(x.full) + "</b><small>" + esc(a.note) + '</small></span><span class="addon-p">+' + money(pr) + "</span></label>"; }).join("") + "</fieldset>" : "") +
           '<div class="buy-row"><button type="button" class="btn btn-primary lg" id="pdAdd">Add to bag</button>' + V8.wishBtn(p) + "</div>" +
           (set ? '<a class="buy-set" href="' + V8.url(set) + '">Pair it with the ' + esc(set.full) + ' · <b>15% off both</b> <span aria-hidden="true">→</span></a>' : "") +
           (p.fits ? '<p class="small">Fits the ' + p.fits.map(function (k) { return '<a class="link" href="' + V8.url(P[k]) + '">' + esc(P[k].full) + "</a>"; }).join(", ") + "</p>" : "") + (p.parts ? '<p class="small">Includes the ' + p.parts.map(function (k) { return '<a class="link" href="' + V8.url(P[k]) + '">' + esc(P[k].full) + "</a>"; }).join(" and ") + "</p>" : "") + (p.finalSale ? '<p class="small"><b>Final sale.</b> This item can’t be returned.</p>' : "") +
@@ -147,20 +148,40 @@
         $$("[data-pf]", root).forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.pf === i); });
         $("#pdPrice", root).innerHTML = V8.priceHTML(p, i);
         var gi = gallery.findIndex(function (g) { return g.f === i; }); showG(gi > -1 ? gi : 0);
-        $("#sbMeta", root).textContent = f.name + " · " + money(f.price);
-        updAdd();
+        updPk(); updAdd();
       }
       function kitF() { return kitId === "kit" ? ({ natural: 0, white: 1, walnut: 2 }[p.finishes[st.f].k] || 0) : 0; }
-      function updAdd() { var t = p.finishes[st.f].price * st.qty; $$("[data-addon]:checked", root).forEach(function (c) { t += +c.dataset.price * st.qty; }); $("#pdAdd", root).textContent = "Add to bag · " + money(t); }
+      function tier() { var r = $("[name=pk]:checked", root); return r ? r.value : ""; }
+      function updPk() {
+        if (!isCrib) return;
+        ["", "e", "c"].forEach(function (k) {
+          var q = V8.packQuote(p, st.f, k);
+          $("[data-pkp='" + k + "']", root).textContent = money(q.price);
+          $("[data-pkw='" + k + "']", root).textContent = q.was > q.price ? money(q.was) : "";
+          $("[data-pkd='" + k + "']", root).textContent = p.name + " crib" + (k === "c" ? " + toddler rail + mattress" : k === "e" ? " + toddler rail" : "");
+          $("[data-pkg='" + k + "']", root).textContent = q.gift ? "+ Free organic sheet" : "";
+        });
+        // what the bundle already includes leaves "Pairs well with"
+        var inc = V8.packIds(p.id, tier());
+        $$("[data-addfor]", root).forEach(function (l) { var on = inc.indexOf(l.dataset.addfor) > -1; l.hidden = on; if (on) $("input", l).checked = false; });
+      }
+      function updAdd() { var q = isCrib ? V8.packQuote(p, st.f, tier()) : null, one = q ? q.price : p.finishes[st.f].price, t = one * st.qty; $$("[data-addon]:checked", root).forEach(function (c) { t += +c.dataset.price * st.qty; }); $("#pdAdd", root).textContent = "Add to bag · " + money(t); $("#sbMeta", root).textContent = p.finishes[st.f].name + " · " + money(one); }
+      $$("[name=pk]", root).forEach(function (r) { r.addEventListener("change", function () { updPk(); updAdd(); }); });
       $$("[data-pf]", root).forEach(function (b) { b.addEventListener("click", function () { setF(+b.dataset.pf); }); });
       $$("[data-addon]", root).forEach(function (c) { c.addEventListener("change", updAdd); });
-      function add() { $$("[data-addon]:checked", root).forEach(function (c) { V8.add(c.dataset.addon, c.hasAttribute("data-kit") ? kitF() : 0, st.qty, { silent: true }); c.checked = false; }); V8.add(p.id, st.f, st.qty); updAdd(); }
+      function add() {
+        $$("[data-addon]:checked", root).forEach(function (c) { V8.add(c.dataset.addon, c.hasAttribute("data-kit") ? kitF() : 0, st.qty, { silent: true }); c.checked = false; });
+        var tk = isCrib ? tier() : "";
+        if (tk) { var q = V8.packQuote(p, st.f, tk); V8.packIds(p.id, tk).forEach(function (id) { V8.add(id, id === kitId ? kitF() : id === "sheet-organic" ? 1 : 0, st.qty, { silent: true, pack: tk }); }); V8.add(p.id, st.f, st.qty, { pack: tk, pd: q.save }); }
+        else V8.add(p.id, st.f, st.qty);
+        updAdd();
+      }
       $("#pdAdd", root).addEventListener("click", add); $("#sbAdd", root).addEventListener("click", add);
       // sticky buy bar once the main button scrolls away (phones)
       var sb = $("#stickyBuy", root), sio = new IntersectionObserver(function (es) { var vis = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; sb.classList.toggle("on", vis); sb.setAttribute("aria-hidden", !vis); $("#sbAdd", root).tabIndex = vis ? 0 : -1; });
       sio.observe($("#pdAdd", root));
       V8.onLeave(function () { sio.disconnect(); });
-      updAdd();
+      updPk(); updAdd();
     } };
   }
   V8.route("p/:id", product);
@@ -241,7 +262,7 @@
   function summary() {
     var t = V8.totals(), S = V8.store;
     return '<div class="os-head"><h2 class="h4">Your order</h2><span class="muted small">' + t.count + (t.count === 1 ? " item" : " items") + '</span></div>' +
-      '<ul class="os-lines" role="list">' + S.cart.map(function (c) { var l = V8.lineFor(c); return l ? '<li><span class="os-im"><img src="' + l.f.img + '" alt=""><i aria-label="Quantity">' + c.qty + '</i></span><span class="os-tx"><b>' + esc(l.p.full) + "</b><small>" + esc(l.f.name) + (c.b ? ' · <span class="li-tag">Bundle</span>' : "") + '</small></span><span class="os-p">' + money(l.price * c.qty) + "</span></li>" : ""; }).join("") + "</ul>" +
+      '<ul class="os-lines" role="list">' + S.cart.map(function (c) { var l = V8.lineFor(c); return l ? '<li><span class="os-im"><img src="' + l.f.img + '" alt=""><i aria-label="Quantity">' + c.qty + '</i></span><span class="os-tx"><b>' + esc(l.p.full) + "</b><small>" + esc(l.f.name) + (c.b || c.pk ? ' · <span class="li-tag">Bundle</span>' : "") + '</small></span><span class="os-p">' + money(l.price * c.qty) + "</span></li>" : ""; }).join("") + "</ul>" +
       V8.asmRow() +
       '<form class="os-code" onsubmit="return false"><label class="sr" for="coCode">Discount code</label><input class="input" id="coCode" placeholder="Discount code or gift card" autocomplete="off"><button type="button" class="btn btn-secondary sm" id="coApply">Apply</button></form>' +
       '<div class="os-rows"><div class="sum-row"><span>Subtotal</span><span>' + money(t.sub) + "</span></div>" + V8.discRows(t) +
