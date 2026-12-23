@@ -47,7 +47,7 @@
     var html =
       // hero
       '<section data-mod="hero" class="hero" aria-label="Introduction">' +
-        '<div class="hero-media"><img src="media/hero-poster.webp" alt="" fetchpriority="high"><video id="heroVid" muted loop playsinline preload="none" poster="media/hero-poster.webp" aria-label="A dadada film: expectant mothers, partners and friends at home with their cribs and dressers"><source data-src="media/v/hero-m.webm?v=5" data-src-wide="media/v/hero.webm?v=5" type="video/webm"><source data-src="media/v/hero-m.mp4?v=5" data-src-wide="media/v/hero.mp4?v=5" type="video/mp4"></video></div>' +
+        '<div class="hero-media"><img src="media/hero-poster.webp" alt="" fetchpriority="high"><video id="heroVid" muted loop playsinline preload="none" poster="media/hero-poster.webp" aria-label="A dadada film: expectant mothers, partners and friends at home with their cribs and dressers"><source data-src="media/v/hero-m.webm?v=6" data-src-wide="media/v/hero.webm?v=6" type="video/webm"><source data-src="media/v/hero-m.mp4?v=6" data-src-wide="media/v/hero.mp4?v=6" type="video/mp4"></video></div>' +
         '<div class="wrap hero-in">' +
           '<h1 class="disp d1"><span class="ln">Bring your <b>personality.</b></span><span class="ln">We’ll bring <b>the crib.</b></span></h1>' +
           '<div class="hero-foot"><div class="hero-cta"><p class="lede">Italian made cribs, made from solid beechwood. <br>Designed to look as good as the home around them.</p>' +
