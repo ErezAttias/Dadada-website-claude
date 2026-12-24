@@ -8,13 +8,14 @@
   // on the home page a hover shows the piece in a real room instead of the word
   var LIFE = { soho: "media/mom-soho.webp", bliss: "media/mom-bliss.webp", soho5: "media/mom-dr-soho.webp", bliss6: "media/s-bliss6.webp" };
   var LOGOS = [["brand-1", "Babylist"], ["brand-2", "Target"], ["brand-3", "Amazon"], ["brand-4", "Wayfair"], ["brand-5", "Albee Baby"], ["brand-6", "Modern Nursery"], ["brand-7", "Macklem's"]];
-  // [photo, crop, words over the photo on hover, badge icon, title, text, line positions of the two hover words]
+  // [photo, crop, words over the photo on hover, badge icon, title, text, line positions of the two hover words, 1 = has a cutout]
+  // the first word is the only one shown on touch screens, so it has to work alone
   var CERTS = [
-    ["c-air", "38% 40%", "Clean air", "cert-gg", "GREENGUARD Gold", "Tested for more than 10,000 chemicals and VOCs, so the nursery air stays clean.", "--t:19%;--bt:70%"],
-    ["c-beech", "50% 50%", "Solid wood", "cert-tree", "European beech", "Kiln-dried solid beech, all the way through. No MDF, particleboard or plastic fillers.", "--t:20%;--bt:72%"],
-    ["c-safe", "50% 50%", "Safe finish", "cert-leaf", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:17%;--bt:70%"],
-    ["c-tested", "60% 50%", "Safety tested", "cert-astm", "CPSC and ASTM", "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.", "--t:14%;--bt:52%"],
-    ["c-best", "50% 60%", "Best crib", "cert-babylist", "Babylist 2023", "The Soho crib was named Best Modern Crib by Babylist.", "--t:15%;--bt:36%"]
+    ["c-air", "38% 40%", "Breathe easy", "assets/cert-gg.png", "GREENGUARD Gold", "Tested for more than 10,000 chemicals and VOCs, for low emissions in the nursery.", "--t:19%;--bt:70%", 1],
+    ["c-beech", "50% 50%", "Strong bones", "assets/cert-tree.png", "European beech", "Kiln-dried solid beech, all the way through. No MDF, particleboard or plastic fillers.", "--t:20%;--bt:72%", 1],
+    ["c-safe", "50% 50%", "Safe finish", "assets/cert-leaf.png", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:17%;--bt:70%", 1],
+    ["c-tested", "60% 50%", "Sleep sound", "assets/cert-astm.png", "CPSC and ASTM", "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.", "--t:14%;--bt:52%", 1],
+    ["c-anchor", "50% 50%", "Steady footing", "media/n/anchor.svg", "Anti-tip kit", "In the box with every dresser we make, to anchor it to the wall.", "--t:17%;--bt:36%", 0]
   ];
   // the V4 "happy homes" reel: films, photos and written reviews side by side
   // [kind, media or stars, caption or quote, product id, by]
@@ -77,23 +78,25 @@
       "</section>" +
       // certifications
       '<section data-mod="safe" class="sec" id="safe" aria-labelledby="safe-h"><div class="wrap">' +
-        '<div class="sec-head"><div><h2 class="disp d2 c-orange" id="safe-h">Made safe,<br><b>made to last.</b></h2></div><div class="stack" style="--s:14px;max-width:44ch"><p class="lede">Every dadada crib is built by hand from solid beech, then tested by the people whose job is to be picky.</p></div></div>' +
-        '<ul class="certs-row" role="list">' + CERTS.map(function (c, i) { var w = c[2].split(" "), st = ' style="object-position:' + c[1] + '" loading="lazy">'; return '<li class="cert rv" style="--d:' + i * .07 + 's;' + c[6] + '"><div class="cert-arch"><img class="cert-pic" src="media/n/' + c[0] + '.webp" alt=""' + st + '<span class="cert-big" aria-hidden="true"><span class="w1">' + w[0] + '</span><img class="cert-cut" src="media/n/' + c[0] + '-cut.webp" alt=""' + st + '<span class="w2">' + w[1] + '</span></span></div><span class="cert-mark"><img src="assets/' + c[3] + '.png" alt=""></span><h3>' + c[4] + '</h3><p>' + c[5] + "</p></li>"; }).join("") + "</ul>" +
+        '<div class="sec-head"><div><h2 class="disp d2 c-orange" id="safe-h">Made safe,<br><b>made to last.</b></h2></div><div class="stack" style="--s:14px;max-width:44ch"><p class="lede">Every dadada crib is built by hand from solid beech, then tested by the people whose job is to be picky.</p><a class="link" href="#/safety">See our safety standards <span aria-hidden="true">→</span></a></div></div>' +
+        '<ul class="certs-row" role="list">' + CERTS.map(function (c, i) { var w = c[2].split(" "), st = ' style="object-position:' + c[1] + '" loading="lazy">'; return '<li class="cert rv" style="--d:' + i * .07 + 's;' + c[6] + '"><div class="cert-arch"><img class="cert-pic" src="media/n/' + c[0] + '.webp" alt=""' + st + '<span class="cert-big" aria-hidden="true"><span class="w1">' + w[0] + '</span>' + (c[7] ? '<img class="cert-cut" src="media/n/' + c[0] + '-cut.webp" alt=""' + st : "") + '<span class="w2">' + w[1] + '</span></span></div><span class="cert-mark"><img src="' + c[3] + '" alt=""></span><h3>' + c[4] + '</h3><p>' + c[5] + "</p></li>"; }).join("") + "</ul>" +
         '<p class="scroll-hint">Swipe for more ' + svg.right.replace("<svg", '<svg width="16" height="16"') + "</p>" +
       "</div></section>" +
       // nursery set offer
       '<section data-mod="set" class="sec" aria-labelledby="set-h"><div class="wrap">' +
         '<div class="pair rv" id="pair">' +
-          '<div class="pair-top"><h2 class="disp d2 c-orange" id="set-h">The matching pair.<br><b>15% off both.</b></h2><div class="pair-tot"><p class="pair-price"><b id="pairNow"></b><s id="pairWas"></s><span class="mm-save" id="pairSave"></span></p><div class="pair-cta"><button type="button" class="btn btn-primary" id="addSet">Add the set</button><a class="link" href="#/sets">See all sets <span aria-hidden="true">→</span></a></div></div></div>' +
+          '<div class="pair-top"><h2 class="disp d2 c-orange" id="set-h">The matching pair.<br><b>15% off both.</b></h2><p class="lede">Pick a crib and we’ll show the dresser made to go with it. Swap anything you like.</p></div>' +
           '<div class="mm-duo">' + [["Crib", "c", D.order.cribs, "Crib"], ["Dr", "d", D.order.dressers, "Dresser"]].map(function (s) {
-            return '<div class="mm-col"><h3 class="mm-lbl" id="mm' + s[0] + 'H">' + s[3] + '</h3><a class="mm-it" id="mm' + s[0] + '"><img alt="" width="980" height="660"></a>' +
+            return '<div class="mm-col"><div class="mm-hd"><h3 class="mm-lbl" id="mm' + s[0] + 'H">' + s[3] + '</h3>' + (s[1] === "d" ? '<span class="mm-tag" id="mmTag"></span>' : "") + '</div><a class="mm-it" id="mm' + s[0] + '"><img alt="" width="980" height="660">' + (s[1] === "d" ? '<small id="mmNote" hidden></small>' : "") + "</a>" +
               '<p class="mm-nm" aria-live="polite"><a id="mm' + s[0] + 'N"></a><span id="mm' + s[0] + 'P"></span></p>' +
-              '<div class="mm-th" role="group" aria-labelledby="mm' + s[0] + 'H" data-k="' + s[1] + '">' + s[2].map(function (id, i) { return '<button type="button" data-i="' + i + '" aria-label="' + esc(P[id].full) + '"><img src="media/n/' + id + '.webp?v=2" alt="" loading="lazy"></button>'; }).join("") + "</div></div>";
+              '<div class="mm-fin"><div class="swatches" role="group" aria-label="' + s[3] + ' finish" data-s="' + s[1] + '"></div><p id="mm' + s[0] + 'F" aria-live="polite"></p></div>' +
+              '<div class="mm-th" role="group" aria-labelledby="mm' + s[0] + 'H" data-k="' + s[1] + '">' + s[2].map(function (id, i) { return '<button type="button" data-i="' + i + '" aria-label="' + esc(P[id].full) + '"><img src="media/n/' + id + '.webp?v=2" alt="" loading="lazy"><span aria-hidden="true">' + esc(P[id].name) + "</span></button>"; }).join("") + "</div></div>";
           }).join('<span class="mm-plus" aria-hidden="true">+</span>') + "</div>" +
+          '<div class="mm-buy"><div><p class="pair-price"><b id="pairNow"></b><s id="pairWas"></s><span class="mm-save" id="pairSave"></span></p><p class="mm-sum" id="pairSum"></p></div><div class="pair-cta"><a class="link" href="#/sets">See all sets <span aria-hidden="true">→</span></a><button type="button" class="btn btn-primary" id="addSet">Add the set</button></div></div>' +
         "</div>" +
       "</div></section>" +
       // 10,000 homes
-      '<section data-mod="homes" class="sec homes bg-paper" id="homes" aria-labelledby="homes-h"><div class="wrap homes-head"><h2 class="disp d2 c-orange" id="homes-h">+<span id="homesN">10,000</span> homes<br><b>made room for Dadada.</b></h2></div>' +
+      '<section data-mod="homes" class="sec homes bg-paper" id="homes" aria-labelledby="homes-h"><div class="wrap homes-head"><h2 class="disp d2 c-orange" id="homes-h">+<span id="homesN">10,000</span> homes<br><b>made room for Dadada.</b></h2><a class="award" href="' + V8.url(P.soho) + '"><img src="assets/cert-babylist.png" alt=""><span><b>Best Modern Crib, 2023</b>The Soho crib, named by Babylist</span></a></div>' +
         '<div class="fan" id="fan" role="region" aria-roledescription="carousel" aria-label="Films and reviews from dadada homes">' + SEQ.map(function (r, i) {
           var p = P[r[3]];
           if (r[0] === "q") return '<figure class="fc q' + (i % 4 === 1 ? " lime" : "") + '" data-i="' + i + '">' + V8.stars(r[1]) + "<blockquote>“" + esc(r[2]) + '”</blockquote><figcaption><b>' + esc(r[4]) + '</b><a href="' + V8.url(p) + '" tabindex="-1">' + esc(p.full) + "</a></figcaption></figure>";
@@ -203,27 +206,51 @@
     V8.onLeave(function () { clearInterval(timer); document.removeEventListener("click", docClose); document.removeEventListener("keydown", escHot); });
 
     // set offer
-    // mix and match: one whole piece per column; every option is visible in the row below it
-    var pick = { c: D.order.cribs.indexOf("soho"), d: D.order.dressers.indexOf(D.sets.soho) };
+    // mix and match: one whole piece per column. The dresser follows the crib (D.sets) until someone picks a dresser,
+    // and its finish follows the crib's finish until someone picks a finish.
     var SLOTS = [["Crib", "c", D.order.cribs], ["Dr", "d", D.order.dressers]];
+    var pick = { c: D.order.cribs.indexOf("soho"), d: 0 }, fin = { c: 0, d: 0 }, own = { d: false, f: false };
+    function mate() { return D.order.dressers.indexOf(D.sets[D.order.cribs[pick.c]]); }
+    function mateFinish() {
+      var n = P[D.order.cribs[pick.c]].finishes[fin.c].name, fs = P[D.order.dressers[pick.d]].finishes;
+      var want = /almond/i.test(n) ? "Almond Milk + Walnut" : /walnut/i.test(n) ? "White + Walnut" : n === "White" ? "White" : "White + Natural";
+      return Math.max(0, fs.findIndex(function (f) { return f.name === want; }));
+    }
+    function follow() { if (!own.d && pick.d !== mate()) { pick.d = mate(); own.f = false; } if (!own.f) fin.d = mateFinish(); }
     function pairDraw() {
-      var sub = 0;
+      var sub = 0, sum = [];
+      follow();
       SLOTS.forEach(function (s) {
-        var id = s[2][pick[s[1]]], x = P[id], el = $("#mm" + s[0], root), im = $("img", el), nm = $("#mm" + s[0] + "N", root), src = "media/n/" + id + ".webp?v=2";
-        sub += x.finishes[0].price;
+        var k = s[1], id = s[2][pick[k]], x = P[id], f = x.finishes[fin[k]], el = $("#mm" + s[0], root), im = $("img", el), nm = $("#mm" + s[0] + "N", root), sw = $('[data-s="' + k + '"]', root);
+        // crib finishes have their own product photo; dressers only exist in their first finish
+        var own1 = k === "c" && fin.c, src = "media/n/" + (own1 ? "p-" + id + "-" + f.k : id) + ".webp?v=2";
+        sub += f.price; sum.push(x.full + " in " + f.name);
         el.href = nm.href = V8.url(x); el.setAttribute("aria-label", "See the " + x.full); nm.textContent = x.full;
-        $("#mm" + s[0] + "P", root).textContent = money(x.finishes[0].price);
-        if (im.getAttribute("src") !== src) { im.src = src; el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
-        $$('[data-k="' + s[1] + '"] button', root).forEach(function (b, i) { b.setAttribute("aria-pressed", i === pick[s[1]]); });
+        $("#mm" + s[0] + "P", root).textContent = money(f.price);
+        $("#mm" + s[0] + "F", root).textContent = f.name;
+        if (k === "d") { var nt = $("#mmNote", root); nt.hidden = !fin.d; nt.textContent = "Photo shows " + x.finishes[0].name; }
+        if (sw.dataset.id !== id) { sw.dataset.id = id; sw.innerHTML = x.finishes.map(function (o, i) { return '<button type="button" class="sw" data-n="' + i + '" aria-label="' + esc(o.name) + '" title="' + esc(o.name) + '" style="background:' + o.sw + '"></button>'; }).join(""); }
+        $$("button", sw).forEach(function (b, i) { b.setAttribute("aria-pressed", i === fin[k]); });
+        if (im.getAttribute("src") !== src) { im.src = src; im.classList.toggle("shot", !!own1); el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
+        $$('[data-k="' + k + '"] button', root).forEach(function (b, i) { b.setAttribute("aria-pressed", i === pick[k]); });
       });
+      var tag = $("#mmTag", root); tag.textContent = "Made to match"; tag.hidden = pick.d !== mate();
       $("#pairWas", root).textContent = money(sub); $("#pairNow", root).textContent = money(sub * .85, true);
-      $("#pairSave", root).textContent = "You save " + money(sub * .15, true);
+      $("#pairSave", root).textContent = "You save " + money(sub * .15, true); $("#pairSum", root).textContent = sum.join(" + ");
     }
     $$(".mm-th", root).forEach(function (g) {
-      g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { pick[g.dataset.k] = +b.dataset.i; pairDraw(); } });
+      g.addEventListener("click", function (e) {
+        var b = e.target.closest("button"), k = g.dataset.k; if (!b || pick[k] === +b.dataset.i) return;
+        pick[k] = +b.dataset.i;
+        if (k === "c") fin.c = 0; else { own.d = pick.d !== mate(); own.f = false; }
+        pairDraw();
+      });
+    });
+    $$(".mm-fin .swatches", root).forEach(function (g) {
+      g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; fin[g.dataset.s] = +b.dataset.n; if (g.dataset.s === "d") own.f = true; pairDraw(); });
     });
     pairDraw();
-    $("#addSet", root).addEventListener("click", function () { V8.add(D.order.cribs[pick.c], 0, 1, { silent: true }); V8.add(D.order.dressers[pick.d], 0, 1); });
+    $("#addSet", root).addEventListener("click", function () { V8.add(D.order.cribs[pick.c], fin.c, 1, { silent: true }); V8.add(D.order.dressers[pick.d], fin.d, 1); });
 
     // homes: fan opens and films play only while on screen
     var fan = $("#fan", root), cards = $$(".fc", fan), N = cards.length, center = 4, inView = false;
