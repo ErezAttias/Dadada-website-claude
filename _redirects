@@ -4,3 +4,9 @@
 /9.1/media/*   /9/media/:splat   200
 /9.1/assets/*  /9/assets/:splat  200
 /9.1/j/*       /9/j/:splat       200
+# Version 9.2 is a proposal: version 9 with two new home sections; its own files win, the rest come from version 9
+/9.2/css/*     /9/css/:splat     200
+/9.2/js/*      /9/js/:splat      200
+/9.2/media/*   /9/media/:splat   200
+/9.2/assets/*  /9/assets/:splat  200
+/9.2/j/*       /9/j/:splat       200

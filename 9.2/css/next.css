@@ -1,0 +1,51 @@
+/* dadada 9.2 · proposal: the certifications and the mix and match sections. Loads after v8.css. */
+
+/* certifications: photo with its badge, then one big figure that says it all */
+ul.proof { display: grid; grid-template-rows: auto auto auto; row-gap: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(16px, 1.7vw, 30px); }
+.pf { grid-row: span 3; display: grid; grid-template-rows: subgrid; align-content: start; } /* figures, lines and texts start level across the row */
+.pf-im { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper); }
+.pf-im > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.16, 1, .3, 1); }
+.pf:hover .pf-im > img { transform: scale(1.04); }
+.pf-badge { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); padding: 6px 14px 6px 7px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.pf-badge img { flex: none; width: 28px; height: 28px; object-fit: contain; }
+.pf-h { margin-top: 20px; color: var(--ink); font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.pf-h b { display: block; margin-bottom: 8px; color: var(--orange); font-size: clamp(44px, 4.3vw, 74px); font-weight: 800; font-style: italic; line-height: .95; letter-spacing: -.05em; white-space: nowrap; }
+.pf-h span { display: block; }
+.pf-p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+@media (max-width: 1099px) {
+  ul.proof { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-inline: calc(var(--gut) * -1); padding: 0 var(--gut) 12px; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .pf-h b { font-size: 64px; }
+  .proof::-webkit-scrollbar { display: none; }
+  .pf { display: block; flex: 0 0 min(76vw, 320px); scroll-snap-align: start; }
+}
+
+/* mix and match: one room, two whole pieces; all the options below */
+.mm-save { font-size: 15px; font-weight: 700; color: var(--ink); background: var(--lime); padding: 5px 11px; border-radius: 999px; align-self: center; white-space: nowrap; }
+.pair-price { flex-wrap: wrap; }
+.mm-room { position: relative; overflow: hidden; background: #c9a588; height: clamp(300px, calc(100svh - var(--nav-h) - 440px), 600px); container-type: size; display: flex; justify-content: center; align-items: flex-end; gap: 3cqw; padding-bottom: 2.5cqh; }
+.mm-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.mm-it { position: relative; flex: none; width: min(44cqw, 122cqh); }
+.mm-it img { width: 100%; height: auto; }
+.mm-it.in img { animation: mm-in .55s var(--ease); }
+@keyframes mm-in { from { opacity: 0; transform: translateY(10px); } }
+.mm-pick { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(24px, 3vw, 52px); margin-top: 22px; }
+.mm-hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin-bottom: 12px; }
+.mm-hd h3 { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.mm-hd p { display: flex; gap: 10px; font-size: 18px; letter-spacing: -.01em; }
+.mm-hd a { font-weight: 700; color: var(--ink); }
+.mm-hd a:hover { color: var(--orange-ink); }
+.mm-hd span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.mm-th { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.mm-th button { background: var(--paper); aspect-ratio: 5 / 4; display: grid; place-items: center; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .2s; }
+.mm-th img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.mm-th button:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+.mm-th button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+@media (max-width: 899px) {
+  .mm-room { height: auto; aspect-ratio: 5 / 4; gap: 0; padding-bottom: 5cqh; }
+  .mm-it { width: 50cqw; }
+  .mm-bg { object-position: 22% 100%; }
+  .mm-pick { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .mm-th { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .mm-th[data-k="d"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .mm-it.in img { animation: none; } .pf-im > img { transition: none; } }
