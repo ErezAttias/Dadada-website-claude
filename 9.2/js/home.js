@@ -85,14 +85,14 @@
       // nursery set offer
       '<section data-mod="set" class="sec" aria-labelledby="set-h"><div class="wrap">' +
         '<div class="pair rv" id="pair">' +
-          '<div class="pair-top"><h2 class="disp d2 c-orange" id="set-h">The matching pair.<br><b>15% off both.</b></h2><p class="lede">Pick a crib and we’ll show the dresser made to go with it. Swap anything you like.</p></div>' +
-          '<div class="mm-duo">' + [["Crib", "c", D.order.cribs, "Crib"], ["Dr", "d", D.order.dressers, "Dresser"]].map(function (s) {
-            return '<div class="mm-col"><div class="mm-hd"><h3 class="mm-lbl" id="mm' + s[0] + 'H">' + s[3] + '</h3>' + (s[1] === "d" ? '<span class="mm-tag" id="mmTag"></span>' : "") + '</div><a class="mm-it" id="mm' + s[0] + '"><img alt="" width="980" height="660">' + (s[1] === "d" ? '<small id="mmNote" hidden></small>' : "") + "</a>" +
-              '<p class="mm-nm" aria-live="polite"><a id="mm' + s[0] + 'N"></a><span id="mm' + s[0] + 'P"></span></p>' +
-              '<div class="mm-fin"><div class="swatches" role="group" aria-label="' + s[3] + ' finish" data-s="' + s[1] + '"></div><p id="mm' + s[0] + 'F" aria-live="polite"></p></div>' +
-              '<div class="mm-th" role="group" aria-labelledby="mm' + s[0] + 'H" data-k="' + s[1] + '">' + s[2].map(function (id, i) { return '<button type="button" data-i="' + i + '" aria-label="' + esc(P[id].full) + '"><img src="media/n/' + id + '.webp?v=2" alt="" loading="lazy"><span aria-hidden="true">' + esc(P[id].name) + "</span></button>"; }).join("") + "</div></div>";
-          }).join('<span class="mm-plus" aria-hidden="true">+</span>') + "</div>" +
-          '<div class="mm-buy"><div><p class="pair-price"><b id="pairNow"></b><s id="pairWas"></s><span class="mm-save" id="pairSave"></span></p><p class="mm-sum" id="pairSum"></p></div><div class="pair-cta"><a class="link" href="#/sets">See all sets <span aria-hidden="true">→</span></a><button type="button" class="btn btn-primary" id="addSet">Add the set</button></div></div>' +
+          '<div class="pair-top"><h2 class="disp d2 c-orange" id="set-h">The matching pair.<br><b>15% off both.</b></h2></div>' +
+          '<div class="mm-duo">' + [["Crib", "c", "crib"], ["Dr", "d", "dresser"]].map(function (s) {
+            return '<div class="mm-col" role="group" aria-label="Pick a ' + s[2] + '" data-k="' + s[1] + '">' +
+              '<div class="mm-st"><button type="button" class="mm-ar" data-go="-1" aria-label="Previous ' + s[2] + '">' + svg.left + '</button><a class="mm-it" id="mm' + s[0] + '" tabindex="-1" aria-hidden="true"><img alt="" width="980" height="660"></a><button type="button" class="mm-ar" data-go="1" aria-label="Next ' + s[2] + '">' + svg.right + "</button></div>" +
+              '<p class="mm-nm" aria-live="polite"><a id="mm' + s[0] + 'N"></a> <span id="mm' + s[0] + 'P"></span></p>' +
+              '<div class="swatches" role="group" aria-label="' + s[2] + ' finish" data-s="' + s[1] + '"></div>' + (s[1] === "d" ? '<p class="mm-note" id="mmNote"></p>' : "") + "</div>";
+          }).join("") + "</div>" +
+          '<div class="mm-buy"><p class="pair-price"><b id="pairNow"></b><s id="pairWas"></s></p><button type="button" class="btn btn-primary" id="addSet">Add the set</button></div>' +
         "</div>" +
       "</div></section>" +
       // 10,000 homes
@@ -217,37 +217,40 @@
       return Math.max(0, fs.findIndex(function (f) { return f.name === want; }));
     }
     function follow() { if (!own.d && pick.d !== mate()) { pick.d = mate(); own.f = false; } if (!own.f) fin.d = mateFinish(); }
+    function shot(k, id, f) { return "media/n/" + (k === "c" && f ? "p-" + id + "-" + P[id].finishes[f].k : id) + ".webp?v=2"; }
     function pairDraw() {
-      var sub = 0, sum = [];
+      var sub = 0;
       follow();
       SLOTS.forEach(function (s) {
         var k = s[1], id = s[2][pick[k]], x = P[id], f = x.finishes[fin[k]], el = $("#mm" + s[0], root), im = $("img", el), nm = $("#mm" + s[0] + "N", root), sw = $('[data-s="' + k + '"]', root);
-        // crib finishes have their own product photo; dressers only exist in their first finish
-        var own1 = k === "c" && fin.c, src = "media/n/" + (own1 ? "p-" + id + "-" + f.k : id) + ".webp?v=2";
-        sub += f.price; sum.push(x.full + " in " + f.name);
-        el.href = nm.href = V8.url(x); el.setAttribute("aria-label", "See the " + x.full); nm.textContent = x.full;
+        // crib finishes have their own product photo; dressers are only photographed in their first finish
+        var src = shot(k, id, fin[k]);
+        sub += f.price;
+        el.href = nm.href = V8.url(x); nm.textContent = x.full;
         $("#mm" + s[0] + "P", root).textContent = money(f.price);
-        $("#mm" + s[0] + "F", root).textContent = f.name;
-        if (k === "d") { var nt = $("#mmNote", root); nt.hidden = !fin.d; nt.textContent = "Photo shows " + x.finishes[0].name; }
+        if (k === "d") $("#mmNote", root).textContent = fin.d ? "Photo shows " + x.finishes[0].name : "";
         if (sw.dataset.id !== id) { sw.dataset.id = id; sw.innerHTML = x.finishes.map(function (o, i) { return '<button type="button" class="sw" data-n="' + i + '" aria-label="' + esc(o.name) + '" title="' + esc(o.name) + '" style="background:' + o.sw + '"></button>'; }).join(""); }
         $$("button", sw).forEach(function (b, i) { b.setAttribute("aria-pressed", i === fin[k]); });
-        if (im.getAttribute("src") !== src) { im.src = src; im.classList.toggle("shot", !!own1); el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
-        $$('[data-k="' + k + '"] button', root).forEach(function (b, i) { b.setAttribute("aria-pressed", i === pick[k]); });
+        if (im.getAttribute("src") !== src) { im.src = src; im.classList.toggle("shot", k === "c" && fin.c > 0); el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
       });
-      var tag = $("#mmTag", root); tag.textContent = "Made to match"; tag.hidden = pick.d !== mate();
       $("#pairWas", root).textContent = money(sub); $("#pairNow", root).textContent = money(sub * .85, true);
-      $("#pairSave", root).textContent = "You save " + money(sub * .15, true); $("#pairSum", root).textContent = sum.join(" + ");
     }
-    $$(".mm-th", root).forEach(function (g) {
-      g.addEventListener("click", function (e) {
-        var b = e.target.closest("button"), k = g.dataset.k; if (!b || pick[k] === +b.dataset.i) return;
-        pick[k] = +b.dataset.i;
-        if (k === "c") fin.c = 0; else { own.d = pick.d !== mate(); own.f = false; }
-        pairDraw();
+    function go(k, by) {
+      var a = k === "c" ? D.order.cribs : D.order.dressers, n = a.length;
+      pick[k] = (pick[k] + by + n) % n;
+      if (k === "c") fin.c = 0; else { own.d = pick.d !== mate(); own.f = false; }
+      pairDraw();
+      [-1, 1].forEach(function (d) { new Image().src = shot(k, a[(pick[k] + d + n) % n], 0); }); // the next press is instant
+    }
+    $$(".mm-col", root).forEach(function (c) {
+      var k = c.dataset.k, x0 = null, st = $(".mm-st", c);
+      c.addEventListener("click", function (e) {
+        var a = e.target.closest(".mm-ar"), b = e.target.closest(".sw");
+        if (a) go(k, +a.dataset.go);
+        else if (b) { fin[k] = +b.dataset.n; if (k === "d") own.f = true; pairDraw(); }
       });
-    });
-    $$(".mm-fin .swatches", root).forEach(function (g) {
-      g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; fin[g.dataset.s] = +b.dataset.n; if (g.dataset.s === "d") own.f = true; pairDraw(); });
+      st.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      st.addEventListener("touchend", function (e) { var dx = e.changedTouches[0].clientX - x0; if (x0 !== null && Math.abs(dx) > 45) go(k, dx < 0 ? 1 : -1); x0 = null; }, { passive: true });
     });
     pairDraw();
     $("#addSet", root).addEventListener("click", function () { V8.add(D.order.cribs[pick.c], fin.c, 1, { silent: true }); V8.add(D.order.dressers[pick.d], fin.d, 1); });
