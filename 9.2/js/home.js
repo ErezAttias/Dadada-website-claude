@@ -8,13 +8,13 @@
   // on the home page a hover shows the piece in a real room instead of the word
   var LIFE = { soho: "media/mom-soho.webp", bliss: "media/mom-bliss.webp", soho5: "media/mom-dr-soho.webp", bliss6: "media/s-bliss6.webp" };
   var LOGOS = [["brand-1", "Babylist"], ["brand-2", "Target"], ["brand-3", "Amazon"], ["brand-4", "Wayfair"], ["brand-5", "Albee Baby"], ["brand-6", "Modern Nursery"], ["brand-7", "Macklem's"]];
-  // [photo, crop, badge icon, badge name, headline figure, what it counts, detail]
+  // [photo, crop, words over the photo on hover, badge icon, title, text, line positions of the two hover words]
   var CERTS = [
-    ["c-air", "38% 40%", "cert-gg", "GREENGUARD Gold", "10,000+", "chemicals and VOCs tested for", "So the air in the nursery stays clean, day and night."],
-    ["c-beech", "50% 50%", "cert-tree", "European beech", "100%", "solid, kiln-dried wood", "All the way through. No MDF, particleboard or plastic fillers."],
-    ["c-safe", "50% 50%", "cert-leaf", "Non-toxic", "Zero", "toxic finishes", "Water-based only, free of lead, phthalates and formaldehyde."],
-    ["c-tested", "60% 50%", "cert-astm", "CPSC and ASTM", "3", "safety standards exceeded", "CPSC, ASTM and Health Canada, and every crib meets U.S. mandatory standards."],
-    ["c-best", "50% 60%", "cert-babylist", "Babylist 2023", "Best", "modern crib of 2023", "The title Babylist gave our Soho crib."]
+    ["c-air", "38% 40%", "Clean air", "cert-gg", "GREENGUARD Gold", "Tested for more than 10,000 chemicals and VOCs, so the nursery air stays clean.", "--t:19%;--bt:70%"],
+    ["c-beech", "50% 50%", "Solid wood", "cert-tree", "European beech", "Kiln-dried solid beech, all the way through. No MDF, particleboard or plastic fillers.", "--t:20%;--bt:72%"],
+    ["c-safe", "50% 50%", "Safe finish", "cert-leaf", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:17%;--bt:70%"],
+    ["c-tested", "60% 50%", "Safety tested", "cert-astm", "CPSC and ASTM", "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.", "--t:14%;--bt:52%"],
+    ["c-best", "50% 60%", "Best crib", "cert-babylist", "Babylist 2023", "The Soho crib was named Best Modern Crib by Babylist.", "--t:15%;--bt:36%"]
   ];
   // the V4 "happy homes" reel: films, photos and written reviews side by side
   // [kind, media or stars, caption or quote, product id, by]
@@ -78,19 +78,18 @@
       // certifications
       '<section data-mod="safe" class="sec" id="safe" aria-labelledby="safe-h"><div class="wrap">' +
         '<div class="sec-head"><div><h2 class="disp d2 c-orange" id="safe-h">Made safe,<br><b>made to last.</b></h2></div><div class="stack" style="--s:14px;max-width:44ch"><p class="lede">Every dadada crib is built by hand from solid beech, then tested by the people whose job is to be picky.</p></div></div>' +
-        '<ul class="proof" role="list">' + CERTS.map(function (c, i) { return '<li class="pf rv" style="--d:' + i * .07 + 's"><div class="pf-im"><img src="media/n/' + c[0] + '.webp" alt="" width="960" height="1192" style="object-position:' + c[1] + '" loading="lazy"><span class="pf-badge"><img src="assets/' + c[2] + '.png" alt="">' + c[3] + '</span></div><h3 class="pf-h"><b>' + c[4] + '</b> <span>' + c[5] + '</span></h3><p class="pf-p">' + c[6] + "</p></li>"; }).join("") + "</ul>" +
+        '<ul class="certs-row" role="list">' + CERTS.map(function (c, i) { var w = c[2].split(" "), st = ' style="object-position:' + c[1] + '" loading="lazy">'; return '<li class="cert rv" style="--d:' + i * .07 + 's;' + c[6] + '"><div class="cert-arch"><img class="cert-pic" src="media/n/' + c[0] + '.webp" alt=""' + st + '<span class="cert-big" aria-hidden="true"><span class="w1">' + w[0] + '</span><img class="cert-cut" src="media/n/' + c[0] + '-cut.webp" alt=""' + st + '<span class="w2">' + w[1] + '</span></span></div><span class="cert-mark"><img src="assets/' + c[3] + '.png" alt=""></span><h3>' + c[4] + '</h3><p>' + c[5] + "</p></li>"; }).join("") + "</ul>" +
         '<p class="scroll-hint">Swipe for more ' + svg.right.replace("<svg", '<svg width="16" height="16"') + "</p>" +
       "</div></section>" +
       // nursery set offer
       '<section data-mod="set" class="sec" aria-labelledby="set-h"><div class="wrap">' +
         '<div class="pair rv" id="pair">' +
           '<div class="pair-top"><h2 class="disp d2 c-orange" id="set-h">The matching pair.<br><b>15% off both.</b></h2><div class="pair-tot"><p class="pair-price"><b id="pairNow"></b><s id="pairWas"></s><span class="mm-save" id="pairSave"></span></p><div class="pair-cta"><button type="button" class="btn btn-primary" id="addSet">Add the set</button><a class="link" href="#/sets">See all sets <span aria-hidden="true">→</span></a></div></div></div>' +
-          '<div class="mm-room"><img class="mm-bg" src="media/n/room.webp" alt="" loading="lazy">' +
-            '<a class="mm-it" id="mmCrib"><img alt="" width="980" height="660"></a><a class="mm-it" id="mmDr"><img alt="" width="980" height="660"></a></div>' +
-          '<div class="mm-pick">' + [["Crib", "c", D.order.cribs], ["Dr", "d", D.order.dressers]].map(function (s) {
-            return '<div class="mm-col"><div class="mm-hd"><h3 id="mm' + s[0] + 'H">' + (s[1] === "c" ? "Pick a crib" : "Pick a dresser") + '</h3><p aria-live="polite"><a id="mm' + s[0] + 'N"></a><span id="mm' + s[0] + 'P"></span></p></div>' +
-              '<div class="mm-th" role="group" aria-labelledby="mm' + s[0] + 'H" data-k="' + s[1] + '">' + s[2].map(function (id, i) { return '<button type="button" data-i="' + i + '" aria-label="' + esc(P[id].full) + '"><img src="' + P[id].finishes[0].img + '" alt="" loading="lazy"></button>'; }).join("") + "</div></div>";
-          }).join("") + "</div>" +
+          '<div class="mm-duo">' + [["Crib", "c", D.order.cribs, "Crib"], ["Dr", "d", D.order.dressers, "Dresser"]].map(function (s) {
+            return '<div class="mm-col"><h3 class="mm-lbl" id="mm' + s[0] + 'H">' + s[3] + '</h3><a class="mm-it" id="mm' + s[0] + '"><img alt="" width="980" height="660"></a>' +
+              '<p class="mm-nm" aria-live="polite"><a id="mm' + s[0] + 'N"></a><span id="mm' + s[0] + 'P"></span></p>' +
+              '<div class="mm-th" role="group" aria-labelledby="mm' + s[0] + 'H" data-k="' + s[1] + '">' + s[2].map(function (id, i) { return '<button type="button" data-i="' + i + '" aria-label="' + esc(P[id].full) + '"><img src="media/n/' + id + '.webp?v=2" alt="" loading="lazy"></button>'; }).join("") + "</div></div>";
+          }).join('<span class="mm-plus" aria-hidden="true">+</span>') + "</div>" +
         "</div>" +
       "</div></section>" +
       // 10,000 homes
@@ -204,13 +203,13 @@
     V8.onLeave(function () { clearInterval(timer); document.removeEventListener("click", docClose); document.removeEventListener("keydown", escHot); });
 
     // set offer
-    // mix and match: both pieces stand whole in one room; every option is visible in the rows below
+    // mix and match: one whole piece per column; every option is visible in the row below it
     var pick = { c: D.order.cribs.indexOf("soho"), d: D.order.dressers.indexOf(D.sets.soho) };
     var SLOTS = [["Crib", "c", D.order.cribs], ["Dr", "d", D.order.dressers]];
     function pairDraw() {
       var sub = 0;
       SLOTS.forEach(function (s) {
-        var id = s[2][pick[s[1]]], x = P[id], el = $("#mm" + s[0], root), im = $("img", el), nm = $("#mm" + s[0] + "N", root), src = "media/n/" + id + ".webp";
+        var id = s[2][pick[s[1]]], x = P[id], el = $("#mm" + s[0], root), im = $("img", el), nm = $("#mm" + s[0] + "N", root), src = "media/n/" + id + ".webp?v=2";
         sub += x.finishes[0].price;
         el.href = nm.href = V8.url(x); el.setAttribute("aria-label", "See the " + x.full); nm.textContent = x.full;
         $("#mm" + s[0] + "P", root).textContent = money(x.finishes[0].price);
