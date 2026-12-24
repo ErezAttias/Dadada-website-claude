@@ -42,7 +42,7 @@
   var JPICS = {
     convertible: { hero: "media/n/j-convertible.webp", pos: "50% 50%", alt: "A couple on the nursery floor putting together a walnut Bliss crib" },
     sohocolors: { hero: "media/n/j-colors.webp", pos: "50% 50%", alt: "A woman laying a blanket over an Almond Milk and Walnut Soho crib" },
-    safety101: { hero: "media/n/j-safety.webp", pos: "50% 50%", alt: "A grandmother pressing the mattress of a Soho crib to check that it is firm" }
+    safety101: { hero: "media/n/j-safety2.webp", pos: "50% 50%", alt: "A grandmother pressing the mattress of a Soho crib to check that it is firm" }
   };
   var STAGES = [["stage-1", "A mother with short hair settling her newborn in a natural Soho crib, cream walls", "Newborn", "The mattress platform lowers as they learn to stand.", "Crib · included"], ["stage-2", "The same crib as a toddler bed with a half rail; the walls are green now and her hair is longer", "Toddler", "One side comes off so they can climb in on their own.", "Conversion kit · $120"], ["stage-3", "The same crib as a day bed in a terracotta room; mother and child read together", "Day bed", "No rails at all. A seat for reading together.", "Same kit · nothing extra"]];
 
