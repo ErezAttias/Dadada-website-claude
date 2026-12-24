@@ -38,6 +38,12 @@
   // per-card size and line positions of the hover words, from the original V8 (--fs in px at a 314px card)
   // the fan: film, review, film, review, film; the arrows move two steps so a film stays in the middle
   var SEQ = (function () { var v = ROOMS.filter(function (r) { return r[0] === "v"; }), q = ROOMS.filter(function (r) { return r[0] === "q"; }), out = []; v.forEach(function (x, i) { out.push(x, q[i % q.length]); }); return out; })();
+  // photos for the three stories on the home page; the stories themselves keep their own
+  var JPICS = {
+    convertible: { hero: "media/n/j-convertible.webp", pos: "50% 50%", alt: "A couple on the nursery floor putting together a walnut Bliss crib" },
+    sohocolors: { hero: "media/n/j-colors.webp", pos: "50% 50%", alt: "A woman laying a blanket over an Almond Milk and Walnut Soho crib" },
+    safety101: { hero: "media/n/j-safety.webp", pos: "50% 50%", alt: "A grandmother pressing the mattress of a Soho crib to check that it is firm" }
+  };
   var STAGES = [["stage-1", "62% 50%", "Newborn", "The mattress platform lowers as they learn to stand.", "Crib · included"], ["stage-2", "60% 50%", "Toddler", "One side comes off so they can climb in on their own.", "Conversion kit · $120"], ["stage-3", "52% 50%", "Day bed", "No rails at all. A seat for reading together.", "Same kit · nothing extra"]];
 
   var CATS = [["cribs", "Cribs", "room-soho-brownstone.webp", "crib"], ["dressers", "Dressers", "s-soho5.webp", "dresser"], ["kids", "Toddler &amp; kids", "stl-kids.webp", "kids"], ["sets", "Nursery sets", "mom-dr-soho.webp", null]];
@@ -112,8 +118,8 @@
         '<div class="row mt-m" style="--s:18px"><a class="btn btn-primary" href="#/cribs">Shop convertible cribs</a></div></div>' +
       "</div></section>" +
       // journal
-      '<section data-mod="journal" class="sec" aria-labelledby="jr-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="jr-h">Read up. <b>Rest easy.</b></h2><a class="link" href="#/journal">All stories</a></div><div class="jgrid scroll">' +
-        D.journal.slice(0, 3).map(function (j, i) { return V8.jcard(j, i); }).join("") + "</div></div>" +
+      '<section data-mod="journal" class="sec info" aria-labelledby="jr-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="jr-h">Read up. <b>Rest easy.</b></h2><a class="link" href="#/journal">All stories</a></div><div class="jgrid scroll">' +
+        D.journal.slice(0, 3).map(function (j, i) { return V8.jcard(Object.assign({}, j, JPICS[j.id]), i); }).join("") + "</div></div>" +
       // faq, in the same white section as the journal
       '<div class="wrap faqblock"><div class="stack" style="--s:10px"><h3 class="fq-h" id="fq-h">Good questions, <b>honest answers.</b></h3><p class="muted">Mattresses, conversions, delivery:<br>what parents ask us before they buy.</p></div>' +
         '<div class="acc">' + faq.map(function (x) { return "<details><summary>" + esc(x.q) + '</summary><div class="acc-body">' + esc(x.a) + "</div></details>"; }).join("") + "</div></div></section>" +
