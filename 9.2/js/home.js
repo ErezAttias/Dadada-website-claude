@@ -42,9 +42,9 @@
   var JPICS = {
     convertible: { hero: "media/n/j-convertible.webp", pos: "50% 50%", alt: "A couple on the nursery floor putting together a walnut Bliss crib" },
     sohocolors: { hero: "media/n/j-colors.webp", pos: "50% 50%", alt: "A woman laying a blanket over an Almond Milk and Walnut Soho crib" },
-    safety101: { hero: "media/n/j-safety2.webp", pos: "50% 50%", alt: "A grandmother pressing the mattress of a Soho crib to check that it is firm" }
+    safety101: { hero: "media/n/j-safety3.webp", pos: "50% 50%", alt: "A father kneeling on the floor, tightening a bolt on a Soho crib with a hex key, the instructions and a coffee beside him" }
   };
-  var STAGES = [["stage2-1", "A mother with short hair leaning into a natural Soho crib, her hand on her newborn, cream walls", "Newborn", "The mattress platform lowers as they learn to stand.", "Crib · included"], ["stage2-2", "The same crib as a toddler bed with a half rail; green walls, her hair to her shoulders, her toddler reaching for a toy car", "Toddler", "One side comes off so they can climb in on their own.", "Conversion kit · $120"], ["stage2-3", "The same crib as a day bed in a terracotta room; her hair is long now and she reads with her child", "Day bed", "No rails at all. A seat for reading together.", "Same kit · nothing extra"]];
+  var STAGES = [["stage3-1", "A mother with cropped copper hair and a striped rugby shirt leans into a natural Soho crib, laughing, her hand on her newborn", "Newborn", "The mattress platform lowers as they learn to stand.", "Crib · included"], ["stage3-2", "The same crib as a toddler bed with a half rail; her curls are chin length now and she makes a funny face as her toddler reaches for a toy car", "Toddler", "One side comes off so they can climb in on their own.", "Conversion kit · $120"], ["stage3-3", "The same crib as a day bed; her copper curls are long now and she acts out a picture book for her giggling child", "Day bed", "No rails at all. A seat for reading together.", "Same kit · nothing extra"]];
 
   var CATS = [["cribs", "Cribs", "room-soho-brownstone.webp", "crib"], ["dressers", "Dressers", "s-soho5.webp", "dresser"], ["kids", "Toddler &amp; kids", "stl-kids.webp", "kids"], ["sets", "Nursery sets", "mom-dr-soho.webp", null]];
 
@@ -121,7 +121,7 @@
       '<section data-mod="journal" class="sec info" aria-labelledby="jr-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="jr-h">Read up. <b>Rest easy.</b></h2><a class="link" href="#/journal">All stories</a></div><div class="jgrid scroll">' +
         D.journal.slice(0, 3).map(function (j, i) { return V8.jcard(Object.assign({}, j, JPICS[j.id]), i); }).join("") + "</div></div>" +
       // faq, in the same white section as the journal
-      '<div class="wrap faqblock"><div class="stack" style="--s:10px"><h3 class="fq-h" id="fq-h">Good questions, <b>honest answers.</b></h3><p class="muted">Mattresses, conversions, delivery:<br>what parents ask us before they buy.</p></div>' +
+      '<div class="wrap faqblock"><div class="stack" style="--s:10px"><h3 class="fq-h" id="fq-h">Good questions,<br><b class="nowrap">honest answers.</b></h3><p class="muted">Mattresses, conversions, delivery:<br>what parents ask us before they buy.</p></div>' +
         '<div class="acc">' + faq.map(function (x) { return "<details><summary>" + esc(x.q) + '</summary><div class="acc-body">' + esc(x.a) + "</div></details>"; }).join("") + "</div></div></section>" +
       // social-style film feed: two rows, a Load more button adds two more
       '<section data-mod="feed" class="sec feed-sec" aria-labelledby="feed-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="feed-h">Scroll <b>their nurseries.</b></h2><a class="link" href="https://instagram.com/dadadababyusa" target="_blank" rel="noopener">@dadadababyusa</a></div>' +
