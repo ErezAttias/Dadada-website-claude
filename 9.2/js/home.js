@@ -44,7 +44,7 @@
     sohocolors: { hero: "media/n/j-colors.webp", pos: "50% 50%", alt: "A woman laying a blanket over an Almond Milk and Walnut Soho crib" },
     safety101: { hero: "media/n/j-safety.webp", pos: "50% 50%", alt: "A grandmother pressing the mattress of a Soho crib to check that it is firm" }
   };
-  var STAGES = [["stage-1", "62% 50%", "Newborn", "The mattress platform lowers as they learn to stand.", "Crib · included"], ["stage-2", "60% 50%", "Toddler", "One side comes off so they can climb in on their own.", "Conversion kit · $120"], ["stage-3", "52% 50%", "Day bed", "No rails at all. A seat for reading together.", "Same kit · nothing extra"]];
+  var STAGES = [["stage-1", "A mother with short hair settling her newborn in a natural Soho crib, cream walls", "Newborn", "The mattress platform lowers as they learn to stand.", "Crib · included"], ["stage-2", "The same crib as a toddler bed with a half rail; the walls are green now and her hair is longer", "Toddler", "One side comes off so they can climb in on their own.", "Conversion kit · $120"], ["stage-3", "The same crib as a day bed in a terracotta room; mother and child read together", "Day bed", "No rails at all. A seat for reading together.", "Same kit · nothing extra"]];
 
   var CATS = [["cribs", "Cribs", "room-soho-brownstone.webp", "crib"], ["dressers", "Dressers", "s-soho5.webp", "dresser"], ["kids", "Toddler &amp; kids", "stl-kids.webp", "kids"], ["sets", "Nursery sets", "mom-dr-soho.webp", null]];
 
@@ -112,7 +112,7 @@
       "</section>" +
       // toddler stages
       '<section data-mod="toddler" class="sec" id="toddler" aria-labelledby="tod-h"><div class="wrap tod">' +
-        '<div class="tod-imgs rv" id="todImgs">' + STAGES.map(function (s, i) { return '<img class="' + (i ? "" : "on") + '" src="assets/' + s[0] + '.webp" alt="' + s[2] + ' stage" style="object-position:' + s[1] + '" loading="lazy">'; }).join("") + "</div>" +
+        '<div class="tod-imgs rv" id="todImgs">' + STAGES.map(function (s, i) { return '<img class="' + (i ? "" : "on") + '" src="media/n/' + s[0] + '.webp" alt="' + s[1] + '" loading="lazy">'; }).join("") + "</div>" +
         '<div><h2 class="disp d2 c-orange" id="tod-h">Bought once.<br><b class="nowrap">Slept in for years.</b></h2><p class="lede mt-m">A dadada crib changes as your child does. Add the $120 conversion kit and it becomes a toddler bed, then a day bed: the same solid wood from the first night to the first big-kid bed.</p>' +
         '<div class="stages" role="tablist" aria-label="Crib stages">' + STAGES.map(function (s, i) { return '<button type="button" class="stage" role="tab" aria-selected="' + !i + '" data-stage="' + i + '"><b>' + s[2] + "</b><em>" + s[4] + "</em><span>" + s[3] + "</span></button>"; }).join("") + "</div>" +
         '<div class="row mt-m" style="--s:18px"><a class="btn btn-primary" href="#/cribs">Shop convertible cribs</a></div></div>' +

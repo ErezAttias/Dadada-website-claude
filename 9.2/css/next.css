@@ -51,3 +51,9 @@
 .info .acc, .info .acc details { border-color: rgba(8, 36, 65, .18); }
 .info .acc summary::after { background-color: var(--white); }
 .info .acc details[open] summary::after { background-color: var(--lime); }
+
+/* crib stages: the bed sits in the same spot in all three photos, so the new photo fades in over the old one,
+   which stays solid underneath until the fade is done: the bed holds still while the room changes */
+.tod-imgs img { z-index: 0; transition: opacity 0s linear .95s; }
+.tod-imgs img.on { z-index: 1; transition: opacity .9s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .tod-imgs img, .tod-imgs img.on { transition: none; } }
