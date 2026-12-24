@@ -57,3 +57,13 @@
 .tod-imgs img { z-index: 0; transition: opacity 0s linear .95s; }
 .tod-imgs img.on { z-index: 1; transition: opacity .9s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { .tod-imgs img, .tod-imgs img.on { transition: none; } }
+
+/* mix & match: headline, price and button share one row, the products come right under it.
+   Phones keep the price and button after the products, where the choice has been made */
+@media (min-width: 700px) {
+  #pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: clamp(20px, 2vw, 32px) 32px; }
+  #pair .pair-top { margin: 0; }
+  #pair .mm-duo { grid-column: 1 / -1; grid-row: 2; }
+  #pair .mm-buy { grid-column: 2; grid-row: 1; margin: 0; gap: clamp(18px, 2vw, 32px); }
+  #pair .pair-price { flex-direction: row-reverse; font-variant-numeric: tabular-nums; }
+}
