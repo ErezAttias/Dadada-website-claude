@@ -464,7 +464,7 @@ main:focus { outline: none; }
 /* headline in the middle of the frame; subtitle bottom-left, rating and button bottom-right (original V8 layout) */
 .hero { align-items: end; }
 .hero-in { padding-block: calc(var(--nav-h) + 40px) clamp(32px, 3.4vw, 56px); display: grid; }
-.hero h1 { position: absolute; left: 50%; top: calc(50% - var(--strip-h) / 2); transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 2 * var(--gut)); margin: 0; text-align: center; color: var(--lime); font-size: clamp(40px, 5.2vw, 104px); line-height: 1.02; }
+.hero h1 { position: absolute; left: 50%; top: calc(50% - var(--strip-h) / 2); transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 2 * var(--gut)); margin: 0; text-align: center; color: var(--lime); font-size: clamp(40px, 5.2vw, 104px); line-height: 1.14; }
 .hero h1 .ln { display: block; white-space: nowrap; }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
 .hero-foot .lede { margin: 0; max-width: none; color: rgba(255, 255, 255, .92); font-weight: 600; }
