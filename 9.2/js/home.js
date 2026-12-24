@@ -235,7 +235,7 @@
       });
       $("#pairWas", root).textContent = money(sub); $("#pairNow", root).textContent = money(sub * .85, true);
     }
-    function go(k, by) {
+    function swap(k, by) {
       var a = k === "c" ? D.order.cribs : D.order.dressers, n = a.length;
       pick[k] = (pick[k] + by + n) % n;
       if (k === "c") fin.c = 0; else { own.d = pick.d !== mate(); own.f = false; }
@@ -246,11 +246,11 @@
       var k = c.dataset.k, x0 = null, st = $(".mm-st", c);
       c.addEventListener("click", function (e) {
         var a = e.target.closest(".mm-ar"), b = e.target.closest(".sw");
-        if (a) go(k, +a.dataset.go);
+        if (a) swap(k, +a.dataset.go);
         else if (b) { fin[k] = +b.dataset.n; if (k === "d") own.f = true; pairDraw(); }
       });
       st.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-      st.addEventListener("touchend", function (e) { var dx = e.changedTouches[0].clientX - x0; if (x0 !== null && Math.abs(dx) > 45) go(k, dx < 0 ? 1 : -1); x0 = null; }, { passive: true });
+      st.addEventListener("touchend", function (e) { var dx = e.changedTouches[0].clientX - x0; if (x0 !== null && Math.abs(dx) > 45) swap(k, dx < 0 ? 1 : -1); x0 = null; }, { passive: true });
     });
     pairDraw();
     $("#addSet", root).addEventListener("click", function () { V8.add(D.order.cribs[pick.c], fin.c, 1, { silent: true }); V8.add(D.order.dressers[pick.d], fin.d, 1); });
