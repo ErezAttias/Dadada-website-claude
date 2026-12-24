@@ -22,16 +22,17 @@
 
 /* mix and match: one calm surface, one whole crib and one whole dresser, arrows to change either */
 .mm-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--paper); }
-.mm-col { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding: clamp(24px, 2.4vw, 40px) clamp(12px, 2.4vw, 40px) clamp(20px, 2vw, 32px); }
+.mm-col { --edge: calc(clamp(12px, 2.4vw, 40px) + 48px); position: relative; overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding: clamp(24px, 2.4vw, 40px) clamp(12px, 2.4vw, 40px) clamp(20px, 2vw, 32px); }
 .mm-st { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: clamp(4px, 1.4vw, 24px); width: 100%; touch-action: pan-y; }
-.mm-ar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--white); color: var(--ink); transition: background .2s, color .2s; }
+/* a piece on the move melts away under the arrows; nothing rests in this strip */
+.mm-col::before, .mm-col::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: var(--edge); background: linear-gradient(90deg, var(--paper) 25%, transparent); pointer-events: none; }
+.mm-col::after { left: auto; right: 0; scale: -1 1; }
+.mm-ar { position: relative; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--white); color: var(--ink); transition: background .2s, color .2s; }
 .mm-ar svg { width: 20px; height: 20px; }
 .mm-ar:hover { background: var(--ink); color: var(--white); }
-.mm-it { display: block; height: clamp(230px, calc(100svh - var(--nav-h) - 460px), 480px); }
-.mm-it img { width: 100%; height: 100%; object-fit: contain; }
+.mm-it { position: relative; display: block; width: 100%; height: clamp(230px, calc(100svh - var(--nav-h) - 460px), 480px); }
+.mm-it img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .mm-it img.shot { mix-blend-mode: multiply; }
-.mm-it.in img { animation: mm-in .45s var(--ease); }
-@keyframes mm-in { from { opacity: 0; } }
 .mm-nm { margin: 14px 0 16px; font-size: clamp(19px, 1.4vw, 23px); letter-spacing: -.015em; text-align: center; }
 .mm-nm a { font-weight: 700; color: var(--ink); }
 .mm-nm a:hover { color: var(--orange-ink); }
@@ -40,9 +41,8 @@
 .mm-col .sw { width: 24px; height: 24px; }
 .mm-note { min-height: 22px; margin-top: 12px; font-size: 15px; line-height: 22px; text-align: center; color: var(--ink-2); }
 .mm-buy { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(20px, 2vw, 32px); }
-@media (max-width: 899px) { .mm-st { grid-template-columns: 44px minmax(0, 1fr) 44px; } .mm-ar { width: 44px; height: 44px; } .mm-it { height: auto; } }
+@media (max-width: 899px) { .mm-st { grid-template-columns: 44px minmax(0, 1fr) 44px; } .mm-ar { width: 44px; height: 44px; } .mm-col { --edge: calc(clamp(12px, 2.4vw, 40px) + 44px); } .mm-it { height: auto; aspect-ratio: 980 / 660; } }
 @media (max-width: 699px) { .mm-duo { grid-template-columns: minmax(0, 1fr); } .mm-it img { scale: 1.16; } .mm-nm { margin-top: 20px; } .mm-col + .mm-col { padding-top: 8px; } .mm-buy .pair-price { flex-wrap: wrap; gap: 2px 10px; } }
-@media (prefers-reduced-motion: reduce) { .mm-it.in img { animation: none; } }
 
 /* stories + questions: their own coloured ground, so it reads as walking into the information area */
 .info { background: #dfe7f3; }

@@ -94,7 +94,7 @@
           '<div class="pair-top"><h2 class="disp d2 c-orange" id="set-h">The matching pair.<br><b>15% off both.</b></h2></div>' +
           '<div class="mm-duo">' + [["Crib", "c", "crib"], ["Dr", "d", "dresser"]].map(function (s) {
             return '<div class="mm-col" role="group" aria-label="Pick a ' + s[2] + '" data-k="' + s[1] + '">' +
-              '<div class="mm-st"><button type="button" class="mm-ar" data-go="-1" aria-label="Previous ' + s[2] + '">' + svg.left + '</button><a class="mm-it" id="mm' + s[0] + '" tabindex="-1" aria-hidden="true"><img alt="" width="980" height="660"></a><button type="button" class="mm-ar" data-go="1" aria-label="Next ' + s[2] + '">' + svg.right + "</button></div>" +
+              '<div class="mm-st"><button type="button" class="mm-ar" data-go="-1" aria-label="Previous ' + s[2] + '">' + svg.left + '</button><a class="mm-it" id="mm' + s[0] + '" tabindex="-1" aria-hidden="true"></a><button type="button" class="mm-ar" data-go="1" aria-label="Next ' + s[2] + '">' + svg.right + "</button></div>" +
               '<p class="mm-nm" aria-live="polite"><a id="mm' + s[0] + 'N"></a> <span id="mm' + s[0] + 'P"></span></p>' +
               '<div class="swatches" role="group" aria-label="' + s[2] + ' finish" data-s="' + s[1] + '"></div>' + (s[1] === "d" ? '<p class="mm-note" id="mmNote"></p>' : "") + "</div>";
           }).join("") + "</div>" +
@@ -224,20 +224,72 @@
     }
     function follow() { if (!own.d && pick.d !== mate()) { pick.d = mate(); own.f = false; } if (!own.f) fin.d = mateFinish(); }
     function shot(k, id, f) { return "media/n/" + (k === "c" && f ? "p-" + id + "-" + P[id].finishes[f].k : id) + ".webp?v=2"; }
-    function pairDraw() {
+    // each slot is a track: photos sit side by side on it and a soft spring moves the track, so a press in the
+    // middle of a move just carries on. A new finish, or a dresser that follows the crib, fades in place instead.
+    var lib = {}, tracks = {};
+    function photo(src) {
+      var i = lib[src];
+      if (!i) {
+        i = lib[src] = new Image(); i.alt = ""; i.src = src;
+        if (/\/p-/.test(src)) i.className = "shot";
+        i.ready = i.decode ? i.decode().catch(function () {}) : Promise.resolve();
+      }
+      return i;
+    }
+    function drop(i) { if (i.fade) { i.fade.cancel(); i.fade = null; } if (i.parentNode) i.parentNode.removeChild(i); }
+    function fade(i, on, done) {
+      var from = i.fade ? getComputedStyle(i).opacity : on ? 0 : 1, a = i.animate([{ opacity: from }, { opacity: on ? 1 : 0 }], { duration: 420, easing: "ease-in-out", fill: "both" });
+      if (i.fade) i.fade.cancel();
+      i.fade = a;
+      a.onfinish = function () { if (done) done(); else { a.cancel(); i.fade = null; } };
+    }
+    function place(t) { $$("img", t.el).forEach(function (i) { i.style.transform = i.at === t.pos ? "" : "translate3d(" + (i.at - t.pos) * t.gap + "px,0,0)"; }); }
+    function run(t) {
+      if (t.raf) return;
+      var last = 0;
+      t.raf = requestAnimationFrame(function step(now) {
+        var W = 10, dt = last ? Math.min(.034, (now - last) / 1000) : .016, d = t.pos - t.to, c = t.v + W * d, e = Math.exp(-W * dt);
+        last = now;
+        t.pos = t.to + (d + c * dt) * e; t.v = (t.v - W * c * dt) * e;
+        var done = Math.abs(t.pos - t.to) < .0008 && Math.abs(t.v) < .01;
+        if (done) { t.pos = t.to; t.v = 0; }
+        place(t);
+        if (done) { t.raf = 0; $$("img", t.el).forEach(function (i) { if (i.at !== t.to) drop(i); }); } else t.raf = requestAnimationFrame(step);
+      });
+    }
+    function show(el, src, dir) {
+      var t = tracks[el.id] || (tracks[el.id] = { el: el, pos: 0, v: 0, to: 0, raf: 0, n: 0 }), n = photo(src);
+      if (t.src === src) return;
+      t.src = src;
+      var at = t.n += reduce ? 0 : dir || 0;
+      n.ready.then(function () {
+        var now = t.src === src, here = $$("img", el).filter(function (i) { return i !== n && i.at === at; });
+        if (!now && at === t.n) return;
+        if (n.parentNode !== el || n.at !== at) { drop(n); n.at = at; el.appendChild(n); if (here.length && !reduce && n.animate) fade(n, true); }
+        else if (n.fade) fade(n, true);
+        here.forEach(function (i) { if (reduce || !i.animate) drop(i); else fade(i, false, function () { drop(i); }); });
+        if (at === t.n) t.to = at;
+        t.gap = el.closest(".mm-col").offsetWidth * .9;
+        place(t);
+        if (t.pos !== t.to) run(t);
+      });
+    }
+    function pairDraw(moved, dir) {
       var sub = 0;
       follow();
       SLOTS.forEach(function (s) {
-        var k = s[1], id = s[2][pick[k]], x = P[id], f = x.finishes[fin[k]], el = $("#mm" + s[0], root), im = $("img", el), nm = $("#mm" + s[0] + "N", root), sw = $('[data-s="' + k + '"]', root);
+        var k = s[1], id = s[2][pick[k]], x = P[id], f = x.finishes[fin[k]], el = $("#mm" + s[0], root), nm = $("#mm" + s[0] + "N", root), sw = $('[data-s="' + k + '"]', root);
         // crib finishes have their own product photo; dressers are only photographed in their first finish
         var src = shot(k, id, fin[k]);
         sub += f.price;
         el.href = nm.href = V8.url(x); nm.textContent = x.full;
         $("#mm" + s[0] + "P", root).textContent = money(f.price);
         if (k === "d") $("#mmNote", root).textContent = fin.d ? "Photo shows " + x.finishes[0].name : "";
-        if (sw.dataset.id !== id) { sw.dataset.id = id; sw.innerHTML = x.finishes.map(function (o, i) { return '<button type="button" class="sw" data-n="' + i + '" aria-label="' + esc(o.name) + '" title="' + esc(o.name) + '" style="background:' + o.sw + '"></button>'; }).join(""); }
+        if (sw.dataset.id !== id) {
+          if (sw.dataset.id && !reduce && sw.animate) [nm.parentNode, sw].forEach(function (t) { t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: "ease-out" }); });
+          sw.dataset.id = id; sw.innerHTML = x.finishes.map(function (o, i) { return '<button type="button" class="sw" data-n="' + i + '" aria-label="' + esc(o.name) + '" title="' + esc(o.name) + '" style="background:' + o.sw + '"></button>'; }).join(""); }
         $$("button", sw).forEach(function (b, i) { b.setAttribute("aria-pressed", i === fin[k]); });
-        if (im.getAttribute("src") !== src) { im.src = src; im.classList.toggle("shot", k === "c" && fin.c > 0); el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
+        show(el, src, k === moved ? dir : 0);
       });
       $("#pairWas", root).textContent = money(sub); $("#pairNow", root).textContent = money(sub * .85, true);
     }
@@ -245,8 +297,7 @@
       var a = k === "c" ? D.order.cribs : D.order.dressers, n = a.length;
       pick[k] = (pick[k] + by + n) % n;
       if (k === "c") fin.c = 0; else { own.d = pick.d !== mate(); own.f = false; }
-      pairDraw();
-      [-1, 1].forEach(function (d) { new Image().src = shot(k, a[(pick[k] + d + n) % n], 0); }); // the next press is instant
+      pairDraw(k, by);
     }
     $$(".mm-col", root).forEach(function (c) {
       var k = c.dataset.k, x0 = null, st = $(".mm-st", c);
@@ -259,6 +310,15 @@
       st.addEventListener("touchend", function (e) { var dx = e.changedTouches[0].clientX - x0; if (x0 !== null && Math.abs(dx) > 45) swap(k, dx < 0 ? 1 : -1); x0 = null; }, { passive: true });
     });
     pairDraw();
+    // all the photos are ready before the section is on screen, so no press waits for the network
+    var pio = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      pio.disconnect();
+      SLOTS.forEach(function (s) { s[2].forEach(function (id) { photo(shot(s[1], id, 0)); }); });
+      D.order.cribs.forEach(function (id) { P[id].finishes.forEach(function (f, i) { photo(shot("c", id, i)); }); });
+    }, { rootMargin: "900px 0px" });
+    pio.observe($(".mm-duo", root));
+    V8.onLeave(function () { pio.disconnect(); });
     $("#addSet", root).addEventListener("click", function () { V8.add(D.order.cribs[pick.c], fin.c, 1, { silent: true }); V8.add(D.order.dressers[pick.d], fin.d, 1); });
 
     // homes: fan opens and films play only while on screen
