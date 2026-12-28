@@ -67,3 +67,82 @@
   #pair .mm-buy { grid-column: 2; grid-row: 1; margin: 0; gap: clamp(18px, 2vw, 32px); }
   #pair .pair-price { flex-direction: row-reverse; font-variant-numeric: tabular-nums; }
 }
+
+/* product page: the gallery stays in view beside the long buy column and lets go where the reviews begin.
+   It is kept inside the screen (one row of thumbnails, photo no taller than what is left) so nothing is cut off while it is held */
+@media (min-width: 900px) {
+  .pdp .gal { position: sticky; top: calc(var(--nav-h) + 20px); }
+  .pdp .gal-main { width: 100%; max-height: max(320px, calc(100vh - var(--nav-h) - 5.4vw - 64px)); }
+  .pdp .gal-thumbs { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+  .pdp .gal-thumbs button.is-vid::after { width: 22px; height: 22px; }
+}
+#reviews { scroll-margin-top: var(--nav-h); }
+#reviews + .pw { padding-top: var(--sec); }
+
+/* Afterpay */
+.ap { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; line-height: 1.5; }
+.buy .ap { margin-top: -8px; }
+.ap-logo { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; color: #000; vertical-align: middle; }
+.ap-logo svg { width: 22px; height: 22px; }
+.ap-i { position: relative; flex: none; width: 18px; height: 18px; padding: 0; border: 1.5px solid var(--ink-2); border-radius: 50%; background: none; color: var(--ink-2); font: 700 11px/1 Georgia, serif; }
+.ap-i::after { content: ""; position: absolute; inset: -13px; }
+.ap-i:hover { border-color: var(--ink); color: var(--ink); }
+.os-total + .ap { justify-content: flex-end; margin-top: 8px; font-size: 14px; }
+.express { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.express .x-ap { background: var(--white); border: 1.5px solid var(--ink); }
+.ap-dlg { width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: var(--r-lg); background: var(--white); color: var(--ink); }
+.ap-dlg::backdrop { background: rgba(8, 36, 65, .45); }
+.ap-in { position: relative; display: grid; gap: 14px; padding: 32px; }
+.ap-in ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.ap-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; }
+
+/* crib stages on phones and tablets: headline first, then the photo with the three stages right under it,
+   so a tap (or a swipe on the photo) and the change it makes are always on screen together */
+.tod-now { display: none; }
+@media (max-width: 899px) {
+  .tod { gap: 0; }
+  .tod > div:not(.tod-imgs) { display: contents; }
+  .tod h2 { order: 1; } .tod .lede { order: 2; margin-top: 14px; }
+  .tod-imgs { order: 3; margin-top: 28px; touch-action: pan-y; }
+  .tod .stages { order: 4; margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--line-2); }
+  .tod .stage { display: block; min-height: 56px; padding: 0 4px; text-align: center; border-radius: 0; overflow: visible; }
+  .tod .stage em, .tod .stage span { display: none; }
+  .tod .stage b { font-size: 17px; color: var(--ink-2); }
+  .tod .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--blue); transform: scaleX(0); transition: transform .35s var(--ease); }
+  .tod .stage[aria-selected="true"] { background: none; }
+  .tod .stage[aria-selected="true"] b { color: var(--blue); }
+  .tod .stage[aria-selected="true"]::after { transform: none; }
+  .tod-now { order: 5; display: grid; gap: 4px; align-content: start; min-height: 74px; margin: 16px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+  .tod-now b { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-ink); }
+  .tod .row { order: 6; }
+}
+
+/* homes on phones: a row that follows the finger. One film or review at a time, big enough to read, the next one peeking in */
+.fan-bar { display: none; }
+@media (max-width: 720px) {
+  .fan { --w: min(74vw, 340px); display: flex; gap: 12px; height: auto; margin-top: 28px; padding: 0 calc((100% - var(--w)) / 2); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .fan::-webkit-scrollbar { display: none; }
+  .fan .fc, .fan:not(.in) .fc { position: relative; top: auto; left: auto; flex: none; width: var(--w); aspect-ratio: 9 / 15; opacity: 1 !important; pointer-events: auto !important; transform: none; box-shadow: none; scroll-snap-align: center; scroll-snap-stop: always; }
+  .fan .fc.q { gap: 18px; padding: 26px 22px; }
+  .fan .fc.q blockquote { font-size: 21px; line-height: 1.38; overflow: hidden; }
+  .fan .fc.q figcaption { font-size: 14px; }
+  .fan-nav { display: none; }
+  .fan-bar { display: block; width: 132px; height: 3px; margin: 24px auto 0; background: var(--line-2); overflow: hidden; }
+  .fan-bar i { display: block; height: 100%; background: var(--ink); }
+}
+
+/* the row of proofs on phones and tablets: icon and text line up with the photo's left edge, like the headline above */
+@media (max-width: 1099px) {
+  .cert { justify-items: start; text-align: left; }
+  .cert-mark { margin-left: -4px; }
+  .cert p { text-wrap: pretty; }
+}
+
+/* product cards on small screens: the label keeps clear of the heart; "Sale" takes its own line above it */
+@media (max-width: 720px) {
+  .pcard-kick { top: 23px; right: 52px; line-height: 14px; letter-spacing: .1em; }
+  .pcard-kick:has(.sale) { top: 14px; }
+  .pcard-kick .sale { display: block; margin: 0 0 3px; }
+  .os-total + .ap { justify-content: flex-start; gap: 6px; margin-bottom: 8px; font-size: 13px; white-space: nowrap; }
+  .os-total + .ap .ap-logo { gap: 4px; } .os-total + .ap svg { width: 18px; height: 18px; }
+}

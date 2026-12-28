@@ -109,12 +109,14 @@
           return '<figure class="fc v" data-i="' + i + '"><video muted loop playsinline preload="none" poster="media/' + r[1] + '.webp" aria-label="' + esc(r[2]) + '"><source data-src="media/v/' + r[1] + '.webm" type="video/webm"><source data-src="media/v/' + r[1] + '.mp4" type="video/mp4"></video></figure>';
         }).join("") + "</div>" +
         '<div class="fan-nav"><button type="button" class="icon-btn" id="fanPrev" aria-label="Previous">' + svg.left + '</button><button type="button" class="icon-btn" id="fanNext" aria-label="Next">' + svg.right + "</button></div>" +
+        '<div class="fan-bar" aria-hidden="true"><i id="fanBar"></i></div>' +
       "</section>" +
       // toddler stages
       '<section data-mod="toddler" class="sec" id="toddler" aria-labelledby="tod-h"><div class="wrap tod">' +
         '<div class="tod-imgs rv" id="todImgs">' + STAGES.map(function (s, i) { return '<img class="' + (i ? "" : "on") + '" src="media/n/' + s[0] + '.webp" alt="' + s[1] + '" loading="lazy">'; }).join("") + "</div>" +
         '<div><h2 class="disp d2 c-orange" id="tod-h">Bought once.<br><b class="nowrap">Slept in for years.</b></h2><p class="lede mt-m">A dadada crib changes as your child does. Add the $120 conversion kit and it becomes a toddler bed, then a day bed: the same solid wood from the first night to the first big-kid bed.</p>' +
         '<div class="stages" role="tablist" aria-label="Crib stages">' + STAGES.map(function (s, i) { return '<button type="button" class="stage" role="tab" aria-selected="' + !i + '" data-stage="' + i + '"><b>' + s[2] + "</b><em>" + s[4] + "</em><span>" + s[3] + "</span></button>"; }).join("") + "</div>" +
+        '<p class="tod-now" id="todNow" aria-live="off"></p>' +
         '<div class="row mt-m" style="--s:18px"><a class="btn btn-primary" href="#/cribs">Shop convertible cribs</a></div></div>' +
       "</div></section>" +
       // journal
@@ -322,8 +324,21 @@
     $("#addSet", root).addEventListener("click", function () { V8.add(D.order.cribs[pick.c], fin.c, 1, { silent: true }); V8.add(D.order.dressers[pick.d], fin.d, 1); });
 
     // homes: fan opens and films play only while on screen
-    var fan = $("#fan", root), cards = $$(".fc", fan), N = cards.length, center = 4, inView = false;
+    var fan = $("#fan", root), cards = $$(".fc", fan), N = cards.length, center = 4, inView = false, bar = $("#fanBar", root), row = matchMedia("(max-width: 720px)");
+    function rowLayout() {
+      var mid = fan.scrollLeft + fan.clientWidth / 2, best = 1e9;
+      cards.forEach(function (c, i) { var x = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (x < best) { best = x; center = i; } });
+      cards.forEach(function (c, i) {
+        c.removeAttribute("aria-hidden"); c.classList.toggle("now", i === center);
+        var v = $("video", c); if (!v) return;
+        if (inView && !reduce && Math.abs(i - center) <= 1) loadVideo(v);
+        if (inView && !reduce && i === center) { var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); } else v.pause();
+      });
+      var max = fan.scrollWidth - fan.clientWidth; bar.style.transform = "translateX(" + (max > 0 ? fan.scrollLeft / max : 0) * (N - 1) * 100 + "%)";
+    }
+    bar.style.width = 100 / N + "%";
     function layout() {
+      if (row.matches) { rowLayout(); return; }
       cards.forEach(function (c, i) {
         var d = ((i - center) % N + N + N / 2) % N - N / 2; // -N/2 .. N/2
         c.dataset.d = Math.max(-3, Math.min(3, d));
@@ -335,11 +350,13 @@
     function step(n) { center = (center + 2 * n + N) % N; layout(); }
     $("#fanPrev", root).addEventListener("click", function () { step(-1); });
     $("#fanNext", root).addEventListener("click", function () { step(1); });
-    var sx = null; fan.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true }); fan.addEventListener("touchend", function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
+    var raf = 0; fan.addEventListener("scroll", function () { if (!raf && row.matches) raf = requestAnimationFrame(function () { raf = 0; rowLayout(); }); }, { passive: true });
+    function onRow() { layout(); } row.addEventListener("change", onRow);
+    var sx = null; fan.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true }); fan.addEventListener("touchend", function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (!row.matches && Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
     var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; if (inView) { fan.classList.add("in"); countUp(); } layout(); }); }, { threshold: .25 });
     fio.observe(fan); layout();
     function countUp() { var el = $("#homesN", root); if (!el || el.dataset.done || reduce) return; el.dataset.done = 1; var t0 = performance.now(); (function st(t) { var k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(10000 * e).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(st); })(t0); }
-    V8.onLeave(function () { fio.disconnect(); });
+    V8.onLeave(function () { fio.disconnect(); row.removeEventListener("change", onRow); });
 
     // film feed: each film loads near the screen and plays while mostly visible; two rows at a time
     var FEED = ROOMS.filter(function (r) { return r[0] === "v"; }).map(function (r) { return [r[1], r[2], r[3]]; })
@@ -364,12 +381,24 @@
     fstart.observe(feed.parentNode);
     V8.onLeave(function () { fplay.disconnect(); fstart.disconnect(); });
 
-    // toddler stages: click, hover or auto-advance
-    var stages = $$(".stage", root), imgs = $$("#todImgs img", root), si = 0, sti;
-    function setStage(n) { si = n; stages.forEach(function (s, k) { s.setAttribute("aria-selected", k === n); }); imgs.forEach(function (im, k) { im.classList.toggle("on", k === n); }); }
-    function autoStage() { clearInterval(sti); if (!reduce) sti = setInterval(function () { setStage((si + 1) % 3); }, 5000); }
-    stages.forEach(function (s, k) { s.addEventListener("click", function () { setStage(k); autoStage(); }); s.addEventListener("mouseenter", function () { if (matchMedia("(hover:hover)").matches) { setStage(k); autoStage(); } }); });
-    var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) autoStage(); else clearInterval(sti); }); }); tio.observe($("#toddler", root));
+    // toddler stages: click, hover, swipe on the photo (touch) or auto-advance
+    var stages = $$(".stage", root), imgs = $$("#todImgs img", root), now = $("#todNow", root), si = 0, sti, picked = false;
+    function setStage(n) {
+      si = n; stages.forEach(function (s, k) { s.setAttribute("aria-selected", k === n); }); imgs.forEach(function (im, k) { im.classList.toggle("on", k === n); });
+      now.innerHTML = "<b>" + STAGES[n][4] + "</b><span>" + STAGES[n][3] + "</span>";
+    }
+    function autoStage() { clearInterval(sti); if (!reduce && !picked) sti = setInterval(function () { setStage((si + 1) % 3); }, 5000); }
+    // on a touch screen a choice is final: the photo no longer changes by itself
+    function pickStage(k) { if (!matchMedia("(hover:hover)").matches) picked = true; setStage(k); autoStage(); }
+    stages.forEach(function (s, k) { s.addEventListener("click", function () { pickStage(k); }); s.addEventListener("mouseenter", function () { if (matchMedia("(hover:hover)").matches) pickStage(k); }); });
+    var tp = null, todBox = $("#todImgs", root);
+    todBox.addEventListener("touchstart", function (e) { tp = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+    todBox.addEventListener("touchend", function (e) {
+      if (!tp) return; var t = e.changedTouches[0], dx = t.clientX - tp[0], dy = t.clientY - tp[1]; tp = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) pickStage(Math.max(0, Math.min(2, si + (dx < 0 ? 1 : -1))));
+    });
+    var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { imgs.forEach(function (im) { im.loading = "eager"; }); autoStage(); } else clearInterval(sti); }); }); tio.observe($("#toddler", root));
+    setStage(0);
     V8.onLeave(function () { clearInterval(sti); tio.disconnect(); });
   }
 
