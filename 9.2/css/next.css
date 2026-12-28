@@ -160,3 +160,5 @@
 @media (max-width: 720px) { .logo svg { height: 31px; } }
 /* footer: the supplied file has traced, uneven edges that show at full width, so it stays at a size where it is crisp */
 .ftr-word svg { display: block; width: min(100%, 300px); }
+/* the heart stays visible over the hover photo */
+@media (hover: hover) { .pcard:has(img.life[src]):hover .pcard-fav { color: #fff; filter: drop-shadow(0 0 3px rgba(8, 36, 65, .55)); } .pcard:has(img.life[src]):hover .pcard-fav[aria-pressed="true"] { color: var(--orange); } }

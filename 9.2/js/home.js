@@ -4,7 +4,7 @@
   var V8 = window.V8, D = window.DD, P = V8.P, $ = V8.$, $$ = V8.$$, esc = V8.esc, money = V8.money, svg = V8.svg;
 
   var TOTAL_REVIEWS = V8.list("crib").reduce(function (a, p) { return a + (p.reviews || 0); }, 0);
-  var BEST = ["soho", "bliss", "soho5", "bliss6"]; // two cribs, two dressers
+  var BEST = ["soho", "austin5", "lala", "soho5"]; // picked by the client, in this order
   // on the home page a hover shows the piece in a real room instead of the word
   var LIFE = { soho: "media/mom-soho.webp", bliss: "media/mom-bliss.webp", soho5: "media/mom-dr-soho.webp", bliss6: "media/s-bliss6.webp" };
   var LOGOS = [["brand-1", "Babylist"], ["brand-2", "Target"], ["brand-3", "Amazon"], ["brand-4", "Wayfair"], ["brand-5", "Albee Baby"], ["brand-6", "Modern Nursery"], ["brand-7", "Macklem's"]];
@@ -54,7 +54,7 @@
     var html =
       // hero
       '<section data-mod="hero" class="hero" aria-label="Introduction">' +
-        '<div class="hero-media"><img src="media/n/hero8-poster.webp" alt="" fetchpriority="high"><video id="heroVid" muted loop playsinline preload="none" poster="media/n/hero8-poster.webp" aria-label="A dadada film: expectant mothers, partners and friends at home with their cribs and dressers"><source data-src="media/n/hero8-m.webm" data-src-wide="media/n/hero8.webm" type="video/webm"><source data-src="media/n/hero8-m.mp4" data-src-wide="media/n/hero8.mp4" type="video/mp4"></video></div>' +
+        '<div class="hero-media"><img src="media/n/hero8-poster.webp" alt="" fetchpriority="high"><video id="heroVid" muted loop playsinline preload="none" poster="media/n/hero8-poster.webp" aria-label="A dadada film: expectant mothers, partners and friends at home with their cribs and dressers"><source data-src="media/n/hero8-m.webm" data-src-wide="media/n/hero9.webm" type="video/webm"><source data-src="media/n/hero8-m.mp4" data-src-wide="media/n/hero9.mp4" type="video/mp4"></video></div>' +
         '<div class="wrap hero-in">' +
           '<h1 class="disp d1"><span class="ln">Bring your <b>personality.</b></span><span class="ln">We’ll bring <b>the crib.</b></span></h1>' +
           '<div class="hero-foot"><div class="hero-cta"><p class="lede">Italian made cribs, made from solid beechwood. <br>Designed to look as good as the home around them.</p>' +
