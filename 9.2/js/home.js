@@ -3,7 +3,7 @@
   "use strict";
   var V8 = window.V8, D = window.DD, P = V8.P, $ = V8.$, $$ = V8.$$, esc = V8.esc, money = V8.money, svg = V8.svg;
 
-  var TOTAL_REVIEWS = V8.list("crib").reduce(function (a, p) { return a + (p.reviews || 0); }, 0);
+  var RATED = V8.all().filter(function (p) { return p.reviews; }), TOTAL_REVIEWS = RATED.reduce(function (a, p) { return a + p.reviews; }, 0); // every piece, the same count as the reviews page
   var BEST = ["soho", "austin5", "lala", "soho5"]; // picked by the client, in this order
   // on the home page a hover shows the piece in a real room instead of the word
   var LIFE = { soho: "media/mom-soho.webp", bliss: "media/mom-bliss.webp", soho5: "media/mom-dr-soho.webp", bliss6: "media/s-bliss6.webp" };
@@ -58,7 +58,7 @@
         '<div class="wrap hero-in">' +
           '<h1 class="disp d1"><span class="ln">Bring your <b>personality.</b></span><span class="ln">We’ll bring <b>the crib.</b></span></h1>' +
           '<div class="hero-foot"><div class="hero-cta"><p class="lede">Italian made cribs, made from solid beechwood. <br>Designed to look as good as the home around them.</p>' +
-          '<a class="btn btn-lime lg" href="#/cribs">Shop cribs <span class="ar" aria-hidden="true">→</span></a></div><span class="rating">' + V8.stars(5) + "4.9 · " + TOTAL_REVIEWS + ' reviews</span></div>' +
+          '<a class="btn btn-lime lg" href="#/cribs">Shop cribs <span class="ar" aria-hidden="true">→</span></a></div><span class="rating">' + V8.stars(5) + (Math.floor(RATED.reduce(function (a, p) { return a + p.reviews * +p.rating; }, 0) / TOTAL_REVIEWS * 10) / 10).toFixed(1) + " · " + TOTAL_REVIEWS + ' reviews</span></div>' +
         "</div>" +
       "</section>" +
       // retailers
