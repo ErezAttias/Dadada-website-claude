@@ -162,3 +162,12 @@
 .ftr-word svg { display: block; width: min(100%, 300px); }
 /* the heart stays visible over the hover photo */
 @media (hover: hover) { .pcard:has(img.life[src]):hover .pcard-fav { color: #fff; filter: drop-shadow(0 0 3px rgba(8, 36, 65, .55)); } .pcard:has(img.life[src]):hover .pcard-fav[aria-pressed="true"] { color: var(--orange); } }
+/* phones: white sections that follow each other share one gap instead of stacking two */
+@media (max-width: 899px) { .sec[data-mod="safe"] + .sec[data-mod="set"], .sec[data-mod="set"] + .sec[data-mod="toddler"] { padding-top: 0; } }
+/* phones: larger headings (the hero keeps its own size) */
+@media (max-width: 720px) {
+  :root { --fs-d1: clamp(42px, 12.6vw, 56px); --fs-d2: clamp(34px, 9.8vw, 46px); --fs-d3: clamp(28px, 7.6vw, 34px); }
+  .mani h2 { font-size: clamp(32px, 9.2vw, 42px); }
+  .pair-top h2 { font-size: var(--fs-d2); }
+  .quizband { padding-inline: 20px; }
+}

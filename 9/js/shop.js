@@ -71,6 +71,38 @@
     if (p.facts) return p.facts.map(function (f, i) { return [["Size", "Mattress", "Detail"][i] || "Detail", f]; });
     return [];
   }
+  /* ---------- dresser bundles ----------
+     Same tiers and placeholder rates as the cribs: Essential = dresser + the changing tray made for it, Complete = + storage baskets. */
+  // the tray for the LaLa Little is on dadadababy.com but was missing from the catalogue file
+  P["tray-lala"] = P["tray-lala"] || { id: "tray-lala", type: "touch", name: "Changing tray", full: "Changing tray · LaLa Little", kind: "Removable changing tray", tag: "Turns the LaLa Little dresser into a changing station, and lifts off when the diaper years end.", finishes: [{ k: "white", name: "White", price: 69, was: null, img: "media/n/tray-lala.webp", sw: "#fff" }],
+    feats: ["Fits snugly on top of the 39” LaLa Little dresser.", "Made for standard changing pads, with side compartments for diapers and supplies.", "38.58” x 18.50” x 3.54”, 12.57 lbs.", "TSCA-compliant MDF with a non-toxic, baby-safe finish."], gallery: [{ img: "media/n/tray-lala-room.webp", alt: "The changing tray on a white and natural LaLa Little dresser" }], fits: ["lalalittle"], src: "https://dadadababy.com/products/changing-tray-for-lala-little-dresser", group: "room" };
+  var DRESSER_TRAY = { soho5: "tray-soho", bliss6: "tray-soho", merry: "tray-soho", austin5: "tray-austin", austin3: "tray-austin", cp: "tray-austin", lalabig: "tray-austin", lalalittle: "tray-lala" };
+  var cribPack = V8.packIds;
+  V8.packIds = function (id, tier) { var t = DRESSER_TRAY[id]; return !t ? cribPack(id, tier) : tier === "c" ? [t, "baskets"] : tier === "e" ? [t] : []; };
+
+  /* ---------- Afterpay ----------
+     Same line as on dadadababy.com: monthly estimate over 24 months at 6.99% APR (matches the live $35.77/mo. on $799);
+     smaller amounts show four interest-free payments. In the real store Afterpay's own widget supplies these numbers. */
+  var AP_APR = 6.99, AP_MONTHS = 24, AP_MIN = 400;
+  var AP_LOGO = '<span class="ap-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" fill="#fff"/><path fill="#00d632" d="M23.59 3.475a5.1 5.1 0 00-3.05-3.05c-1.31-.42-2.5-.42-4.92-.42H8.36c-2.4 0-3.61 0-4.9.4a5.1 5.1 0 00-3.05 3.06C0 4.765 0 5.965 0 8.365v7.27c0 2.41 0 3.6.4 4.9a5.1 5.1 0 003.05 3.05c1.3.41 2.5.41 4.9.41h7.28c2.41 0 3.61 0 4.9-.4a5.1 5.1 0 003.06-3.06c.41-1.3.41-2.5.41-4.9v-7.25c0-2.41 0-3.61-.41-4.91zm-6.17 4.63l-.93.93a.5.5 0 01-.67.01 5 5 0 00-3.22-1.18c-.97 0-1.94.32-1.94 1.21 0 .9 1.04 1.2 2.24 1.65 2.1.7 3.84 1.58 3.84 3.64 0 2.24-1.74 3.78-4.58 3.95l-.26 1.2a.49.49 0 01-.48.39H9.63l-.09-.01a.5.5 0 01-.38-.59l.28-1.27a6.54 6.54 0 01-2.88-1.57v-.01a.48.48 0 010-.68l1-.97a.49.49 0 01.67 0c.91.86 2.13 1.34 3.39 1.32 1.3 0 2.17-.55 2.17-1.42 0-.87-.88-1.1-2.54-1.72-1.76-.63-3.43-1.52-3.43-3.6 0-2.42 2.01-3.6 4.39-3.71l.25-1.23a.48.48 0 01.48-.38h1.78l.1.01c.26.06.43.31.37.57l-.27 1.37c.9.3 1.75.77 2.48 1.39l.02.02c.19.2.19.5 0 .68z"/></svg>Afterpay</span>';
+  function apMonthly(t) { var r = AP_APR / 1200; return Math.round(t * r / (1 - Math.pow(1 + r, -AP_MONTHS)) * 100) / 100; }
+  function apMoney(n) { return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ","); }
+  function apLine(t) {
+    return '<span>' + (t >= AP_MIN ? "or as low as <b>" + apMoney(apMonthly(t)) + "/mo.</b> with " : "or 4 interest-free payments of <b>" + apMoney(Math.ceil(t * 25) / 100) + "</b> with ") + AP_LOGO + '</span><button type="button" class="ap-i" data-ap="' + t + '" aria-label="How Afterpay works" aria-haspopup="dialog">i</button>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ap]"); if (!b) return;
+    var t = +b.dataset.ap, d = $("#apDlg");
+    if (!d) {
+      d = document.createElement("dialog"); d.id = "apDlg"; d.className = "ap-dlg"; d.setAttribute("aria-labelledby", "apH"); document.body.appendChild(d);
+      d.addEventListener("click", function (ev) { if (ev.target === d || ev.target.closest("[data-apx]")) d.close(); });
+      window.addEventListener("hashchange", function () { if (d.open) d.close(); });
+    }
+    d.innerHTML = '<div class="ap-in"><button type="button" class="ap-x" data-apx aria-label="Close">×</button>' + AP_LOGO + '<h2 class="h4" id="apH">Take it home now, pay over time.</h2><ol><li>Add your pieces to the bag.</li><li>Choose Afterpay at checkout.</li><li>Pick your payment plan and place the order.</li></ol><p class="small muted">' +
+      (t >= AP_MIN ? "Example: " + apMoney(t) + " over " + AP_MONTHS + " months at " + AP_APR + "% APR is " + apMoney(apMonthly(t)) + " a month. " : "") + "Estimate only. Afterpay sets your rate, plan and eligibility at checkout.</p></div>";
+    d.showModal();
+  });
+
   function product(id) {
     var p = P[id]; if (!p) return V8.pages.notFound();
     var isCrib = p.type === "crib", coll = { crib: ["Cribs", "#/cribs"], dresser: ["Dressers", "#/dressers"], kids: ["Toddler & kids", "#/kids"], kit: ["Toddler & kids", "#/kids"], touch: ["Finishing touches", "#/finishing"], bundle: ["Nursery sets", "#/sets"], gift: ["Gift card", "#/p/gift-card"] }[p.type], isTouch = p.type === "touch" || p.type === "gift", kitId = p.id === "jolly" ? "kit-jolly" : "kit";
@@ -83,9 +115,9 @@
     var related = (isCrib ? V8.list("crib") : p.type === "dresser" ? V8.list("dresser") : p.type === "bundle" ? V8.list("bundle").concat(V8.list("crib")) : isTouch ? V8.list("touch") : V8.list("kids").concat(V8.list("kit"))).filter(function (x) { return x.id !== p.id; }).slice(0, 4);
     var reviews = p.quotes || [];
     // pieces that go with this one; each can be ticked and added with it from the buy panel
-    var TRAY = { soho5: "tray-soho", bliss6: "tray-soho", merry: "tray-soho", austin5: "tray-austin", cp: "tray-austin", lalabig: "tray-austin" };
-    var addOns = (isCrib ? [set && { id: set.id, note: "Crib + dresser · 15% off both" }, { id: "newton", note: "Made to fit this crib" }, { id: "sheet-organic", note: "Organic cotton muslin" }, { id: kitId, note: "Turns it into a toddler bed", kit: true }]
-      : p.type === "dresser" ? [TRAY[p.id] && { id: TRAY[p.id], note: "Makes it a changing table" }, { id: "baskets", note: "For the open shelves and drawers" }, p.cribs && P[p.cribs[0]] && { id: p.cribs[0], note: "Crib + dresser · 15% off both" }]
+    var tray = DRESSER_TRAY[p.id], hasPack = isCrib || (p.type === "dresser" && !!tray);
+    var addOns = (isCrib ? [set && { id: set.id, note: "Crib + dresser", pair: true }, { id: "newton", note: "Made to fit this crib" }, { id: "sheet-organic", note: "Organic cotton muslin" }, { id: kitId, note: "Turns it into a toddler bed", kit: true }]
+      : p.type === "dresser" ? [tray && { id: tray, note: "Makes it a changing table" }, { id: "baskets", note: "For the open shelves and drawers" }, p.cribs && P[p.cribs[0]] && { id: p.cribs[0], note: "Crib + dresser", pair: true }]
       : p.type === "kids" ? [{ id: "bedding", note: "Toddler bedding set" }, { id: "comforter", note: "Toddler comforter" }] : []).filter(function (a) { return a && P[a.id] && a.id !== p.id; });
     var BADGES = isCrib ? [["leaf", "GREENGUARD Gold certified"], ["home", "Made in Italy, solid beech"], ["shield", "Non-toxic, baby-safe finish"]]
       : p.type === "dresser" ? [["ruler", "34″ tall, changing-table height"], ["shield", "Anti-tip kit included"], ["home", "Solid wood legs and pulls"]] : [];
@@ -106,11 +138,12 @@
           (awards.length ? '<ul class="pd-awards" role="list">' + awards.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul>" : "") +
           (BADGES.length ? '<ul class="pd-badges" role="list">' + BADGES.map(function (b) { return '<li><span class="pd-bi pd-bi-' + b[0] + '" aria-hidden="true"></span>' + esc(b[1]) + "</li>"; }).join("") + "</ul>" : "") +
           '<div class="buy-meta"><span id="pdPrice">' + V8.priceHTML(p, 0) + "</span></div>" +
+          (p.type === "gift" ? "" : '<p class="ap" id="pdAp">' + apLine(p.finishes[0].price) + "</p>") +
           (p.finishes.length > 1 ? (p.finishes.every(function (f) { return f.sw; }) ? '<div class="fin-sws" role="group" aria-label="' + esc(p.opt || "Finish") + '">' + p.finishes.map(function (f, i) { return '<button type="button" class="fin-sw" aria-pressed="' + !i + '" data-pf="' + i + '" aria-label="' + esc(f.name) + '" title="' + esc(f.name) + '"><i style="background:' + f.sw + '"></i></button>'; }).join("") + "</div>" : '<div class="fin-pills" role="group" aria-label="' + esc(p.opt || "Finish") + '">' + p.finishes.map(function (f, i) { return '<button type="button" class="fin-pill" aria-pressed="' + !i + '" data-pf="' + i + '">' + esc(f.name) + (V8.hasRange(p) && p.type !== "gift" ? " · " + money(f.price) : "") + "</button>"; }).join("") + "</div>") : "") +
-          (isCrib ? '<fieldset class="pk" id="pk"><legend class="label">Choose your bundle</legend>' + [["", "Crib only"], ["e", "Essential"], ["c", "Complete"]].map(function (t) { return '<label class="pk-opt"><input type="radio" name="pk" value="' + t[0] + '"' + (t[0] === "e" ? " checked" : "") + '><span class="pk-tx"><b class="pk-name">' + t[1] + (t[0] === "e" ? ' <span class="pk-pop">Most popular</span>' : "") + '</b><small data-pkd="' + t[0] + '"></small><small class="pk-gift" data-pkg="' + t[0] + '"></small></span><span class="pk-p"><b data-pkp="' + t[0] + '"></b><s data-pkw="' + t[0] + '"></s></span></label>'; }).join("") + "</fieldset>" : "") +
-          (addOns.length ? '<fieldset class="addons"><legend class="label">Pairs well with</legend>' + addOns.map(function (a) { var x = P[a.id], pr = a.kit ? (p.kit || x.finishes[0].price) : x.finishes[0].price; return '<label class="addon" data-addfor="' + x.id + '"><input type="checkbox" data-addon="' + x.id + '" data-price="' + pr + '"' + (a.kit ? " data-kit" : "") + '><span class="addon-im"><img src="' + x.finishes[0].img + '" alt="" loading="lazy"></span><span class="addon-tx"><b>' + esc(x.full) + "</b><small>" + esc(a.note) + '</small></span><span class="addon-p">+' + money(pr) + "</span></label>"; }).join("") + "</fieldset>" : "") +
+          (hasPack ? '<fieldset class="pk" id="pk"><legend class="label">Choose your bundle</legend>' + [["", isCrib ? "Crib only" : "Dresser only"], ["e", "Essential"], ["c", "Complete"]].map(function (t) { return '<label class="pk-opt"><input type="radio" name="pk" value="' + t[0] + '"' + (t[0] === "e" ? " checked" : "") + '><span class="pk-tx"><b class="pk-name">' + t[1] + (t[0] === "e" ? ' <span class="pk-pop">Most popular</span>' : "") + '</b><small data-pkd="' + t[0] + '"></small><small class="pk-gift" data-pkg="' + t[0] + '"></small></span><span class="pk-p"><b data-pkp="' + t[0] + '"></b><s data-pkw="' + t[0] + '"></s></span></label>'; }).join("") + "</fieldset>" : "") +
+          (addOns.length ? '<fieldset class="addons"><legend class="label">Pairs well with</legend>' + addOns.map(function (a) { var x = P[a.id], pr = a.kit ? (p.kit || x.finishes[0].price) : x.finishes[0].price; return '<label class="addon" data-addfor="' + x.id + '"><input type="checkbox" data-addon="' + x.id + '" data-price="' + pr + '"' + (a.kit ? " data-kit" : "") + '><span class="addon-im"><img src="' + x.finishes[0].img + '" alt="" loading="lazy"></span><span class="addon-tx"><b>' + esc(x.full) + "</b><small>" + esc(a.note) + (a.pair ? '<span data-pairoff> · 15% off both</span>' : "") + '</small></span><span class="addon-p">+' + money(pr) + "</span></label>"; }).join("") + "</fieldset>" : "") +
           '<div class="buy-row"><button type="button" class="btn btn-primary lg" id="pdAdd">Add to bag</button>' + V8.wishBtn(p) + "</div>" +
-          (set ? '<a class="buy-set" href="' + V8.url(set) + '">Pair it with the ' + esc(set.full) + ' · <b>15% off both</b> <span aria-hidden="true">→</span></a>' : "") +
+          (set ? '<a class="buy-set" href="' + V8.url(set) + '">Pair it with the ' + esc(set.full) + '<span data-pairoff> · <b>15% off both</b></span> <span aria-hidden="true">→</span></a>' : "") +
           (p.fits ? '<p class="small">Fits the ' + p.fits.map(function (k) { return '<a class="link" href="' + V8.url(P[k]) + '">' + esc(P[k].full) + "</a>"; }).join(", ") + "</p>" : "") + (p.parts ? '<p class="small">Includes the ' + p.parts.map(function (k) { return '<a class="link" href="' + V8.url(P[k]) + '">' + esc(P[k].full) + "</a>"; }).join(" and ") + "</p>" : "") + (p.finalSale ? '<p class="small"><b>Final sale.</b> This item can’t be returned.</p>' : "") +
           (isTouch ? (p.priceNote ? '<p class="small muted">' + esc(p.priceNote) + "</p>" : "") : '<p class="buy-perks">Free shipping · Ships in 1 business day · 14-day returns · ' + (isCrib ? "2-year" : "1-year") + " warranty</p>") +
           (hasAsm ? '<div class="asm"><span class="asm-ic" aria-hidden="true">' + svg.box + '</span><div><b>Don’t stress the build.</b><span>Book a Taskrabbit pro from $65, after you order.</span><label class="asm-check"><input type="checkbox" id="pdAsm"' + (V8.store.asm ? " checked" : "") + '> Remind me to book assembly at checkout</label></div><a class="link" href="' + TASK + '" target="_blank" rel="noopener">How it works</a></div>' : "") +
@@ -119,14 +152,14 @@
           (isCrib ? '<details><summary>Safety</summary><div class="acc-body">' + esc(D.safe) + "</div></details>" : "") + "</div>" +
         "</div>" +
       "</section>" +
-      (addOns.length ? '<section class="sec pw" aria-labelledby="pw-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="pw-h">Pairs well <b>with.</b></h2><p class="muted">Add any of these without leaving the page.</p></div><div class="pw-grid">' + addOns.map(function (a) { var x = P[a.id]; return '<div class="pw-card"><a class="pw-im" href="' + V8.url(x) + '"><img src="' + x.finishes[0].img + '" alt="' + esc(x.full) + '" loading="lazy"></a><div class="pw-tx"><a href="' + V8.url(x) + '"><b>' + esc(x.full) + "</b></a><small>" + esc(a.note) + '</small><span class="price">' + V8.priceHTML(x, 0) + '</span></div><button type="button" class="btn btn-secondary sm" data-pwadd="' + x.id + '"' + (a.kit ? " data-kit" : "") + ">Add</button></div>"; }).join("") + "</div></div></section>" : "") +
-      (specList(p).length ? '<section class="sec bg-paper" aria-labelledby="sp-h"><div class="wrap specs"><div class="stack" style="--s:16px"><h2 class="disp d2 c-orange" id="sp-h">The <b>details.</b></h2>' + (p.specLede ? '<p class="lede">' + esc(p.specLede).replace(". ", ".<br>") + "</p>" : "") + '</div><dl class="spec-table">' + specList(p).map(function (s) { return "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl></div></section>" : "") +
-      (isCrib && p.modes ? '<section class="sec" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="lv-h">' + esc(p.lives || "Every stage") + '. <b>One crib.</b></h2><a class="link" href="#/p/kit">The conversion kit</a></div><ol class="lives" role="list">' + p.modes.map(function (m, i) { return '<li class="rv" style="--d:' + i * .06 + 's"><img src="assets/stage-' + (i % 3 + 1) + '.webp" alt="" loading="lazy"><span class="n">0' + (i + 1) + '</span><b class="h4">' + esc(m.name) + '</b><span class="muted">' + esc(m.note) + "</span></li>"; }).join("") + "</ol></div></section>" : "") +
-      (nurseries.length > 2 ? '<section class="sec" aria-labelledby="nu-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="nu-h">In real <b>nurseries.</b></h2><p class="muted">How the ' + esc(p.name) + ' looks at home.</p></div><ul class="nu-grid" role="list">' + nurseries.map(function (src) { return '<li><img src="' + src + '" alt="The ' + esc(p.full) + ' in a nursery" loading="lazy"></li>'; }).join("") + "</ul></div></section>" : "") +
       (p.rating ? '<section class="sec bg-paper" id="reviews" aria-labelledby="rv-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rv-h">Parents on <b>' + esc(p.name) + '.</b></h2><div class="row" style="--s:10px"><button type="button" class="btn btn-primary sm" id="rvWrite">Write a review</button><a class="btn btn-secondary sm" href="#/reviews">All dadada reviews</a></div></div>' +
         '<div class="rv-pd"><div class="rv-pd-sum"><b>' + esc(p.rating) + "</b>" + V8.stars(p.rating) + '<span class="small muted">' + esc(p.reviewsNote || p.reviews + " reviews") + "</span></div>" +
         (reviews.length ? '<div class="rv-pd-list" id="rvList">' + reviews.map(function (q, i) { var who = (q[1] || "Verified buyer").replace(/\s*·\s*Verified buyer\s*$/i, ""); return '<figure class="rv-pd-item"' + (i > 3 ? " hidden" : "") + '><span class="rv-av" aria-hidden="true">' + esc(who.charAt(0)) + "</span><div>" + V8.stars(5) + "<blockquote>" + esc(q[0]) + '</blockquote><footer><b>' + esc(who) + '</b> <span class="rv-ver">✓ Verified buyer</span></footer></div></figure>'; }).join("") + "</div>" : '<p class="muted">Reviews for this piece are coming in from the store.</p>') +
         "</div>" + (reviews.length > 4 ? '<button type="button" class="btn btn-secondary" id="rvMore">Show all ' + reviews.length + " reviews</button>" : "") + "</div></section>" : "") +
+      (addOns.length ? '<section class="sec pw" aria-labelledby="pw-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="pw-h">Pairs well <b>with.</b></h2><p class="muted">Add any of these without leaving the page.</p></div><div class="pw-grid">' + addOns.map(function (a) { var x = P[a.id]; return '<div class="pw-card"><a class="pw-im" href="' + V8.url(x) + '"><img src="' + x.finishes[0].img + '" alt="' + esc(x.full) + '" loading="lazy"></a><div class="pw-tx"><a href="' + V8.url(x) + '"><b>' + esc(x.full) + "</b></a><small>" + esc(a.note) + (a.pair ? " · 15% off both" : "") + '</small><span class="price">' + V8.priceHTML(x, 0) + '</span></div><button type="button" class="btn btn-secondary sm" data-pwadd="' + x.id + '"' + (a.kit ? " data-kit" : "") + ">Add</button></div>"; }).join("") + "</div></div></section>" : "") +
+      (specList(p).length ? '<section class="sec bg-paper" aria-labelledby="sp-h"><div class="wrap specs"><div class="stack" style="--s:16px"><h2 class="disp d2 c-orange" id="sp-h">The <b>details.</b></h2>' + (p.specLede ? '<p class="lede">' + esc(p.specLede).replace(". ", ".<br>") + "</p>" : "") + '</div><dl class="spec-table">' + specList(p).map(function (s) { return "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl></div></section>" : "") +
+      (isCrib && p.modes ? '<section class="sec" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="lv-h">' + esc(p.lives || "Every stage") + '. <b>One crib.</b></h2><a class="link" href="#/p/kit">The conversion kit</a></div><ol class="lives" role="list">' + p.modes.map(function (m, i) { return '<li class="rv" style="--d:' + i * .06 + 's"><img src="assets/stage-' + (i % 3 + 1) + '.webp" alt="" loading="lazy"><span class="n">0' + (i + 1) + '</span><b class="h4">' + esc(m.name) + '</b><span class="muted">' + esc(m.note) + "</span></li>"; }).join("") + "</ol></div></section>" : "") +
+      (nurseries.length > 2 ? '<section class="sec" aria-labelledby="nu-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="nu-h">In real <b>nurseries.</b></h2><p class="muted">How the ' + esc(p.name) + ' looks at home.</p></div><ul class="nu-grid" role="list">' + nurseries.map(function (src) { return '<li><img src="' + src + '" alt="The ' + esc(p.full) + ' in a nursery" loading="lazy"></li>'; }).join("") + "</ul></div></section>" : "") +
       (p.faq ? '<section class="sec bg-paper" aria-labelledby="pf-h"><div class="wrap faqblock"><h2 class="disp d2 c-orange" id="pf-h">Good <b>to know.</b></h2><div class="acc">' + p.faq.map(function (f) { return "<details><summary>" + esc(f[0]) + '</summary><div class="acc-body">' + esc(f[1]) + "</div></details>"; }).join("") + "</div></div></section>" : "") +
       '<section class="sec" aria-labelledby="rl-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rl-h">You might <b>also like.</b></h2>' + (isCrib ? '<a class="link" href="#/compare">Compare all cribs</a>' : "") + '</div><div class="pgrid">' + related.map(function (x, i) { return V8.card(x, { d: i * .05 }); }).join("") + "</div></div></section>" +
       '<div class="sticky-buy" id="stickyBuy" aria-hidden="true"><span><b>' + esc(p.full) + '</b><span class="small muted" id="sbMeta">' + esc(p.finishes[0].name) + " · " + money(p.finishes[0].price) + '</span></span><button type="button" class="btn btn-primary" id="sbAdd" tabindex="-1">Add to bag</button></div>';
@@ -147,31 +180,34 @@
         st.f = i; var f = p.finishes[i];
         $$("[data-pf]", root).forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.pf === i); });
         $("#pdPrice", root).innerHTML = V8.priceHTML(p, i);
+        var ap = $("#pdAp", root); if (ap) ap.innerHTML = apLine(f.price);
         var gi = gallery.findIndex(function (g) { return g.f === i; }); showG(gi > -1 ? gi : 0);
         updPk(); updAdd();
       }
       function kitF() { return kitId === "kit" ? ({ natural: 0, white: 1, walnut: 2 }[p.finishes[st.f].k] || 0) : 0; }
       function tier() { var r = $("[name=pk]:checked", root); return r ? r.value : ""; }
       function updPk() {
-        if (!isCrib) return;
+        if (!hasPack) return;
         ["", "e", "c"].forEach(function (k) {
           var q = V8.packQuote(p, st.f, k);
           $("[data-pkp='" + k + "']", root).textContent = money(q.price);
           $("[data-pkw='" + k + "']", root).textContent = q.was > q.price ? money(q.was) : "";
-          $("[data-pkd='" + k + "']", root).textContent = p.name + " crib" + (k === "c" ? " + toddler rail + mattress" : k === "e" ? " + toddler rail" : "");
+          $("[data-pkd='" + k + "']", root).textContent = isCrib ? p.name + " crib" + (k === "c" ? " + toddler rail + mattress" : k === "e" ? " + toddler rail" : "") : p.name + " dresser" + (k ? " + changing tray" : "") + (k === "c" ? " + storage baskets" : "");
           $("[data-pkg='" + k + "']", root).textContent = q.gift ? "+ Free organic sheet" : "";
         });
         // what the bundle already includes leaves "Pairs well with"
         var inc = V8.packIds(p.id, tier());
         $$("[data-addfor]", root).forEach(function (l) { var on = inc.indexOf(l.dataset.addfor) > -1; l.hidden = on; if (on) $("input", l).checked = false; });
+        // the crib + dresser saving is for pieces bought without a bundle, so it is only offered then
+        $$("[data-pairoff]", root).forEach(function (x) { x.hidden = !!tier(); });
       }
-      function updAdd() { var q = isCrib ? V8.packQuote(p, st.f, tier()) : null, one = q ? q.price : p.finishes[st.f].price, t = one * st.qty; $$("[data-addon]:checked", root).forEach(function (c) { t += +c.dataset.price * st.qty; }); $("#pdAdd", root).textContent = "Add to bag · " + money(t); $("#sbMeta", root).textContent = p.finishes[st.f].name + " · " + money(one); }
+      function updAdd() { var q = hasPack ? V8.packQuote(p, st.f, tier()) : null, one = q ? q.price : p.finishes[st.f].price, t = one * st.qty; $$("[data-addon]:checked", root).forEach(function (c) { t += +c.dataset.price * st.qty; }); $("#pdAdd", root).textContent = "Add to bag · " + money(t); $("#sbMeta", root).textContent = p.finishes[st.f].name + " · " + money(one); }
       $$("[name=pk]", root).forEach(function (r) { r.addEventListener("change", function () { updPk(); updAdd(); }); });
       $$("[data-pf]", root).forEach(function (b) { b.addEventListener("click", function () { setF(+b.dataset.pf); }); });
       $$("[data-addon]", root).forEach(function (c) { c.addEventListener("change", updAdd); });
       function add() {
         $$("[data-addon]:checked", root).forEach(function (c) { V8.add(c.dataset.addon, c.hasAttribute("data-kit") ? kitF() : 0, st.qty, { silent: true }); c.checked = false; });
-        var tk = isCrib ? tier() : "";
+        var tk = hasPack ? tier() : "";
         if (tk) { var q = V8.packQuote(p, st.f, tk); V8.packIds(p.id, tk).forEach(function (id) { V8.add(id, id === kitId ? kitF() : id === "sheet-organic" ? 1 : 0, st.qty, { silent: true, pack: tk }); }); V8.add(p.id, st.f, st.qty, { pack: tk, pd: q.save }); }
         else V8.add(p.id, st.f, st.qty);
         updAdd();
@@ -268,6 +304,7 @@
       '<div class="os-rows"><div class="sum-row"><span>Subtotal</span><span>' + money(t.sub) + "</span></div>" + V8.discRows(t) +
       '<div class="sum-row"><span>Shipping</span><span>Free</span></div><div class="sum-row"><span>Taxes</span><span class="muted">Calculated at the next step</span></div></div>' +
       '<div class="os-total"><span>Total</span><span><small>USD</small> ' + money(t.total) + "</span></div>" +
+      '<p class="ap">' + apLine(t.total) + "</p>" +
       (t.disc ? '<p class="os-save">You’re saving ' + money(t.disc) + " on this order</p>" : "") +
       '<ul class="os-perks" role="list"><li>Free shipping to the 48 states</li><li>14-day returns</li><li>2-year crib warranty</li></ul>';
   }
@@ -275,7 +312,7 @@
     if (!V8.store.cart.length) return { title: "Checkout", html: head({ crumbs: [["Home", "#/"], ["Checkout"]], h1: "Your bag <b>is empty.</b>", lede: "Add a crib, a dresser or a set and come back here to check out.", extra: '<div class="row"><a class="btn btn-primary" href="#/cribs">Shop cribs</a><a class="btn btn-secondary" href="#/sets">Nursery sets</a></div>' }) + '<div style="height:var(--sec)"></div>' };
     var html = '<div class="wrap" style="padding-top:clamp(20px,2.4vw,36px)">' + crumbs([["Bag", "#/cribs"], ["Checkout"]]) + '<h1 class="disp d2 c-orange" style="margin-top:14px">Check<b>out.</b></h1></div>' +
       '<section class="wrap co" style="padding-block:clamp(24px,3vw,44px) var(--sec)"><form class="co-steps" id="coForm" novalidate>' +
-        '<div class="co-step"><p class="label muted">Express checkout</p><div class="express"><button type="button" class="x-shop" data-x="Shop Pay">shop Pay</button><button type="button" class="x-pp" data-x="PayPal">PayPal</button><button type="button" class="x-gp" data-x="Google Pay">G Pay</button></div><p class="or">or pay with card</p></div>' +
+        '<div class="co-step"><p class="label muted">Express checkout</p><div class="express"><button type="button" class="x-shop" data-x="Shop Pay">shop Pay</button><button type="button" class="x-pp" data-x="PayPal">PayPal</button><button type="button" class="x-gp" data-x="Google Pay">G Pay</button><button type="button" class="x-ap" data-x="Afterpay" aria-label="Afterpay">' + AP_LOGO + '</button></div><p class="or">or pay with card</p></div>' +
         '<div class="co-step"><h2><span class="n">1</span>Contact</h2>' + field("coEmail", "Email", { type: "email", ac: "email", full: true }) + '<label class="check"><input type="checkbox" checked> Email me new pieces and nursery ideas, about once a month</label></div>' +
         '<div class="co-step"><h2><span class="n">2</span>Delivery</h2><p class="small muted">We ship to the contiguous 48 states.</p><div class="co-grid">' + field("coFirst", "First name", { ac: "given-name" }) + field("coLast", "Last name", { ac: "family-name" }) + field("coAddr", "Address", { ac: "address-line1", full: true }) + field("coApt", "Apartment, suite, floor", { opt: true, ac: "address-line2", full: true }) + field("coCity", "City", { ac: "address-level2" }) + field("coState", "State", { select: STATES }) + field("coZip", "ZIP code", { ac: "postal-code", im: "numeric" }) + field("coPhone", "Phone", { type: "tel", ac: "tel", opt: true }) + "</div>" +
           '<label class="ship-opt"><input type="radio" name="ship" checked> <span><b>Standard</b><br><span class="small muted">Ships in 1 business day · 3 to 7 days</span></span><span class="price">Free</span></label></div>' +
