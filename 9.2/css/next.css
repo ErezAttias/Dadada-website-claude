@@ -152,3 +152,5 @@
   .hero h1 { font-size: clamp(36px, 10vw, 52px); line-height: 1.02; margin-bottom: 14px; }
   .hero-cta { gap: 28px; }
 }
+/* when the Afterpay line wraps on a phone, the info button stays beside the logo */
+@media (max-width: 720px) { .buy .ap { display: block; } .buy .ap-i { display: inline-grid; place-items: center; margin-left: 7px; vertical-align: middle; } }
