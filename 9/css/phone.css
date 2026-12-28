@@ -1,0 +1,298 @@
+/* dadada on phones. Loads last.
+   Type: ten sizes only: 12 14 16 18 20 24, then --fs-d3 --fs-d2 --fs-d1 for headings and 56 for scores.
+   Buttons: 56 main, 48 standard, 40 small and filters (every tap area is at least 44 high). */
+@media (max-width: 720px) {
+  :root { --fs-h4: 18px; --fs-lede: 16px; --fs-body: 16px; --fs-small: 14px; --fs-label: 12px; }
+  .prose { font-size: 16px; }
+  .prose table { font-size: 16px; }
+  .btn { font-size: 16px; }
+  .btn.sm { font-size: 14px; }
+  .btn.lg { font-size: 16px; }
+  .link { font-size: 16px; }
+  .badge-count { font-size: 12px; }
+  .chip { font-size: 12px; }
+  .seg button { font-size: 14px; }
+  .fin-pill { font-size: 14px; }
+  .ccard-name { font-size: 20px; }
+  .pcard-kick { font-size: 12px; }
+  .pcard-name { font-size: 16px; }
+  .pcard-sub { font-size: 14px; }
+  .pcard-name { font-size: 16px; }
+  .pcard-sub { font-size: 12px; }
+  .pcard-kick { font-size: 12px; }
+  .field .err { font-size: 14px; }
+  .acc summary { font-size: 16px; }
+  .crumbs { font-size: 14px; }
+  .strip-msg { font-size: 12px; }
+  .nav > a, .nav > button { font-size: 16px; }
+  .mg-tile b { font-size: 16px; }
+  .mg-tile small { font-size: 12px; }
+  .mg-cat { font-size: var(--fs-d2); }
+  .mg-quick a, .mg-foot a { font-size: 16px; }
+  .sm-fit small { font-size: 14px; }
+  .sm-fit b { font-size: var(--fs-d3); }
+  .sm-acc summary, .sm-acc .sm-row { font-size: 24px; }
+  .sm-acc summary::after { font-size: var(--fs-d3); }
+  .sm-acc ul a { font-size: 16px; }
+  .sm-small summary, .sm-small .sm-row { font-size: 16px; }
+  .sm-small summary::after { font-size: 20px; }
+  .sheet-menu .sm-foot { font-size: 14px; }
+  .drawer-head h2 { font-size: 20px; }
+  .free-bar { font-size: 14px; }
+  .line-item .li-name { font-size: 16px; }
+  .line-item .li-meta { font-size: 14px; }
+  .qty button { font-size: 18px; }
+  .li-remove { font-size: 14px; }
+  .sum-row { font-size: 16px; }
+  .sum-row.total { font-size: 18px; }
+  .qv-body h2 { font-size: var(--fs-d3); }
+  .search-bar input { font-size: 20px; }
+  .search-res b { font-size: 14px; }
+  .toast { font-size: 14px; }
+  .news h3 { font-size: 20px; }
+  .news-field input { font-size: 16px; }
+  .news small { font-size: 12px; }
+  .ftr-bot { font-size: 14px; }
+  .pay span { font-size: 12px; }
+  .mani h2 { font-size: var(--fs-d3); }
+  .promise b { font-size: 16px; }
+  .promise span { font-size: 14px; }
+  .hot-card b { font-size: 16px; }
+  .hot-card span { font-size: 14px; }
+  .stl-cap { font-size: 14px; }
+  .stl-head p { font-size: 14px; }
+  .scroll-hint { font-size: 14px; }
+  .fan .fc.q blockquote { font-size: 16px; }
+  .fan .fc.q figcaption { font-size: 14px; }
+  .fan .fc.q blockquote { font-size: 14px; }
+  .fan .fc.q figcaption { font-size: 12px; }
+  .stage b { font-size: 20px; }
+  .stage span { font-size: 16px; }
+  .stage em { font-size: 12px; }
+  .setband-copy li { font-size: 16px; }
+  .setband-copy li.tot { font-size: 18px; }
+  .pair-top h2 { font-size: var(--fs-d2); }
+  .pair-price b { font-size: var(--fs-d3); }
+  .pair-price s { font-size: 18px; }
+  .pair-lbl { font-size: 12px; }
+  .pair-info { font-size: 16px; }
+  .pair-count { font-size: 14px; }
+  .pair-plus { font-size: var(--fs-d3); }
+  .pair-plus { font-size: 24px; }
+  .jcard .meta { font-size: 14px; }
+  .filter { font-size: 14px; }
+  .sort { font-size: 14px; }
+  .coll-count { font-size: 14px; }
+  .buy .price { font-size: 24px; }
+  .buy-kit { font-size: 16px; }
+  .buy-set { font-size: 14px; }
+  ul.buy-perks { font-size: 14px; }
+  p.buy-perks { font-size: 14px; }
+  .addon { font-size: 14px; }
+  .sticky-buy b { font-size: 16px; }
+  .lives li .n { font-size: var(--fs-d2); }
+  .spec-table div { font-size: 16px; }
+  .cmp th, .cmp td { font-size: 14px; }
+  .cmp tbody th { font-size: 14px; }
+  .qz-opt b { font-size: 18px; }
+  .qz-opt span { font-size: 14px; }
+  .co-step h2 { font-size: 20px; }
+  .co-step h2 .n { font-size: 14px; }
+  .express button { font-size: 16px; }
+  .or { font-size: 14px; }
+  .facts b { font-size: var(--fs-d2); }
+  .sup-cards b { font-size: 16px; }
+  .sup-cards span { font-size: 16px; }
+  .toc { font-size: 14px; }
+  .ft figcaption > span { font-size: 16px; }
+  .ft figcaption a { font-size: 12px; }
+  .rv-score b { font-size: 56px; }
+  .rv-list a { font-size: 16px; }
+  .rev-slide blockquote { font-size: 24px; }
+  .rev-slide footer { font-size: 14px; }
+  .rev-count { font-size: 14px; }
+  .revs-wall .rev blockquote { font-size: 16px; }
+  .revs-wall .rev footer { font-size: 14px; }
+  .jgrid.all .jcard h3 { font-size: 16px; }
+  .jgrid.all .jcard .meta { font-size: 12px; }
+  .mg-mood a > span { font-size: 16px; }
+  .mg-intro a > span { font-size: 20px; }
+  .qz-pick-tx small { font-size: 12px; }
+  .bx-ladder b { font-size: 20px; }
+  .bx-ladder span { font-size: 14px; }
+  .bx-n { font-size: 18px; }
+  .bx-name { font-size: 16px; }
+  .bx-fin { font-size: 12px; }
+  .bx-sel { font-size: 14px; }
+  .bx-add { font-size: 14px; }
+  .bx-nudge { font-size: 14px; }
+  .bx-li-tx b { font-size: 14px; }
+  .bx-li-tx small { font-size: 12px; }
+  .bx-li-p { font-size: 14px; }
+  .bx-x { font-size: 18px; }
+  .bx-add { font-size: 14px; }
+  .pd-rating { font-size: 14px; }
+  .pd-awards li { font-size: 12px; }
+  .pd-badges li { font-size: 14px; }
+  .addon-tx b { font-size: 14px; }
+  .addon-tx small { font-size: 12px; }
+  .addon-p { font-size: 14px; }
+  .asm div { font-size: 14px; }
+  .asm div > span { font-size: 14px; }
+  .asm-check { font-size: 14px; }
+  .asm .link { font-size: 14px; }
+  .asm-row div { font-size: 14px; }
+  .asm-row small { font-size: 12px; }
+  .pw-tx b { font-size: 16px; }
+  .pw-tx small { font-size: 12px; }
+  .pw-tx .price { font-size: 14px; }
+  .rv-pd-sum > b { font-size: 56px; }
+  .rv-pd-item blockquote { font-size: 16px; }
+  .rv-pd-item footer { font-size: 14px; }
+  .os-im i { font-size: 12px; }
+  .os-tx b { font-size: 14px; }
+  .os-tx small { font-size: 12px; }
+  .os-p { font-size: 14px; }
+  .os-rows .sum-row { font-size: 14px; }
+  .os-total { font-size: 18px; }
+  .os-total > span:last-child { font-size: 24px; }
+  .os-total small { font-size: 12px; }
+  .os-save { font-size: 14px; }
+  .os-perks { font-size: 12px; }
+  .pk-name { font-size: 18px; }
+  .pk-pop { font-size: 12px; }
+  .pk-tx small { font-size: 14px; }
+  .pk-p b { font-size: 18px; }
+  .pk-p s { font-size: 14px; }
+  .cert h3 { font-size: 20px; }
+  .cert p { font-size: 16px; }
+  .award { font-size: 16px; }
+  .award b { font-size: 18px; }
+  .mm-nm { font-size: 18px; }
+  .mm-note { font-size: 16px; }
+  .ap { font-size: 16px; }
+  .ap-i { font-size: 12px; }
+  .os-total + .ap { font-size: 14px; }
+  .ap-x { font-size: var(--fs-d3); }
+  .tod .stage b { font-size: 16px; }
+  .tod-now { font-size: 16px; }
+  .tod-now b { font-size: 12px; }
+  .fan .fc.q blockquote { font-size: 20px; }
+  .fan .fc.q figcaption { font-size: 14px; }
+  .os-total + .ap { font-size: 14px; }
+  .mani h2 { font-size: var(--fs-d2); }
+  .setrow .price { font-size: 24px; }
+}
+
+@media (max-width: 720px) {
+  /* type that the scale could not reach */
+  .hero h1 { font-size: var(--fs-d2); }
+  .price .from, .pcard-price .from { font-size: 12px; }
+  .bx-bar small, .sub { font-size: 14px; }
+  .cmp thead .h4 { font-size: 16px !important; }
+  .setrow .price { font-size: 24px; }
+
+  /* buttons */
+  .btn { --h: 48px; padding-inline: 24px; }
+  .btn.lg, .btn.block { --h: 56px; padding-inline: 28px; }
+  .btn.sm { --h: 40px; padding-inline: 18px; }
+  .seg button, .filter, .bx-add, .sort select, .sup-nav a { min-height: 40px; }
+  .input, .select, .textarea, .express button { min-height: 48px; }
+  .os-code .btn { --h: 48px; }
+
+  /* tap areas: the drawing stays the same size, the area around it grows */
+  .btn.sm, .filter, .seg button, .bx-add { position: relative; }
+  .btn.sm::before, .filter::before, .seg button::before, .bx-add::before { content: ""; position: absolute; inset: -4px 0; }
+  .pcard .swatches { gap: 8px; }
+  .pcard .sw::before, .mm-col .sw::before, .bx-sw::before { content: ""; position: absolute; inset: -14px -4px; }
+  .mm-col .sw::before { inset: -10px -6px; }
+  .bx-sw { position: relative; } .bx-sw::before { inset: -3px -4px; }
+  .link { position: relative; justify-self: start; align-self: start; width: fit-content; } .link::before { content: ""; position: absolute; inset: -10px -4px; }
+  .crumbs a, .pcard-name a { position: relative; } .crumbs a::before, .pcard-name a::before { content: ""; position: absolute; inset: -12px -4px; }
+  .buy .pd-rating { min-height: 32px; }
+
+  /* 10,000 homes: same left edge as every other section */
+  .homes-head { text-align: left; justify-items: start; }
+  .fan { padding: 0 var(--gut); scroll-padding-inline: var(--gut); }
+  .fan .fc, .fan:not(.in) .fc { scroll-snap-align: start; }
+  .fan-bar { margin-inline: var(--gut); }
+
+  /* nursery sets: the two photos on top, then name, price and a full button */
+  .setrow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; padding: 16px 16px 20px !important; }
+  .setrow > .stack { grid-column: 1 / -1; padding-top: 6px; }
+  .setrow .btn { width: 100%; }
+  .setrow .pcard-media { background: var(--white); } .setrow .pcard-media img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+
+  /* bundle page: same gutter as the rest of the site, and "20% off" on one line */
+  .bx-hero-tx { padding-inline: var(--gut); }
+  .bx-ladder li { padding-inline: 12px; } .bx-ladder b { white-space: nowrap; }
+
+  /* product page: shorter way to the button, side-scrolling rows instead of stacks */
+  .pdp .gal-thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); }
+  .pdp .gal-thumbs::-webkit-scrollbar { display: none; }
+  .pdp .gal-thumbs button { flex: 0 0 60px; }
+  .pd-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pd-badges li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px; align-items: start; font-size: 12px; hyphens: manual; }
+  .pw, .buy-set { display: none; }
+  #reviews + .pw + .bg-paper { padding-top: 0; }
+  .addon-tx b { white-space: normal; overflow: visible; }
+  .asm { grid-template-columns: auto minmax(0, 1fr); } .asm > .link { grid-column: 2; justify-self: start; }
+  .asm-check input { width: 18px; height: 18px; flex: none; }
+  .lives, .nu-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); }
+  .wrap > .lives[role], .wrap > .nu-grid[role] { padding-inline: var(--gut); }
+  .lives::-webkit-scrollbar, .nu-grid::-webkit-scrollbar { display: none; }
+  .lives li, .nu-grid li { flex: 0 0 76%; scroll-snap-align: start; }
+  .lives li { padding-bottom: 0; } .lives li > :not(img) { padding-inline: 0; }
+  .lives li .n { font-size: var(--fs-d3); }
+  .lv-sec + .nu-sec, .nu-sec + .rl-sec, .lv-sec + .rl-sec { padding-top: 0; }
+  .rv-pd > .rv-empty { display: none; }
+
+  /* checkout: the order folds into one line with the total */
+  .os-toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 0 16px; font-size: 16px; font-weight: 600; text-align: left; }
+  .os-toggle svg { width: 18px; height: 18px; transition: transform .25s; }
+  .os-toggle b { margin-inline-start: auto; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+  .co-sum.open .os-toggle svg { transform: rotate(180deg); }
+  .co-sum > * { padding-inline: 16px; }
+  .co-sum:not(.open) > :not(.os-toggle) { display: none; }
+  .co-sum .os-head { border-top: 1px solid var(--line); }
+  .co-sum .os-lines { padding: 20px 16px; } .co-sum .os-perks { padding: 16px; }
+  .co-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .co { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .co-sum { grid-template-columns: minmax(0, 1fr); }
+  .co-sum, .os-code .input, .field, .field .input { min-width: 0; }
+  .field .input[type="date"] { padding-inline: 12px; -webkit-appearance: none; appearance: none; }
+
+  /* the bottom of a page keeps clear of the bars that sit on it */
+  body:has(.sticky-buy) .ftr, body:has(.bx-bar) .ftr { padding-bottom: 104px; }
+  #collCount { padding-bottom: 40px; }
+
+  /* footer: sign up, four folding lists, social, small logo, payments, small print */
+  .ftr { padding-block: 48px 28px; }
+  .ftr > .wrap { display: flex; flex-direction: column; }
+  .ftr-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .news { margin-bottom: 28px; }
+  .news small { color: var(--ink-2); }
+  .ftr-top nav { border-top: 1px solid var(--line); } .ftr-top nav:last-of-type { border-bottom: 1px solid var(--line); }
+  .ftr-top nav h3 { margin: 0; }
+  .ftr-tg { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 56px; font: 700 16px/1 var(--sans); color: var(--ink); letter-spacing: 0; text-transform: none; text-align: left; }
+  .ftr-tg::after { content: ""; width: 20px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23082441' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .25s; }
+  .ftr-tg[aria-expanded="true"]::after { transform: rotate(45deg); }
+  .ftr-top nav ul { gap: 0; padding-bottom: 14px; }
+  .ftr-tg-off ul { display: none; }
+  .ftr ul a { display: flex; align-items: center; min-height: 44px; padding: 0; color: var(--ink-2); }
+  .ftr-bot { display: contents; }
+  .ftr-bot nav { order: 1; gap: 8px; margin: 28px 0 0 -10px; }
+  .ftr-bot nav a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink); }
+  .ftr-bot nav a svg { width: 24px; height: 24px; }
+  .ftr-bot nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ftr-word { order: 2; margin-top: 24px; } .ftr-word svg { width: 132px; }
+  .pay { order: 3; margin-top: 24px; justify-content: space-between; gap: 6px 4px; }
+  .pay span { height: auto; padding: 0; border: 0; font-size: 12px; letter-spacing: 0; }
+  .ftr-bot > span { order: 4; margin-top: 16px; font-size: 12px; line-height: 1.5; color: var(--ink-2); text-wrap: balance; }
+}
+@media (max-width: 359px) {
+  .mm-buy .btn { padding-inline: 16px; }
+  .os-total + .ap { white-space: normal; flex-wrap: wrap; }
+  .mm-buy { gap: 10px; } .mm-buy .pair-price b { font-size: 24px; }
+  .pay { justify-content: flex-start; column-gap: 12px; }
+}

@@ -7,7 +7,7 @@
   V8.crumbs = crumbs;
   function head(o) { return '<header class="wrap page-head">' + crumbs(o.crumbs) + '<h1 class="disp d2">' + o.h1 + "</h1>" + (o.lede ? '<p class="lede">' + o.lede + "</p>" : "") + (o.extra || "") + "</header>"; }
   V8.pageHead = head;
-  function quizBand() { return '<section class="bg-orange quizband" aria-labelledby="qb-h">' + '<h2 class="disp d2" id="qb-h">Still <b>deciding?</b></h2><p>Four questions and we’ll pick one, with a reason.</p><div class="row" style="--s:12px;justify-content:center"><a class="btn btn-lime lg" href="#/quiz">Take the quiz</a><a class="btn btn-light lg" href="#/compare">Compare cribs</a></div></section>'; }
+  function quizBand(t, u) { return '<section class="bg-orange quizband" aria-labelledby="qb-h">' + '<h2 class="disp d2" id="qb-h">Still <b>deciding?</b></h2><p>Four questions and we’ll pick one, with a reason.</p><div class="row" style="--s:12px;justify-content:center"><a class="btn btn-lime lg" href="#/quiz">Take the quiz</a><a class="btn btn-light lg" href="' + (u || "#/compare") + '">' + (t || "Compare cribs") + "</a></div></section>"; }
   V8.quizBand = quizBand;
 
   /* ---------- collections ---------- */
@@ -29,7 +29,7 @@
       '<div class="pgrid' + (key === "finishing" ? " tiles" : "") + '" id="collGrid"></div><p class="coll-count mt-m" id="collCount" aria-live="polite"></p></section>' +
       (key === "dressers" ? '<div class="wrap mt-m"><a class="link" href="#/compare-dressers">Compare all eight dressers</a></div>' + trays() : "") +
       (key === "cribs" ? '<section class="sec"><div class="wrap">' + setsStrip() + "</div></section>" : "") +
-      (key !== "sale" ? quizBand() : "");
+      (key === "dressers" ? quizBand("Compare dressers", "#/compare-dressers") : key !== "sale" ? quizBand() : "");
     return { title: c.t, html: html, after: function (root) {
       var fv = "all", sv = "feat", grid = $("#collGrid", root);
       function draw() {
@@ -53,10 +53,10 @@
     var rows = setRows();
     return { title: "Nursery sets", html: head({ crumbs: [["Home", "#/"], ["Nursery sets"]], h1: "Crib + dresser. <b>15% off both.</b>", lede: "Pair any crib with any dresser and the saving comes off both pieces at checkout. These are the pairs we designed together." }) +
       '<section class="wrap" aria-label="Sets"><ul class="stack" role="list" style="--s:var(--gap)">' + rows.map(function (r, i) {
-        return '<li class="rv" style="--d:' + i * .05 + 's"><div class="setband" style="background:var(--paper);color:var(--ink)"><div class="setband-copy" style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:center">' +
+        return '<li class="rv" style="--d:' + i * .05 + 's"><div class="setband" style="background:var(--paper);color:var(--ink)"><div class="setband-copy setrow" style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:center">' +
           '<a href="' + V8.url(r.cr) + '" class="pcard-media" style="aspect-ratio:4/3"><img src="' + r.cr.finishes[0].img + '" alt="' + esc(r.cr.full) + '"></a>' +
           '<a href="' + V8.url(r.dr) + '" class="pcard-media" style="aspect-ratio:4/3"><img src="' + r.dr.finishes[0].img + '" alt="' + esc(r.dr.full) + '"></a>' +
-          '<div class="stack" style="--s:12px"><h2 class="h4">' + esc(r.cr.full) + " + " + esc(r.dr.full) + '</h2><p class="price" style="font-size:24px">' + money(r.tot, true) + "<s>" + money(r.sub) + '</s></p><p class="small muted">You save ' + money(r.sub - r.tot, true) + '</p><button type="button" class="btn btn-primary" data-set="' + r.cr.id + '">Add the set</button></div></div></div></li>';
+          '<div class="stack" style="--s:12px"><h2 class="h4">' + esc(r.cr.full) + " + " + esc(r.dr.full) + '</h2><p class="price">' + money(r.tot, true) + "<s>" + money(r.sub) + '</s></p><p class="small muted">You save ' + money(r.sub - r.tot, true) + '</p><button type="button" class="btn btn-primary" data-set="' + r.cr.id + '">Add the set</button></div></div></div></li>';
       }).join("") + "</ul></section>" +
       '<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange">Ready-made <b>bundles.</b></h2><p class="lede">Two pairings at a fixed bundle price.</p></div><div class="pgrid">' + V8.list("bundle").map(function (p, i) { return V8.card(p, { d: i * .05 }); }).join("") + "</div></div></section>" + quizBand(),
       after: function (root) { $$("[data-set]", root).forEach(function (b) { b.addEventListener("click", function () { V8.add(b.dataset.set, 0, 1, { silent: true }); V8.add(D.sets[b.dataset.set], 0, 1); }); }); } };
@@ -154,14 +154,14 @@
       "</section>" +
       (p.rating ? '<section class="sec bg-paper" id="reviews" aria-labelledby="rv-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rv-h">Parents on <b>' + esc(p.name) + '.</b></h2><div class="row" style="--s:10px"><button type="button" class="btn btn-primary sm" id="rvWrite">Write a review</button><a class="btn btn-secondary sm" href="#/reviews">All dadada reviews</a></div></div>' +
         '<div class="rv-pd"><div class="rv-pd-sum"><b>' + esc(p.rating) + "</b>" + V8.stars(p.rating) + '<span class="small muted">' + esc(p.reviewsNote || p.reviews + " reviews") + "</span></div>" +
-        (reviews.length ? '<div class="rv-pd-list" id="rvList">' + reviews.map(function (q, i) { var who = (q[1] || "Verified buyer").replace(/\s*·\s*Verified buyer\s*$/i, ""); return '<figure class="rv-pd-item"' + (i > 3 ? " hidden" : "") + '><span class="rv-av" aria-hidden="true">' + esc(who.charAt(0)) + "</span><div>" + V8.stars(5) + "<blockquote>" + esc(q[0]) + '</blockquote><footer><b>' + esc(who) + '</b> <span class="rv-ver">✓ Verified buyer</span></footer></div></figure>'; }).join("") + "</div>" : '<p class="muted">Reviews for this piece are coming in from the store.</p>') +
+        (reviews.length ? '<div class="rv-pd-list" id="rvList">' + reviews.map(function (q, i) { var who = (q[1] || "Verified buyer").replace(/\s*·\s*Verified buyer\s*$/i, ""); return '<figure class="rv-pd-item"' + (i > 3 ? " hidden" : "") + '><span class="rv-av" aria-hidden="true">' + esc(who.charAt(0)) + "</span><div>" + V8.stars(5) + "<blockquote>" + esc(q[0]) + '</blockquote><footer><b>' + esc(who) + '</b> <span class="rv-ver">✓ Verified buyer</span></footer></div></figure>'; }).join("") + "</div>" : "") +
         "</div>" + (reviews.length > 4 ? '<button type="button" class="btn btn-secondary" id="rvMore">Show all ' + reviews.length + " reviews</button>" : "") + "</div></section>" : "") +
-      (addOns.length ? '<section class="sec pw" aria-labelledby="pw-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="pw-h">Pairs well <b>with.</b></h2><p class="muted">Add any of these without leaving the page.</p></div><div class="pw-grid">' + addOns.map(function (a) { var x = P[a.id]; return '<div class="pw-card"><a class="pw-im" href="' + V8.url(x) + '"><img src="' + x.finishes[0].img + '" alt="' + esc(x.full) + '" loading="lazy"></a><div class="pw-tx"><a href="' + V8.url(x) + '"><b>' + esc(x.full) + "</b></a><small>" + esc(a.note) + (a.pair ? " · 15% off both" : "") + '</small><span class="price">' + V8.priceHTML(x, 0) + '</span></div><button type="button" class="btn btn-secondary sm" data-pwadd="' + x.id + '"' + (a.kit ? " data-kit" : "") + ">Add</button></div>"; }).join("") + "</div></div></section>" : "") +
+      (addOns.length ? '<section class="sec pw" aria-labelledby="pw-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="pw-h">Pairs well <b>with.</b></h2><p class="muted">Add any of these without leaving the page.</p></div><div class="pw-grid">' + addOns.map(function (a) { var x = P[a.id]; return '<div class="pw-card"><a class="pw-im" href="' + V8.url(x) + '"><img src="' + x.finishes[0].img + '" alt="' + esc(x.full) + '" loading="lazy"></a><div class="pw-tx"><a href="' + V8.url(x) + '"><b>' + esc(x.full) + "</b></a><small>" + esc(a.note) + (a.pair ? '<span data-pairoff> · 15% off both</span>' : "") + '</small><span class="price">' + V8.priceHTML(x, 0) + '</span></div><button type="button" class="btn btn-secondary sm" data-pwadd="' + x.id + '"' + (a.kit ? " data-kit" : "") + ">Add</button></div>"; }).join("") + "</div></div></section>" : "") +
       (specList(p).length ? '<section class="sec bg-paper" aria-labelledby="sp-h"><div class="wrap specs"><div class="stack" style="--s:16px"><h2 class="disp d2 c-orange" id="sp-h">The <b>details.</b></h2>' + (p.specLede ? '<p class="lede">' + esc(p.specLede).replace(". ", ".<br>") + "</p>" : "") + '</div><dl class="spec-table">' + specList(p).map(function (s) { return "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl></div></section>" : "") +
-      (isCrib && p.modes ? '<section class="sec" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="lv-h">' + esc(p.lives || "Every stage") + '. <b>One crib.</b></h2><a class="link" href="#/p/kit">The conversion kit</a></div><ol class="lives" role="list">' + p.modes.map(function (m, i) { return '<li class="rv" style="--d:' + i * .06 + 's"><img src="assets/stage-' + (i % 3 + 1) + '.webp" alt="" loading="lazy"><span class="n">0' + (i + 1) + '</span><b class="h4">' + esc(m.name) + '</b><span class="muted">' + esc(m.note) + "</span></li>"; }).join("") + "</ol></div></section>" : "") +
-      (nurseries.length > 2 ? '<section class="sec" aria-labelledby="nu-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="nu-h">In real <b>nurseries.</b></h2><p class="muted">How the ' + esc(p.name) + ' looks at home.</p></div><ul class="nu-grid" role="list">' + nurseries.map(function (src) { return '<li><img src="' + src + '" alt="The ' + esc(p.full) + ' in a nursery" loading="lazy"></li>'; }).join("") + "</ul></div></section>" : "") +
+      (isCrib && p.modes ? '<section class="sec lv-sec" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="lv-h">' + esc(p.lives || "Every stage") + '. <b>One crib.</b></h2><a class="link" href="#/p/kit">The conversion kit</a></div><ol class="lives" role="list" tabindex="0" aria-label="Stages">' + p.modes.map(function (m, i) { return '<li class="rv" style="--d:' + i * .06 + 's"><img src="assets/stage-' + (i % 3 + 1) + '.webp" alt="" loading="lazy"><span class="n">0' + (i + 1) + '</span><b class="h4">' + esc(m.name) + '</b><span class="muted">' + esc(m.note) + "</span></li>"; }).join("") + "</ol></div></section>" : "") +
+      (nurseries.length > 2 ? '<section class="sec nu-sec" aria-labelledby="nu-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="nu-h">In real <b>nurseries.</b></h2><p class="muted">How the ' + esc(p.name) + ' looks at home.</p></div><ul class="nu-grid" role="list" tabindex="0" aria-label="Photos">' + nurseries.map(function (src) { return '<li><img src="' + src + '" alt="The ' + esc(p.full) + ' in a nursery" loading="lazy"></li>'; }).join("") + "</ul></div></section>" : "") +
       (p.faq ? '<section class="sec bg-paper" aria-labelledby="pf-h"><div class="wrap faqblock"><h2 class="disp d2 c-orange" id="pf-h">Good <b>to know.</b></h2><div class="acc">' + p.faq.map(function (f) { return "<details><summary>" + esc(f[0]) + '</summary><div class="acc-body">' + esc(f[1]) + "</div></details>"; }).join("") + "</div></div></section>" : "") +
-      '<section class="sec" aria-labelledby="rl-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rl-h">You might <b>also like.</b></h2>' + (isCrib ? '<a class="link" href="#/compare">Compare all cribs</a>' : "") + '</div><div class="pgrid">' + related.map(function (x, i) { return V8.card(x, { d: i * .05 }); }).join("") + "</div></div></section>" +
+      '<section class="sec rl-sec" aria-labelledby="rl-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rl-h">You might <b>also like.</b></h2>' + (isCrib ? '<a class="link" href="#/compare">Compare all cribs</a>' : "") + '</div><div class="pgrid">' + related.map(function (x, i) { return V8.card(x, { d: i * .05 }); }).join("") + "</div></div></section>" +
       '<div class="sticky-buy" id="stickyBuy" aria-hidden="true"><span><b>' + esc(p.full) + '</b><span class="small muted" id="sbMeta">' + esc(p.finishes[0].name) + " · " + money(p.finishes[0].price) + '</span></span><button type="button" class="btn btn-primary" id="sbAdd" tabindex="-1">Add to bag</button></div>';
     return { title: p.full, html: html, after: function (root) {
       var more = $("#rvMore", root); if (more) more.addEventListener("click", function () { $$("#rvList [hidden]", root).forEach(function (f) { f.hidden = false; }); more.remove(); });
@@ -214,8 +214,8 @@
       }
       $("#pdAdd", root).addEventListener("click", add); $("#sbAdd", root).addEventListener("click", add);
       // sticky buy bar once the main button scrolls away (phones)
-      var sb = $("#stickyBuy", root), sio = new IntersectionObserver(function (es) { var vis = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; sb.classList.toggle("on", vis); sb.setAttribute("aria-hidden", !vis); $("#sbAdd", root).tabIndex = vis ? 0 : -1; });
-      sio.observe($("#pdAdd", root));
+      var sb = $("#stickyBuy", root), seen = {}, sio = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = [e.isIntersecting, e.boundingClientRect.top < 0]; }); var a = seen.pdAdd, g = seen.galMain, vis = !!a && !a[0] && (a[1] || !!g && !g[0] && g[1]); sb.classList.toggle("on", vis); sb.setAttribute("aria-hidden", !vis); $("#sbAdd", root).tabIndex = vis ? 0 : -1; });
+      sio.observe($("#pdAdd", root)); sio.observe($("#galMain", root));
       V8.onLeave(function () { sio.disconnect(); });
       updPk(); updAdd();
     } };
@@ -231,7 +231,7 @@
     var html = head({ crumbs: [["Home", "#/"], ["Dressers", "#/dressers"], ["Compare"]], h1: "Eight dressers. <b>Side by side.</b>", lede: "Every one is 34 inches tall with 15-inch-deep drawers and solid rubberwood legs and pulls. Here’s where they differ.", extra: '<label class="check"><input type="checkbox" id="cmpDiff"> Only show differences</label>' }) +
       '<section class="wrap" style="padding-bottom:var(--sec)"><div class="cmp-wrap"><table class="cmp" id="cmp"><thead><tr><th scope="col"><span class="sr">Feature</span></th>' + ds.map(function (d) { return '<th scope="col"><a href="' + V8.url(d) + '"><span class="im" style="display:block"><img src="' + d.finishes[0].img + '" alt=""></span><b class="h4" style="font-size:17px">' + esc(d.full) + "</b></a></th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) { var vals = r[1], same = vals.every(function (v) { return v === vals[0]; }); return '<tr data-same="' + same + '"><th scope="row">' + esc(r[0]) + "</th>" + vals.map(function (v) { return (vals.filter(function (x) { return x === v; }).length * 2 > vals.length ? "<td data-shared><span>" : "<td><span>") + esc(v) + "</span></td>"; }).join("") + "</tr>"; }).join("") +
-      '<tr><th scope="row"></th>' + ds.map(function (d) { return '<td><a class="btn btn-primary sm" href="' + V8.url(d) + '">See ' + esc(d.name) + "</a></td>"; }).join("") + "</tr></tbody></table></div></section>" + quizBand();
+      '<tr><th scope="row"></th>' + ds.map(function (d) { return '<td><a class="btn btn-primary sm" href="' + V8.url(d) + '">See ' + esc(d.name) + "</a></td>"; }).join("") + "</tr></tbody></table></div></section>" + quizBand("Shop dressers", "#/dressers");
     return { title: "Compare dressers", html: html, after: function (root) { $("#cmpDiff", root).addEventListener("change", function () { $("#cmp", root).classList.toggle("diff", this.checked); }); } };
   });
 
@@ -241,7 +241,7 @@
     var total = rated.reduce(function (a, p) { return a + p.reviews; }, 0), avg = rated.reduce(function (a, p) { return a + p.reviews * +p.rating; }, 0) / total;
     var quotes = []; V8.all().forEach(function (p) { (p.quotes || []).forEach(function (q) { quotes.push({ p: p, t: q[0], who: q[1] }); }); });
     var html = head({ crumbs: [["Home", "#/"], ["Reviews"]], h1: "Parents <b>say it best.</b>", lede: "Honest reviews from the families who built a nursery around dadada." }) +
-      '<section class="wrap" style="padding-bottom:clamp(32px,4vw,56px)"><div class="rv-top"><div class="rv-score"><b>' + avg.toFixed(1) + "</b><span>" + V8.stars(5) + '<br><span class="small muted">' + total + " verified reviews</span></span></div>" +
+      '<section class="wrap" style="padding-bottom:clamp(32px,4vw,56px)"><div class="rv-top"><div class="rv-score"><b>' + (Math.floor(avg * 10) / 10).toFixed(1) + "</b><span>" + V8.stars(5) + '<br><span class="small muted">' + total + " verified reviews</span></span></div>" +
         '<ul class="rv-list" role="list">' + rated.map(function (p) { return '<li><a href="' + V8.url(p) + '"><span>' + esc(p.full) + '</span><span class="rv-bar" aria-hidden="true"><i style="width:' + Math.round(p.reviews / rated[0].reviews * 100) + '%"></i></span><span class="small muted">' + p.rating + " · " + p.reviews + "</span></a></li>"; }).join("") + "</ul></div></section>" +
       '<section class="sec bg-paper"><div class="wrap"><div class="revs-wall">' + quotes.map(function (q, i) { return '<figure class="rev rv" style="--d:' + (i % 6) * .05 + 's">' + V8.stars(5) + "<blockquote>" + esc(q.t) + "</blockquote><footer><b>" + esc(q.who) + '</b><a href="' + V8.url(q.p) + '">' + esc(q.p.full) + "</a></footer></figure>"; }).join("") + "</div></div></section>";
     return { title: "Reviews", html: html };
@@ -255,7 +255,7 @@
     var html = head({ crumbs: [["Home", "#/"], ["Cribs", "#/cribs"], ["Compare"]], h1: "Five cribs. <b>Side by side.</b>", lede: "All made in Italy, all solid beech, all GREENGUARD Gold. Here’s where they differ.", extra: '<label class="check"><input type="checkbox" id="cmpDiff"> Only show differences</label>' }) +
       '<section class="wrap" style="padding-bottom:var(--sec)"><div class="cmp-wrap"><table class="cmp" id="cmp"><thead><tr><th scope="col"><span class="sr">Feature</span></th>' + cribs.map(function (c) { return '<th scope="col"><a href="' + V8.url(c) + '"><span class="im" style="display:block"><img src="' + c.finishes[0].img + '" alt=""></span><b class="h4" style="font-size:17px">' + esc(c.full) + "</b></a></th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (r) { var vals = cribs.map(r[1]), same = vals.every(function (v) { return v === vals[0]; }); return '<tr data-same="' + same + '"><th scope="row">' + esc(r[0]) + "</th>" + vals.map(function (v) { return (vals.filter(function (x) { return x === v; }).length * 2 > vals.length ? "<td data-shared><span>" : "<td><span>") + esc(v) + "</span></td>"; }).join("") + "</tr>"; }).join("") +
-      '<tr><th scope="row"></th>' + cribs.map(function (c) { return '<td><a class="btn btn-primary sm" href="' + V8.url(c) + '">See ' + esc(c.name) + "</a></td>"; }).join("") + "</tr></tbody></table></div></section>" + quizBand();
+      '<tr><th scope="row"></th>' + cribs.map(function (c) { return '<td><a class="btn btn-primary sm" href="' + V8.url(c) + '">See ' + esc(c.name) + "</a></td>"; }).join("") + "</tr></tbody></table></div></section>" + quizBand("Shop cribs", "#/cribs");
     return { title: "Compare cribs", html: html, after: function (root) { $("#cmpDiff", root).addEventListener("change", function () { $("#cmp", root).classList.toggle("diff", this.checked); }); } };
   });
 
@@ -295,9 +295,10 @@
   /* ---------- checkout ---------- */
   var STATES = ["Alabama", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"];
   function field(id, label, o) { o = o || {}; return '<div class="field' + (o.full ? " full" : "") + '"><label for="' + id + '">' + label + (o.opt ? ' <span class="muted" style="font-weight:400">Optional</span>' : "") + "</label>" + (o.select ? '<select class="select" id="' + id + '" ' + (o.opt ? "" : "required") + "><option value=\"\">Select</option>" + o.select.map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select>" : '<input class="input" id="' + id + '" type="' + (o.type || "text") + '" ' + (o.opt ? "" : "required") + (o.ac ? ' autocomplete="' + o.ac + '"' : "") + (o.ph ? ' placeholder="' + o.ph + '"' : "") + (o.im ? ' inputmode="' + o.im + '"' : "") + ">") + '<span class="err" hidden></span></div>'; }
+  var sumOpen = false; // phones: the order is folded until asked for
   function summary() {
     var t = V8.totals(), S = V8.store;
-    return '<div class="os-head"><h2 class="h4">Your order</h2><span class="muted small">' + t.count + (t.count === 1 ? " item" : " items") + '</span></div>' +
+    return '<button type="button" class="os-toggle" aria-expanded="' + sumOpen + '" aria-controls="coSum">' + (sumOpen ? "Hide order" : "Show order") + ' (' + t.count + ')<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg><b>' + money(t.total) + '</b></button><div class="os-head"><h2 class="h4">Your order</h2><span class="muted small">' + t.count + (t.count === 1 ? " item" : " items") + '</span></div>' +
       '<ul class="os-lines" role="list">' + S.cart.map(function (c) { var l = V8.lineFor(c); return l ? '<li><span class="os-im"><img src="' + l.f.img + '" alt=""><i aria-label="Quantity">' + c.qty + '</i></span><span class="os-tx"><b>' + esc(l.p.full) + "</b><small>" + esc(l.f.name) + (c.b || c.pk ? ' · <span class="li-tag">Bundle</span>' : "") + '</small></span><span class="os-p">' + money(l.price * c.qty) + "</span></li>" : ""; }).join("") + "</ul>" +
       V8.asmRow() +
       '<form class="os-code" onsubmit="return false"><label class="sr" for="coCode">Discount code</label><input class="input" id="coCode" placeholder="Discount code or gift card" autocomplete="off"><button type="button" class="btn btn-secondary sm" id="coApply">Apply</button></form>' +
@@ -309,6 +310,7 @@
       '<ul class="os-perks" role="list"><li>Free shipping to the 48 states</li><li>14-day returns</li><li>2-year crib warranty</li></ul>';
   }
   V8.route("checkout", function () {
+    sumOpen = false;
     if (!V8.store.cart.length) return { title: "Checkout", html: head({ crumbs: [["Home", "#/"], ["Checkout"]], h1: "Your bag <b>is empty.</b>", lede: "Add a crib, a dresser or a set and come back here to check out.", extra: '<div class="row"><a class="btn btn-primary" href="#/cribs">Shop cribs</a><a class="btn btn-secondary" href="#/sets">Nursery sets</a></div>' }) + '<div style="height:var(--sec)"></div>' };
     var html = '<div class="wrap" style="padding-top:clamp(20px,2.4vw,36px)">' + crumbs([["Bag", "#/cribs"], ["Checkout"]]) + '<h1 class="disp d2 c-orange" style="margin-top:14px">Check<b>out.</b></h1></div>' +
       '<section class="wrap co" style="padding-block:clamp(24px,3vw,44px) var(--sec)"><form class="co-steps" id="coForm" novalidate>' +
@@ -336,6 +338,7 @@
       });
       function wire() { var a = $("#coApply", root); if (a) a.addEventListener("click", function () { var v = $("#coCode", root).value.trim(); V8.toast(v ? "“" + v + "” isn’t a valid code in this prototype." : "Enter a code first."); }); }
       wire();
+      $("#coSum", root).addEventListener("click", function (e) { if (!e.target.closest(".os-toggle")) return; sumOpen = !sumOpen; this.classList.toggle("open", sumOpen); var b = $(".os-toggle", this); b.setAttribute("aria-expanded", sumOpen); b.firstChild.nodeValue = (sumOpen ? "Hide order (" : "Show order (") + V8.totals().count + ")"; });
       V8.on("cart", function () { var s = $("#coSum", root); if (s && s.isConnected) { s.innerHTML = summary(); wire(); } });
     } };
   });
@@ -343,4 +346,17 @@
     var o = null; try { o = JSON.parse(sessionStorage.getItem("dd8-order")); } catch (e) {}
     return { title: "Thank you", html: '<section class="nf"><div class="wrap stack center">' + '<span class="label muted">' + (o ? "Order " + esc(o.no) : "Order received") + '</span><h1 class="disp d1 c-orange">Thank you' + (o && o.name ? ", <b>" + esc(o.name) + ".</b>" : "<b>.</b>") + '</h1><p class="lede" style="margin-inline:auto">' + (o ? "A confirmation is on its way to <b>" + esc(o.email) + "</b>. Your order ships within one business day, and we’ll email tracking as soon as it leaves." : "Your order is in.") + '</p>' + (o && o.asm ? '<div class="asm" style="max-width:520px;margin:8px auto 0;text-align:left"><span class="asm-ic" aria-hidden="true">' + svg.box + '</span><div><b>Book your assembly</b><span>Pick a time with a Taskrabbit pro, from $65. Have your order number handy.</span></div><a class="btn btn-primary sm" href="' + V8.TASKRABBIT + '" target="_blank" rel="noopener">Book a pro</a></div>' : "") + '<div class="row" style="justify-content:center"><a class="btn btn-primary" href="#/support/register">Register your crib</a><a class="btn btn-secondary" href="#/journal">Read the journal</a></div></div></section>' };
   });
+  /* ---------- footer on phones: each list folds under its name ---------- */
+  (function () {
+    var mq = matchMedia("(max-width: 720px)"), navs = $$(".ftr-top nav");
+    function draw() {
+      navs.forEach(function (n, i) {
+        var h = $("h3", n), t = h.textContent, ul = $("ul", n); ul.id = "ftrl" + i;
+        if (!mq.matches) { h.textContent = t; n.classList.remove("ftr-tg-off"); return; }
+        h.innerHTML = '<button type="button" class="ftr-tg" aria-expanded="false" aria-controls="' + ul.id + '">' + t + "</button>"; n.classList.add("ftr-tg-off");
+        $("button", h).addEventListener("click", function () { var on = n.classList.toggle("ftr-tg-off"); this.setAttribute("aria-expanded", !on); });
+      });
+    }
+    draw(); mq.addEventListener("change", draw);
+  })();
 })();

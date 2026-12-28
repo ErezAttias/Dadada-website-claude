@@ -1,4 +1,4 @@
-/* dadada: the 9.2 round, now part of version 9. Loads after v8.css. */
+/* dadada 9.2 · proposal: the certifications and the mix and match sections. Loads after v8.css. */
 
 /* certifications: v8's cards (round badge, words on hover) with new photos, level rows and clearer type */
 .cert { align-content: start; gap: 0; }
@@ -171,3 +171,10 @@
   .pair-top h2 { font-size: var(--fs-d2); }
   .quizband { padding-inline: 20px; }
 }
+/* controls in the brand colour; the footer icons and the folded order are for phones only */
+input[type="checkbox"], input[type="radio"], .check input, .addon input, .ship-opt input, .asm-check input, .buy-kit input { accent-color: var(--orange); }
+.setrow .price { font-size: 24px; }
+.ftr-bot nav a svg, .os-toggle { display: none; }
+@media (max-width: 720px) { .ftr-bot nav a svg { display: block; } }
+/* the order's items and promises keep clear of the lines around them */
+.co-sum .os-lines { padding-block: 20px; } .co-sum .os-perks { padding-block: 14px; }
