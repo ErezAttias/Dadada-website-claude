@@ -146,3 +146,9 @@
   .os-total + .ap { justify-content: flex-start; gap: 6px; margin-bottom: 8px; font-size: 13px; white-space: nowrap; }
   .os-total + .ap .ap-logo { gap: 4px; } .os-total + .ap svg { width: 18px; height: 18px; }
 }
+
+/* hero on phones: a tighter headline, with the line under it reading as part of it and the button set apart */
+@media (max-width: 720px) {
+  .hero h1 { font-size: clamp(36px, 10vw, 52px); line-height: 1.02; margin-bottom: 14px; }
+  .hero-cta { gap: 28px; }
+}
