@@ -5,16 +5,24 @@
 
   var RATED = V8.all().filter(function (p) { return p.reviews; }), TOTAL_REVIEWS = RATED.reduce(function (a, p) { return a + p.reviews; }, 0); // every piece, the same count as the reviews page
   var BEST = ["soho", "austin5", "lala", "soho5"]; // picked by the client, in this order
+  // best sellers: a photo of each finish on the plaster backdrop, the room for the hover, and the finish shown first
+  var R = "media/r/", SHOTS = {
+    soho: { f: 0, s: ["soho-natural", "soho-walnut", "soho-white-natural", "soho-white", "soho-almond-walnut", "soho-washed"], life: "soho-h" },
+    austin5: { f: 0, s: ["austin5", "austin5", "austin5", "austin5"], life: "austin5-h" },
+    lala: { f: 1, s: ["lala-natural", "lala-walnut", "lala-almond", "lala-white"], life: "lala-h" },
+    soho5: { f: 0, s: ["soho5", "soho5", "soho5", "soho5", "soho5-black"], life: "soho5-h" }
+  };
+  function bestCard(id, i) { var x = SHOTS[id], w = function (n) { return R + "b-" + n + ".webp"; }; return V8.card(P[id], { d: i * .06, f: x.f, shots: x.s.map(w), life: w(x.life) }); }
   // on the home page a hover shows the piece in a real room instead of the word
   var LIFE = { soho: "media/mom-soho.webp", bliss: "media/mom-bliss.webp", soho5: "media/mom-dr-soho.webp", bliss6: "media/s-bliss6.webp" };
   var LOGOS = [["brand-1", "Babylist"], ["brand-2", "Target"], ["brand-3", "Amazon"], ["brand-4", "Wayfair"], ["brand-5", "Albee Baby"], ["brand-6", "Modern Nursery"], ["brand-7", "Macklem's"]];
   // [photo, crop, words over the photo on hover, badge icon, title, text, line positions of the two hover words, 1 = has a cutout]
   // the first word is the only one shown on touch screens, so it has to work alone
   var CERTS = [
-    ["c-air", "38% 40%", "Breathe easy", "assets/cert-gg.png", "GREENGUARD Gold", "Tested for more than 10,000 chemicals and VOCs, for low emissions in the nursery.", "--t:19%;--bt:70%", 1],
+    ["c-air", "38% 0%", "Breathe easy", "assets/cert-gg.png", "GREENGUARD Gold", "Tested for more than 10,000 chemicals and VOCs, for low emissions in the nursery.", "--t:13%;--bt:70%", 1],
     ["c-beech", "50% 50%", "Strong bones", "assets/cert-tree.png", "European beech", "Kiln-dried solid beech, all the way through. No MDF, particleboard or plastic fillers.", "--t:20%;--bt:72%", 1],
-    ["c-safe", "50% 50%", "Safe finish", "assets/cert-leaf.png", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:17%;--bt:70%", 1],
-    ["c-tested", "60% 50%", "Sleep sound", "assets/cert-astm.png", "CPSC and ASTM", "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.", "--t:14%;--bt:52%", 1],
+    ["c-safe", "50% 20%", "Safe finish", "assets/cert-leaf.png", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:62%;--bt:80%", 0],
+    ["c-tested", "60% 50%", "Sleep sound", "assets/cert-astm.png", "CPSC and ASTM", "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.", "--t:14%;--bt:52%", 0],
     ["c-anchor", "50% 50%", "Steady footing", "media/n/anchor.svg", "Anti-tip kit", "In the box with every dresser we make, to anchor it to the wall.", "--t:17%;--bt:36%", 0]
   ];
   // the V4 "happy homes" reel: films, photos and written reviews side by side
@@ -40,9 +48,9 @@
   var SEQ = (function () { var v = ROOMS.filter(function (r) { return r[0] === "v"; }), q = ROOMS.filter(function (r) { return r[0] === "q"; }), out = []; v.forEach(function (x, i) { out.push(x, q[i % q.length]); }); return out; })();
   // photos for the three stories on the home page; the stories themselves keep their own
   var JPICS = {
-    convertible: { hero: "media/n/j-convertible.webp", pos: "50% 50%", alt: "A couple on the nursery floor putting together a walnut Bliss crib" },
-    sohocolors: { hero: "media/n/j-colors.webp", pos: "50% 50%", alt: "A woman laying a blanket over an Almond Milk and Walnut Soho crib" },
-    safety101: { hero: "media/n/j-safety3.webp", pos: "50% 50%", alt: "A father kneeling on the floor, tightening a bolt on a Soho crib with a hex key, the instructions and a coffee beside him" }
+    convertible: { hero: "media/r/blog1.webp", pos: "50% 50%", alt: "A walnut Soho crib with a bare fitted sheet, against a wall of painted stars" },
+    sohocolors: { hero: "media/r/blog2.webp", pos: "50% 50%", alt: "A mother-to-be holding a record in a music room, a white and natural Soho crib behind her" },
+    safety101: { hero: "media/r/blog3.webp", pos: "50% 50%", alt: "A mother-to-be on the floor unpacking a toy rabbit beside a natural Soho crib, a dog asleep next to her" }
   };
   var STAGES = [["stage4-1", "A mother with cropped copper hair and a striped rugby shirt leans into a natural Soho crib, laughing, her hand on her newborn", "Newborn", "The mattress platform lowers as they learn to stand.", "Crib · included"], ["stage4-2", "The same crib as a toddler bed with a half rail; her curls are chin length now and she makes a funny face as her copper haired toddler reaches for a toy car", "Toddler", "One side comes off so they can climb in on their own.", "Conversion kit · $120"], ["stage4-3", "The same crib as a day bed; her copper curls are long now and her son, with the same copper hair and freckles, leans into her giggling at a picture book", "Day bed", "No rails at all. A seat for reading together.", "Same kit · nothing extra"]];
 
@@ -64,20 +72,20 @@
       // retailers
       '<section data-mod="logos" class="logos" aria-label="Also sold at"><div class="logos-row">' + [0, 1].map(function (k) { return LOGOS.map(function (l) { return '<img src="assets/' + l[0] + '.png" alt="' + (k ? "" : l[1]) + '"' + (k ? ' aria-hidden="true"' : "") + ' loading="lazy">'; }).join(""); }).join("") + "</div></section>" +
       // manifesto
-      '<section data-mod="mani" class="sec mani-sec"><div class="wrap mani"><div><h2 id="mani">A room without a <em>crib</em> <br>is not a <em>nursery</em>, <br>and a nursery without <br><em>you</em> isn’t your child’s <br><span class="nowrap"><em>home</em>.</span></h2></div><div class="mani-img rv"><img src="assets/nursery.webp" alt="A mother-to-be playing records on the floor of her nursery, a natural crib behind her" loading="lazy"></div></div></section>' +
+      '<section data-mod="mani" class="sec mani-sec"><div class="wrap mani"><div><h2 id="mani">A room without a <em>crib</em> <br>is not a <em>nursery</em>, <br>and a nursery without <br><em>you</em> isn’t your child’s <br><span class="nowrap"><em>home</em>.</span></h2></div><div class="mani-img rv"><img src="media/r/mani.webp" alt="A mother-to-be lifting a linocut print of a swallow at her worktable, a natural crib, a white Soho dresser and a sleeping dog behind her" loading="lazy"></div></div></section>' +
       // best sellers
       '<section data-mod="best" class="sec" id="best" aria-labelledby="best-h"><div class="wrap">' +
         '<div class="sec-head"><h2 class="disp d2 c-orange" id="best-h" aria-live="polite">Shop <b>best sellers.</b></h2>' +
         '<div class="seg modes" role="tablist" aria-label="Browse by"><button type="button" role="tab" aria-selected="true" aria-controls="bestPanel" data-mode="best" data-h="Shop <b>best sellers.</b>">Shop bestsellers</button><button type="button" role="tab" aria-selected="false" aria-controls="catPanel" data-mode="cats" data-h="Shop by <b>category.</b>" tabindex="-1">Categories</button></div></div>' +
-        '<div id="bestPanel" role="tabpanel"><div class="pgrid" id="bestGrid">' + BEST.map(function (id, i) { return V8.card(P[id], { d: i * .06 }); }).join("") + "</div></div>" +
+        '<div id="bestPanel" role="tabpanel"><div class="pgrid" id="bestGrid">' + BEST.map(bestCard).join("") + "</div></div>" +
         '<div id="catPanel" role="tabpanel" hidden><div class="pgrid">' + CATS.map(function (c) { return '<a class="ccard" href="#/' + c[0] + '"><span class="ccard-im"><img src="media/' + c[2] + '" alt="" loading="lazy"></span><span class="ccard-body"><b class="ccard-name">' + c[1] + '</b></span></a>'; }).join("") + "</div></div>" +
       "</div></section>" +
       // shop the look
       '<section data-mod="look" class="stl" id="stl" aria-roledescription="carousel" aria-labelledby="stl-h">' +
         '<div class="stl-head"><h2 class="sr" id="stl-h">Shop the look</h2><p>Pick a dot to see the piece</p></div>' +
         '<div class="stl-track" id="stlTrack">' + D.looks.map(function (l, i) {
-          return '<div class="stl-room" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " of " + D.looks.length + ": " + esc(l.name) + '"' + (i ? ' aria-hidden="true"' : "") + '><img src="' + l.img + '" alt="' + esc(l.alt) + '" loading="lazy"><div class="hots">' +
-            l.items.map(function (it, j) { var p = P[it.id]; return p ? '<button type="button" class="hot" style="left:' + it.x + "%;top:" + it.y + '%" data-look="' + i + '" data-item="' + j + '" aria-label="' + esc(p.full) + '" aria-expanded="false"' + (i ? ' tabindex="-1"' : "") + "></button>" : ""; }).join("") + "</div></div>";
+          return '<div class="stl-room" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " of " + D.looks.length + ": " + esc(l.name) + '"' + (i ? ' aria-hidden="true"' : "") + '><picture>' + (l.imgM ? '<source media="(max-width: 720px)" srcset="' + l.imgM + '">' : "") + '<img src="' + l.img + '" alt="' + esc(l.alt) + '" loading="lazy"></picture><div class="hots' + (l.cls ? " " + l.cls : "") + '">' +
+            l.items.map(function (it, j) { var p = P[it.id]; return p ? '<button type="button" class="hot" style="--x:' + it.x + "%;--y:" + it.y + "%;--mx:" + (it.mx || it.x) + "%;--my:" + (it.my || it.y) + '%" data-look="' + i + '" data-item="' + j + '" aria-label="' + esc(p.full) + '" aria-expanded="false"' + (i ? ' tabindex="-1"' : "") + "></button>" : ""; }).join("") + "</div></div>";
         }).join("") + "</div>" +
         '<div class="hot-card" id="hotCard" hidden></div>' +
         '<div class="stl-ui"><span class="stl-cap" aria-live="polite"><span class="n" id="stlNum">01 / 0' + D.looks.length + '</span><span id="stlName">' + esc(D.looks[0].name) + '</span></span><div class="stl-arrows"><button type="button" class="round" id="stlPrev" aria-label="Previous room">' + svg.left + '</button><button type="button" class="round" id="stlNext" aria-label="Next room">' + svg.right + "</button></div></div>" +
@@ -85,7 +93,7 @@
       // certifications
       '<section data-mod="safe" class="sec" id="safe" aria-labelledby="safe-h"><div class="wrap">' +
         '<div class="sec-head"><div><h2 class="disp d2 c-orange" id="safe-h">Made safe,<br><b>made to last.</b></h2></div><div class="stack" style="--s:14px;max-width:44ch"><p class="lede">Every dadada crib is built by hand from solid beech, then tested by the people whose job is to be picky.</p><a class="link" href="#/safety">See our safety standards <span aria-hidden="true">→</span></a></div></div>' +
-        '<ul class="certs-row" role="list">' + CERTS.map(function (c, i) { var w = c[2].split(" "), st = ' style="object-position:' + c[1] + '" loading="lazy">'; return '<li class="cert rv" style="--d:' + i * .07 + 's;' + c[6] + '"><div class="cert-arch"><img class="cert-pic" src="media/n/' + c[0] + '.webp" alt=""' + st + '<span class="cert-big" aria-hidden="true"><span class="w1">' + w[0] + '</span>' + (c[7] ? '<img class="cert-cut" src="media/n/' + c[0] + '-cut.webp" alt=""' + st : "") + '<span class="w2">' + w[1] + '</span></span></div><span class="cert-mark"><img src="' + c[3] + '" alt=""></span><h3>' + c[4] + '</h3><p>' + c[5] + "</p></li>"; }).join("") + "</ul>" +
+        '<ul class="certs-row" role="list">' + CERTS.map(function (c, i) { var w = c[2].split(" "), st = ' style="object-position:' + c[1] + '" loading="lazy">'; return '<li class="cert rv" style="--d:' + i * .07 + 's;' + c[6] + '"><div class="cert-arch"><img class="cert-pic" src="media/' + (c[0] === "c-anchor" ? "n/" : "r/") + c[0] + '.webp" alt=""' + st + '<span class="cert-big" aria-hidden="true"><span class="w1">' + w[0] + '</span>' + (c[7] ? '<img class="cert-cut" src="media/r/' + c[0] + '-cut.webp" alt=""' + st : "") + '<span class="w2">' + w[1] + '</span></span></div><span class="cert-mark"><img src="' + c[3] + '" alt=""></span><h3>' + c[4] + '</h3><p>' + c[5] + "</p></li>"; }).join("") + "</ul>" +
         '<p class="scroll-hint">Swipe for more ' + svg.right.replace("<svg", '<svg width="16" height="16"') + "</p>" +
       "</div></section>" +
       // nursery set offer

@@ -147,9 +147,9 @@
     var sw = p.finishes.length > 1 ? '<div class="swatches" role="radiogroup" aria-label="' + esc(p.full) + ' finish">' + p.finishes.map(function (x, i) {
       return '<button type="button" class="sw" role="radio" aria-checked="' + (i === f) + '" tabindex="' + (i === f ? 0 : -1) + '" aria-label="' + esc(x.name) + '" title="' + esc(x.name) + '" data-f="' + i + '" style="background:' + x.sw + '"></button>';
     }).join("") + "</div>" : "";
-    var cut = V8.cut(fin.img), life = o.life === false ? null : o.life || V8.lifeOf(p);
-    return '<article class="pcard rv" data-id="' + p.id + '" data-f="' + f + '" style="--d:' + (o.d || 0) + 's">' +
-      '<div class="pcard-fig"><a class="pcard-media' + (cut ? " has-cut" : "") + (!cut && /^(touch|bundle|gift)$/.test(p.type) ? " is-photo" : "") + '" href="' + V8.url(p) + '" tabindex="-1" aria-hidden="true"' + (cut ? ' style="--top:' + cut.top + '"' : "") + ">" + '<img class="cut" src="' + (cut ? cut.src : fin.img) + '" alt="" loading="lazy">' + (life ? '<img class="life" data-src="' + life + '" alt="">' : "") + "</a>" +
+    var shot = o.shots && o.shots[f], cut = shot ? null : V8.cut(fin.img), life = o.life === false ? null : o.life || V8.lifeOf(p);
+    return '<article class="pcard rv" data-id="' + p.id + '" data-f="' + f + '"' + (o.shots ? ' data-shots="' + o.shots.join(" ") + '"' : "") + ' style="--d:' + (o.d || 0) + 's">' +
+      '<div class="pcard-fig"><a class="pcard-media' + (cut ? " has-cut" : "") + (shot || (!cut && /^(touch|bundle|gift)$/.test(p.type)) ? " is-photo" : "") + '" href="' + V8.url(p) + '" tabindex="-1" aria-hidden="true"' + (cut ? ' style="--top:' + cut.top + '"' : "") + ">" + '<img class="cut" src="' + (shot || (cut ? cut.src : fin.img)) + '" alt="" loading="lazy">' + (life ? '<img class="life" data-src="' + life + '" alt="">' : "") + "</a>" +
       (/^(touch|bundle|gift)$/.test(p.type) ? "" : '<span class="pcard-kick">' + (p.was ? '<span class="sale">Sale</span>' : "") + esc(V8.kicker(p)) + "</span>") +
       V8.wishBtn(p, "pcard-fav") + "</div>" +
       '<div class="pcard-body"><h3 class="pcard-name"><a href="' + V8.url(p) + '">' + esc(p.full) + "</a></h3>" +
@@ -165,8 +165,8 @@
     var card = b.closest(".pcard"), p = P[card.dataset.id], f = +b.dataset.f;
     card.dataset.f = f;
     $$(".sw", card).forEach(function (x) { var on = x === b; x.setAttribute("aria-checked", on); x.tabIndex = on ? 0 : -1; });
-    var c = V8.cut(p.finishes[f].img), m = $(".pcard-media", card);
-    $(".cut", m).src = c ? c.src : p.finishes[f].img;
+    var shots = card.dataset.shots && card.dataset.shots.split(" "), c = shots ? null : V8.cut(p.finishes[f].img), m = $(".pcard-media", card);
+    $(".cut", m).src = shots ? shots[f] : c ? c.src : p.finishes[f].img;
     if (c) m.style.setProperty("--top", c.top);
     $(".pcard-price", card).innerHTML = V8.priceHTML(p, f);
     $(".pcard-fin", card).textContent = p.finishes[f].name;
@@ -299,10 +299,10 @@
     sets: ["soho", "lala", "bliss", "spirit"].map(function (c) { var cr = P[c], dr = P[D.sets[c]]; return mgTile("#/sets", '<span class="mg-pair">' + mgPic(cr) + mgPic(dr) + "</span>", cr.name + " set", "Crib + " + dr.name + " dresser", "from " + money(Math.round((V8.minPrice(cr) + V8.minPrice(dr)) * .85))); }),
     touches: pick(["newton", "sheet-muslin", "wallpaper", "baskets"]).map(function (p) { return mgTile(V8.url(p), mgPic(p), p.name, p.finishes.length > 1 ? p.finishes.length + " " + (p.opt || "option").toLowerCase() + "s" : p.kind, "from " + money(V8.minPrice(p))); })
   };
-  var MOOD = { cribs: ["media/mom-soho.webp", "#/cribs", "All cribs"], dressers: ["media/mom-dr-soho.webp", "#/dressers", "All dressers"], kids: ["media/mom-kids.webp", "#/kids", "All toddler & kids"], sets: ["media/mom-dr-cp.webp", "#/sets", "All nursery sets"], touches: ["media/t/wallpaper-g1.webp", "#/finishing", "All finishing touches"] };
+  var MOOD = { cribs: ["media/r/m-cribs.webp", "#/cribs", "All cribs"], dressers: ["media/r/m-dressers.webp", "#/dressers", "All dressers"], kids: ["media/r/m-kids.webp", "#/kids", "All toddler & kids"], sets: ["media/r/m-sets.webp", "#/sets", "All nursery sets"], touches: ["media/r/m-touches.webp", "#/finishing", "All finishing touches"] };
   Object.keys(MGL).forEach(function (k) { var m = MOOD[k]; MGL[k].push('<li class="mg-mood"><a href="' + m[1] + '"><img src="' + m[0] + '" alt="" loading="lazy"><span>' + esc(m[2]) + ' <span aria-hidden="true">→</span></span></a></li>'); });
   // before a category is in focus, the menu opens on the new lifestyle pictures
-  var INTRO = [["media/life/laptop.webp", "#/cribs", "Cribs"], ["media/life/keys.webp", "#/dressers", "Dressers"], ["media/life/records.webp", "#/bundle", "Bundle & Save"]];
+  var INTRO = [["media/r/menu-cribs.webp", "#/cribs", "Cribs"], ["media/r/menu-dressers.webp", "#/dressers", "Dressers"], ["media/r/menu-bundle.webp", "#/bundle", "Bundle & Save"]];
   var introHTML = '<ul class="mg-intro" data-c="intro">' + INTRO.map(function (m) { return '<li><a href="' + m[1] + '"><img data-src="' + m[0] + '" alt="" loading="lazy"><span>' + esc(m[2]) + ' <span aria-hidden="true">→</span></span></a></li>'; }).join("") + "</ul>";
   $("#mgLists").innerHTML = introHTML + Object.keys(MGL).map(function (k) { return '<ul class="mg-grid" data-c="' + k + '" data-n="' + MGL[k].length + '" hidden>' + MGL[k].join("") + "</ul>"; }).join("");
   function mgIntro() { $$(".mg-cat").forEach(function (x) { x.classList.remove("on"); }); $$(".mg-grid").forEach(function (l) { l.hidden = true; }); $(".mg-intro").hidden = false; $("#mgAll").href = "#/bundle"; $("#mgAll").innerHTML = 'Build a bundle and save <span aria-hidden="true">→</span>'; }
