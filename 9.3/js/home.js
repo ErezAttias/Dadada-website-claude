@@ -10,7 +10,7 @@
     soho: { f: 0, s: ["soho-natural", "soho-walnut", "soho-white-natural", "soho-white", "soho-almond-walnut", "soho-washed"], life: "soho-h" },
     austin5: { f: 0, s: ["austin5", "austin5", "austin5", "austin5"], life: "austin5-h" },
     lala: { f: 1, s: ["lala-natural", "lala-walnut", "lala-almond", "lala-white"], life: "lala-h" },
-    soho5: { f: 0, s: ["soho5", "soho5", "soho5", "soho5"], life: "soho5-h" }
+    soho5: { f: 0, s: ["soho5", "soho5", "soho5", "soho5", "soho5-black"], life: "soho5-h" }
   };
   function bestCard(id, i) { var x = SHOTS[id], w = function (n) { return R + "b-" + n + ".webp"; }; return V8.card(P[id], { d: i * .06, f: x.f, shots: x.s.map(w), life: w(x.life) }); }
   // on the home page a hover shows the piece in a real room instead of the word
@@ -19,10 +19,10 @@
   // [photo, crop, words over the photo on hover, badge icon, title, text, line positions of the two hover words, 1 = has a cutout]
   // the first word is the only one shown on touch screens, so it has to work alone
   var CERTS = [
-    ["c-air", "38% 40%", "Breathe easy", "assets/cert-gg.png", "GREENGUARD Gold", "Tested for more than 10,000 chemicals and VOCs, for low emissions in the nursery.", "--t:19%;--bt:70%", 1],
+    ["c-air", "38% 0%", "Breathe easy", "assets/cert-gg.png", "GREENGUARD Gold", "Tested for more than 10,000 chemicals and VOCs, for low emissions in the nursery.", "--t:13%;--bt:70%", 1],
     ["c-beech", "50% 50%", "Strong bones", "assets/cert-tree.png", "European beech", "Kiln-dried solid beech, all the way through. No MDF, particleboard or plastic fillers.", "--t:20%;--bt:72%", 1],
-    ["c-safe", "50% 50%", "Safe finish", "assets/cert-leaf.png", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:17%;--bt:70%", 1],
-    ["c-tested", "60% 50%", "Sleep sound", "assets/cert-astm.png", "CPSC and ASTM", "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.", "--t:14%;--bt:52%", 1],
+    ["c-safe", "50% 20%", "Safe finish", "assets/cert-leaf.png", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:62%;--bt:80%", 0],
+    ["c-tested", "60% 50%", "Sleep sound", "assets/cert-astm.png", "CPSC and ASTM", "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.", "--t:14%;--bt:52%", 0],
     ["c-anchor", "50% 50%", "Steady footing", "media/n/anchor.svg", "Anti-tip kit", "In the box with every dresser we make, to anchor it to the wall.", "--t:17%;--bt:36%", 0]
   ];
   // the V4 "happy homes" reel: films, photos and written reviews side by side
@@ -72,7 +72,7 @@
       // retailers
       '<section data-mod="logos" class="logos" aria-label="Also sold at"><div class="logos-row">' + [0, 1].map(function (k) { return LOGOS.map(function (l) { return '<img src="assets/' + l[0] + '.png" alt="' + (k ? "" : l[1]) + '"' + (k ? ' aria-hidden="true"' : "") + ' loading="lazy">'; }).join(""); }).join("") + "</div></section>" +
       // manifesto
-      '<section data-mod="mani" class="sec mani-sec"><div class="wrap mani"><div><h2 id="mani">A room without a <em>crib</em> <br>is not a <em>nursery</em>, <br>and a nursery without <br><em>you</em> isn’t your child’s <br><span class="nowrap"><em>home</em>.</span></h2></div><div class="mani-img rv"><img src="media/r/mani.webp" alt="A mother-to-be lifting a linocut print of a swallow at her worktable, a natural Soho crib, a white Soho dresser and a sleeping dog behind her" loading="lazy"></div></div></section>' +
+      '<section data-mod="mani" class="sec mani-sec"><div class="wrap mani"><div><h2 id="mani">A room without a <em>crib</em> <br>is not a <em>nursery</em>, <br>and a nursery without <br><em>you</em> isn’t your child’s <br><span class="nowrap"><em>home</em>.</span></h2></div><div class="mani-img rv"><img src="media/r/mani.webp" alt="A mother-to-be lifting a linocut print of a swallow at her worktable, a natural crib, a white Soho dresser and a sleeping dog behind her" loading="lazy"></div></div></section>' +
       // best sellers
       '<section data-mod="best" class="sec" id="best" aria-labelledby="best-h"><div class="wrap">' +
         '<div class="sec-head"><h2 class="disp d2 c-orange" id="best-h" aria-live="polite">Shop <b>best sellers.</b></h2>' +
@@ -84,7 +84,7 @@
       '<section data-mod="look" class="stl" id="stl" aria-roledescription="carousel" aria-labelledby="stl-h">' +
         '<div class="stl-head"><h2 class="sr" id="stl-h">Shop the look</h2><p>Pick a dot to see the piece</p></div>' +
         '<div class="stl-track" id="stlTrack">' + D.looks.map(function (l, i) {
-          return '<div class="stl-room" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " of " + D.looks.length + ": " + esc(l.name) + '"' + (i ? ' aria-hidden="true"' : "") + '><picture>' + (l.imgM ? '<source media="(max-width: 720px)" srcset="' + l.imgM + '">' : "") + '<img src="' + l.img + '" alt="' + esc(l.alt) + '" loading="lazy"></picture><div class="hots">' +
+          return '<div class="stl-room" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " of " + D.looks.length + ": " + esc(l.name) + '"' + (i ? ' aria-hidden="true"' : "") + '><picture>' + (l.imgM ? '<source media="(max-width: 720px)" srcset="' + l.imgM + '">' : "") + '<img src="' + l.img + '" alt="' + esc(l.alt) + '" loading="lazy"></picture><div class="hots' + (l.cls ? " " + l.cls : "") + '">' +
             l.items.map(function (it, j) { var p = P[it.id]; return p ? '<button type="button" class="hot" style="--x:' + it.x + "%;--y:" + it.y + "%;--mx:" + (it.mx || it.x) + "%;--my:" + (it.my || it.y) + '%" data-look="' + i + '" data-item="' + j + '" aria-label="' + esc(p.full) + '" aria-expanded="false"' + (i ? ' tabindex="-1"' : "") + "></button>" : ""; }).join("") + "</div></div>";
         }).join("") + "</div>" +
         '<div class="hot-card" id="hotCard" hidden></div>' +
