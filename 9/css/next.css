@@ -178,3 +178,10 @@ input[type="checkbox"], input[type="radio"], .check input, .addon input, .ship-o
 @media (max-width: 720px) { .ftr-bot nav a svg { display: block; } }
 /* the order's items and promises keep clear of the lines around them */
 .co-sum .os-lines { padding-block: 20px; } .co-sum .os-perks { padding-block: 14px; }
+/* buttons shown side by side always share one width */
+.row:has(> .btn + .btn) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; max-width: 100%; }
+.row[style*="justify-content:center"]:has(> .btn + .btn) { margin-inline: auto; }
+@media (max-width: 767px) {
+  .row:has(> .btn + .btn) { width: 100%; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+  .row:has(> .btn + .btn) > .btn { width: 100%; padding-inline: 10px; }
+}
