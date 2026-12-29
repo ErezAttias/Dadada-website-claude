@@ -7,3 +7,6 @@
 # Version 9.2 became version 9: old links go there
 /9.2           /9/                301!
 /9.2/*         /9/:splat          301!
+# Version 9.3 became version 9: old links go there
+/9.3           /9/                301!
+/9.3/*         /9/:splat          301!

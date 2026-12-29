@@ -8,7 +8,3 @@
   Cache-Control: public, max-age=2592000
 /9/js/*
   Cache-Control: public, max-age=2592000
-/9.3/css/*
-  Cache-Control: public, max-age=2592000
-/9.3/js/*
-  Cache-Control: public, max-age=2592000
