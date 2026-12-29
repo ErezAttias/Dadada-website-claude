@@ -21,7 +21,7 @@
   var CERTS = [
     ["c-air", "38% 0%", "Breathe easy", "assets/cert-gg.png", "GREENGUARD Gold", "Tested for more than 10,000 chemicals and VOCs, for low emissions in the nursery.", "--t:13%;--bt:70%", 1],
     ["c-beech", "50% 50%", "Strong bones", "assets/cert-tree.png", "European beech", "Kiln-dried solid beech, all the way through. No MDF, particleboard or plastic fillers.", "--t:20%;--bt:72%", 1],
-    ["c-safe", "50% 20%", "Safe finish", "assets/cert-leaf.png", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:62%;--bt:80%", 0],
+    ["c-safe", "50% 20%", "Safe finish", "assets/cert-leaf.png", "Non-toxic", "Water-based finishes, free of lead, phthalates and formaldehyde.", "--t:58%;--bt:75%", 0],
     ["c-tested", "60% 50%", "Sleep sound", "assets/cert-astm.png", "CPSC and ASTM", "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.", "--t:14%;--bt:52%", 0],
     ["c-anchor", "50% 50%", "Steady footing", "media/n/anchor.svg", "Anti-tip kit", "In the box with every dresser we make, to anchor it to the wall.", "--t:17%;--bt:36%", 0]
   ];
