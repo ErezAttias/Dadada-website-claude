@@ -1,0 +1,83 @@
+{%- liquid
+  assign cur = product.selected_or_first_available_variant
+  capture pname
+    render 'product-name', product: product
+  endcapture
+  assign pname = pname | strip
+  capture short
+    render 'dd-data', handle: product.handle, key: 'short'
+  endcapture
+  assign short = short | strip | default: product.title
+  capture tag
+    render 'dd-data', handle: product.handle, key: 'tag'
+  endcapture
+  capture ptype
+    render 'dd-data', handle: product.handle, key: 'type'
+  endcapture
+  assign ptype = ptype | strip
+  assign tag = product.metafields.dadada.tagline.value | default: tag | strip
+  assign rating = product.metafields.reviews.rating.value.rating
+  assign rcount = product.metafields.reviews.rating_count.value
+  assign keys = ''
+  for v in product.variants
+    assign k = v.options[0] | handleize
+    assign keys = keys | append: '|' | append: k
+  endfor
+  assign keys = keys | append: '|'
+  assign parent_url = product.collections.first.url
+  assign parent_title = product.collections.first.title
+  if ptype == 'crib' and section.settings.cribs != blank
+    assign parent_url = section.settings.cribs.url
+    assign parent_title = 'Cribs'
+  elsif ptype == 'dresser' and section.settings.dressers != blank
+    assign parent_url = section.settings.dressers.url
+    assign parent_title = 'Dressers'
+  endif
+-%}
+<div id="pdp" data-section="{{ section.id }}">
+<div class="wrap" style="padding-top:clamp(20px,2.4vw,36px)">{%- render 'crumbs', parent_title: parent_title, parent_url: parent_url, title: pname -%}</div>
+<section class="wrap pdp" style="padding-block:clamp(20px,2.4vw,36px) var(--sec)" aria-labelledby="pd-h">
+{%- render 'pd-gallery', product: product, cur: cur, pname: pname, keys: keys -%}
+  <div class="buy" id="buy">
+    {%- if cur.compare_at_price > cur.price -%}<div class="row"><span class="chip orange">{{ 'product.sale' | t }}</span></div>{%- endif -%}
+    <h1 class="disp d2" id="pd-h">{{ pname }}</h1>
+    {%- if tag != blank -%}<p class="lede" style="margin-top:-8px">{{ tag | escape }}</p>{%- endif -%}
+    {%- if rcount > 0 -%}<a class="rating pd-rating" href="#reviews">{%- render 'stars', rating: rating -%}{{ rating }} · {{ 'product.reviews' | t: count: rcount }}</a>{%- endif -%}
+    {%- for block in section.blocks -%}{%- if block.type == 'award' and block.settings.product == product -%}<ul class="pd-awards" role="list" {{ block.shopify_attributes }}>{%- assign aw = block.settings.awards | newline_to_br | split: '<br />' -%}{%- for a in aw -%}<li>{{ a | strip | escape }}</li>{%- endfor -%}</ul>{%- endif -%}{%- endfor -%}
+    {%- assign bd = '' -%}{%- if ptype == 'crib' -%}{%- assign bd = section.settings.badges_crib -%}{%- elsif ptype == 'dresser' -%}{%- assign bd = section.settings.badges_dresser -%}{%- endif -%}
+    {%- if bd != blank -%}<ul class="pd-badges" role="list">{%- assign rows = bd | newline_to_br | split: '<br />' -%}{%- for r in rows -%}{%- assign a = r | strip | split: '|' -%}<li><span class="pd-bi pd-bi-{{ a[0] | strip }}" aria-hidden="true"></span>{{ a[1] | strip | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
+    {%- form 'product', product, id: 'pdForm', class: 'pd-form' -%}
+    <div class="buy-meta"><span id="pdPrice">{%- render 'price', variant: cur -%}</span></div>
+    <div class="ap-terms">{{ form | payment_terms }}</div>
+    <input type="hidden" name="id" id="pdId" value="{{ cur.id }}">
+{%- render 'pd-options', product: product, cur: cur -%}
+    {%- liquid
+      assign offers = blank
+      assign sets = blank
+      for block in section.blocks
+        for p in block.settings.for
+          if p == product
+            if block.type == 'pairs'
+              assign offers = block.settings.with
+            elsif block.type == 'sets'
+              assign sets = block.settings.with
+            endif
+          endif
+        endfor
+      endfor
+    -%}
+{%- render 'pd-sets', product: product, cur: cur, sets: sets, ptype: ptype, pname: pname -%}
+{%- render 'pd-addons', product: product, offers: offers -%}
+    <p class="small" id="pdPre" hidden>{{ section.settings.preorder | escape }}</p>
+    <div class="buy-row"><button type="submit" class="btn btn-primary lg" id="pdAdd"{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}{{ 'product.add' | t }} · {{ cur.price | money_without_trailing_zeros }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>{%- render 'wish-button', product: product -%}</div>
+    {%- endform -%}
+    {%- if ptype == 'crib' or ptype == 'dresser' or ptype == 'kids' -%}<p class="buy-perks">{% if ptype == 'crib' %}{{ section.settings.perks_crib | escape }}{% else %}{{ section.settings.perks | escape }}{% endif %}</p>
+    {%- if section.settings.asm_title != blank -%}<div class="asm"><span class="asm-ic" aria-hidden="true">{% render 'svg', name: 'box' %}</span><div><b>{{ section.settings.asm_title | escape }}</b><span>{{ section.settings.asm_text | escape }}</span></div><a class="link" href="{{ section.settings.asm_link }}" target="_blank" rel="noopener">How it works</a></div>{%- endif -%}{%- endif -%}
+{%- render 'pd-accordion', product: product, short: short -%}
+    {{ apps }}
+  </div>
+</section>
+<div class="sticky-buy" id="stickyBuy" aria-hidden="true"><span><b>{{ pname }}</b><span class="small muted" id="sbMeta"></span></span><button type="button" class="btn btn-primary" id="sbAdd" tabindex="-1">{{ 'product.add' | t }}</button></div>
+{%- render 'pd-data', product: product, cur: cur, max: section.settings.max_images -%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+</div>
