@@ -1,0 +1,13 @@
+{
+  "general": { "skip": "Skip to content", "home": "Home", "page": "Page {{ page }}", "menu": "Menu", "open_menu": "Open menu", "close_menu": "Close menu", "close": "Close", "previous": "Previous", "next": "Next", "shop": "Shop" },
+  "product": { "was": "Was", "from": "From", "sale": "Sale", "sold_out": "Sold out", "add": "Add to bag", "details": "Details", "images": "Images", "pairs": "Pairs well with", "reviews": { "one": "{{ count }} review", "other": "{{ count }} reviews" }, "about": "About the {{ name }}", "safety": "Safety", "specs": "Specifications", "shipping": "Shipping & returns", "assembly": "Assembly", "preorder": "Made to order. Ships when it is back in stock.", "quantity": "Quantity for {{ name }}", "sku": "SKU" },
+  "cart": { "title": "Your bag", "close": "Close bag", "added": "Added to your bag", "empty": "Your bag is empty.", "empty_sub": "Start with the crib. Everything else follows.", "shop_cribs": "Shop cribs", "remove": "Remove", "subtotal": "Subtotal", "shipping": "Shipping", "free": "Free", "total": "Total", "checkout": "Checkout", "note": "Taxes added at checkout · 14-day returns", "update": "Update bag", "error": "That didn’t work. Please try again." },
+  "wishlist": { "title": "Wishlist", "save": "Save {{ name }} to wishlist", "saved": "saved to your wishlist", "removed": "Removed from your wishlist", "empty": "Nothing saved yet. Tap the heart on anything you like." },
+  "search": { "title": "Search", "label": "Search dadada", "placeholder": "Search cribs, dressers, guides…", "none": "No matches for", "products": "Products", "stories": "From the journal", "all": "See all results", "results": { "one": "{{ count }} result", "other": "{{ count }} results" } },
+  "newsletter": { "email": "Email", "placeholder": "Your email", "submit": "Sign up", "success": "You’re in. Welcome to the family." },
+  "collection": { "filter": "Filter", "all": "All", "sort": "Sort", "empty": "Nothing matches that filter.", "count": { "one": "{{ count }} piece", "other": "{{ count }} pieces" } },
+  "blog": { "read": "{{ count }} min read", "all": "All stories", "by": "By {{ author }}" },
+  "not_found": { "title": "This page wandered off.", "text": "The link may be old. Start again from the cribs, or search for what you need.", "button": "Shop cribs" },
+  "gift_card": { "title": "Your gift card", "expires": "Expires {{ date }}", "code": "Gift card code", "shop": "Start shopping" },
+  "password": { "title": "We’ll be back soon.", "enter": "Enter with password", "label": "Password", "submit": "Enter" }
+}

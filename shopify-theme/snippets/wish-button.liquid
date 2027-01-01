@@ -1,0 +1,2 @@
+{%- capture wn -%}{%- render 'product-name', product: product -%}{%- endcapture -%}
+<button type="button" class="icon-btn {{ class }}" data-wish="{{ product.handle }}" data-name="{{ wn }}" aria-pressed="false" aria-label="{{ 'wishlist.save' | t: name: wn }}">{%- render 'icon', name: 'heart' -%}</button>

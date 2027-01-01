@@ -1,0 +1,91 @@
+{%- comment -%}
+  product · finish (name shown first) · look: 'room' uses the plaster-wall photos · life: an image that replaces the hover photo · delay
+{%- endcomment -%}
+{%- liquid
+  assign cur = blank
+  if finish != blank
+    for v in product.variants
+      assign vf = v.title | handleize
+      if vf == finish and v.available
+        assign cur = v
+        break
+      endif
+    endfor
+  endif
+  if cur == blank
+    for v in product.variants
+      assign vf = v.title | handleize
+      capture c
+        render 'dd-cut', handle: product.handle, finish: vf
+      endcapture
+      if v.available and c != blank
+        assign cur = v
+        break
+      endif
+    endfor
+  endif
+  assign cur = cur | default: product.selected_or_first_available_variant
+  capture pname
+    render 'product-name', product: product
+  endcapture
+  capture kick
+    render 'dd-data', handle: product.handle, key: 'kicker'
+  endcapture
+  capture pid
+    render 'dd-data', handle: product.handle, key: 'id'
+  endcapture
+  capture lifef
+    render 'dd-data', handle: product.handle, key: 'life'
+  endcapture
+  assign optname = product.options_with_values[0].name | downcase
+  assign has_sw = false
+  if product.options.size == 1 and product.variants.size > 1 and product.variants.size < 9
+    assign has_sw = true
+  endif
+-%}
+<article class="pcard rv" data-id="{{ product.handle }}" style="--d:{{ delay | default: 0 }}s">
+  <div class="pcard-fig">
+    {%- render 'card-media', product: product, variant: cur, look: look, pid: pid, first: true, life: life, lifef: lifef -%}
+    {%- if kick != blank or product.compare_at_price_min > product.price_min -%}
+      <span class="pcard-kick">{% if cur.compare_at_price > cur.price %}<span class="sale">{{ 'product.sale' | t }}</span>{% endif %}{{ kick | escape }}</span>
+    {%- endif -%}
+    {%- render 'wish-button', product: product, class: 'pcard-fav' -%}
+  </div>
+  <div class="pcard-body">
+    <h3 class="pcard-name"><a href="{{ product.url }}">{{ pname }}</a></h3>
+    <div class="pcard-sub">
+      <span class="pcard-fin">{% unless product.has_only_default_variant %}{{ cur.title | escape }}{% endunless %}</span>
+      <span class="pcard-price">{% if product.available == false %}{{ 'product.sold_out' | t }}{% elsif product.price_varies %}{% render 'price', product: product %}{% else %}{% render 'price', variant: cur %}{% endif %}</span>
+    </div>
+    {%- if has_sw -%}
+      <div class="swatches" role="radiogroup" aria-label="{{ pname }} {{ optname }}">
+        {%- for v in product.variants -%}
+          {%- capture bg -%}{%- render 'swatch-style', value: v.title -%}{%- endcapture -%}
+          {%- liquid
+            assign vf = v.title | handleize
+            assign src = ''
+            assign top = ''
+            if look == 'room'
+              capture src
+                render 'card-room', pid: pid, finish: vf
+              endcapture
+            endif
+            if src == blank
+              capture c
+                render 'dd-cut', handle: product.handle, finish: vf
+              endcapture
+              if c != blank
+                assign parts = c | split: '|'
+                assign src = parts[0] | asset_url
+                assign top = parts[1]
+              else
+                assign src = v.featured_image | default: product.featured_image | image_url: width: 900
+              endif
+            endif
+          -%}
+          <button type="button" class="sw" role="radio" aria-checked="{% if v.id == cur.id %}true{% else %}false{% endif %}" tabindex="{% if v.id == cur.id %}0{% else %}-1{% endif %}" aria-label="{{ v.title | escape }}{% unless v.available %}, {{ 'product.sold_out' | t | downcase }}{% endunless %}" title="{{ v.title | escape }}" data-img="{{ src }}" data-top="{{ top }}" data-price="{{ v.price | money_without_trailing_zeros | escape }}" data-was="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_without_trailing_zeros | escape }}{% endif %}" data-url="{{ v.url }}"{% unless v.available %} data-out{% endunless %} style="{% if bg != blank %}background:{{ bg }}{% else %}background:url({{ v.featured_image | default: product.featured_image | image_url: width: 60 }}) center/cover{% endif %}"></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

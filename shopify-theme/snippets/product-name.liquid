@@ -1,0 +1,3 @@
+{%- comment -%} Short name: metafield dadada.short_title, then the theme's list, then the store title {%- endcomment -%}
+{%- capture n -%}{%- render 'dd-data', handle: product.handle, key: 'name' -%}{%- endcapture -%}
+{{- product.metafields.dadada.short_title.value | default: n | default: product.title | escape -}}

@@ -1,0 +1,37 @@
+{%- liquid
+  assign k = pid | append: "|" | append: finish
+  case k
+    when "soho|natural"
+      echo "dd-b-soho-natural.webp" | asset_url
+    when "soho|walnut"
+      echo "dd-b-soho-walnut.webp" | asset_url
+    when "soho|white-natural"
+      echo "dd-b-soho-white-natural.webp" | asset_url
+    when "soho|white"
+      echo "dd-b-soho-white.webp" | asset_url
+    when "soho|almond-milk-walnut"
+      echo "dd-b-soho-almond-walnut.webp" | asset_url
+    when "soho|washed-beechwood"
+      echo "dd-b-soho-washed.webp" | asset_url
+    when "soho|life"
+      echo "dd-b-soho-h.webp" | asset_url
+    when "austin5|white-natural"
+      echo "dd-b-austin5.webp" | asset_url
+    when "austin5|life"
+      echo "dd-b-austin5-h.webp" | asset_url
+    when "lala|natural"
+      echo "dd-b-lala-natural.webp" | asset_url
+    when "lala|walnut"
+      echo "dd-b-lala-walnut.webp" | asset_url
+    when "lala|almond-milk"
+      echo "dd-b-lala-almond.webp" | asset_url
+    when "lala|white"
+      echo "dd-b-lala-white.webp" | asset_url
+    when "lala|life"
+      echo "dd-b-lala-h.webp" | asset_url
+    when "soho5|white-natural"
+      echo "dd-b-soho5.webp" | asset_url
+    when "soho5|life"
+      echo "dd-b-soho5-h.webp" | asset_url
+  endcase
+-%}

@@ -1,0 +1,43 @@
+{%- liquid
+  assign vf = variant.title | handleize
+  assign src = ''
+  assign cls = ''
+  assign top = ''
+  if look == 'room'
+    capture src
+      render 'card-room', pid: pid, finish: vf
+    endcapture
+    if src != blank
+      assign cls = ' is-photo'
+    endif
+  endif
+  if src == blank
+    capture c
+      render 'dd-cut', handle: product.handle, finish: vf
+    endcapture
+    if c != blank
+      assign parts = c | split: '|'
+      assign src = parts[0] | asset_url
+      assign top = parts[1]
+      assign cls = ' has-cut'
+    else
+      assign src = variant.featured_image | default: product.featured_image | image_url: width: 900
+      assign cls = ' is-photo'
+    endif
+  endif
+  assign lsrc = ''
+  if life != blank
+    assign lsrc = life | image_url: width: 900
+  elsif look == 'room'
+    capture lsrc
+      render 'card-room', pid: pid, finish: 'life'
+    endcapture
+  endif
+  if lsrc == blank and lifef != blank
+    assign lsrc = lifef | asset_url
+  endif
+  if lsrc == blank and product.images[1] != blank
+    assign lsrc = product.images[1] | image_url: width: 900
+  endif
+-%}
+<a class="pcard-media{{ cls }}" href="{{ product.url }}" tabindex="-1" aria-hidden="true"{% if top != blank %} style="--top:{{ top }}"{% endif %}><img class="cut" src="{{ src }}" alt="" loading="lazy">{% if lsrc != blank %}<img class="life" data-src="{{ lsrc }}" alt="">{% endif %}</a>

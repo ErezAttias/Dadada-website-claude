@@ -1,0 +1,22 @@
+{%- comment -%} Film that loads when the page asks for it. size: 'small' picks the lighter file. {%- endcomment -%}
+{%- liquid
+  assign hi = blank
+  assign lo = blank
+  for s in video.sources
+    if s.format == 'mp4'
+      if hi == blank or s.width > hi.width
+        assign hi = s
+      endif
+      if s.width >= 400 or s.height >= 700
+        if lo == blank or s.width < lo.width
+          assign lo = s
+        endif
+      endif
+    endif
+  endfor
+  assign use = hi
+  if size == 'small' and lo != blank
+    assign use = lo
+  endif
+-%}
+<video{% if id %} id="{{ id }}"{% endif %}{% if class %} class="{{ class }}"{% endif %} muted loop playsinline preload="none"{% if video.preview_image %} poster="{{ video.preview_image | image_url: width: 800 }}"{% endif %} aria-label="{{ label | escape }}"><source data-src="{{ use.url }}" type="video/mp4"></video>

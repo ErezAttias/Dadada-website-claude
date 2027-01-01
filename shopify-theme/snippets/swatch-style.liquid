@@ -1,0 +1,4 @@
+{%- assign f = value | handleize -%}
+{%- capture bg -%}{%- render 'dd-swatch', finish: f -%}{%- endcapture -%}
+{%- if value.swatch.color -%}{%- assign bg = value.swatch.color -%}{%- endif -%}
+{{- bg | strip -}}
