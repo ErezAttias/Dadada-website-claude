@@ -261,6 +261,17 @@
       thumbs.forEach(function (t) { var f = t.dataset.fin, own = !f || f === cur.key, on = own && n < data.max; t.hidden = !on; if (on) n++; if (!first && f === cur.key) first = t; });
       show(first || thumbs.filter(function (t) { return !t.hidden; })[0] || thumbs[0]);
     }
+    /* an add-on that comes in the same finish follows the finish picked; two-tone pieces follow their first colour */
+    function match() {
+      $$(".addon", root).forEach(function (l) {
+        var s = $("script", l); if (!s) return;
+        var all = JSON.parse(s.textContent).filter(function (x) { return x.ok; }), first = cur.title.split(/ [+\/] /)[0].toLowerCase();
+        var v = all.filter(function (x) { return x.k === cur.key; })[0] || all.filter(function (x) { return x.t.toLowerCase() === first; })[0];
+        if (!v) return;
+        var c = $("[data-addon]", l); c.dataset.addon = v.id; c.dataset.price = v.p;
+        $("img", l).src = v.img; $("small", l).textContent = v.t; $(".addon-p", l).textContent = "+" + money(v.p);
+      });
+    }
     function total() { var t = cur.price * qty; $$("[data-addon]:checked", root).forEach(function (c) { t += +c.dataset.price; }); return t; }
     function draw() {
       $("#pdPrice", root).innerHTML = '<span class="price">' + money(cur.price) + (cur.was > cur.price ? "<s>" + money(cur.was) + "</s>" : "") + "</span>";
@@ -275,7 +286,7 @@
     function pick() {
       var sel = $$("[data-opt]", root).map(function (g) { var b = $('[aria-pressed="true"]', g); return b ? b.dataset.v : g.value; });
       var v = vs.filter(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); })[0];
-      if (!v) return; cur = v; gallery(); draw();
+      if (!v) return; cur = v; gallery(); match(); draw();
       var u = new URL(location.href); u.searchParams.set("variant", v.id); history.replaceState(null, "", u);
     }
     $$("[data-opt]", root).forEach(function (g) {
@@ -291,7 +302,7 @@
     $("#pdForm", root).addEventListener("submit", add); $("#sbAdd", root).addEventListener("click", add);
     var sb = $("#stickyBuy", root), seen = {}, sio = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = [e.isIntersecting, e.boundingClientRect.top < 0]; }); var a = seen.pdAdd, g = seen.galMain, vis = !!a && !a[0] && (a[1] || !!g && !g[0] && g[1]); sb.classList.toggle("on", vis); sb.setAttribute("aria-hidden", !vis); $("#sbAdd", root).tabIndex = vis ? 0 : -1; });
     sio.observe($("#pdAdd", root)); sio.observe($("#galMain", root));
-    gallery(); draw();
+    gallery(); match(); draw();
   });
 
   /* ---------- collection: Shopify's filters and sorting, without a reload ---------- */

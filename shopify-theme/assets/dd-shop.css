@@ -28,6 +28,8 @@ a.pk-opt { color: inherit; }
 .acc-body.rte { overflow-wrap: anywhere; }
 .pay-ic svg { width: 38px; height: 24px; }
 .pager { display: flex; justify-content: center; gap: 6px; margin-top: clamp(32px, 4vw, 56px); } .pager > * { min-width: 44px; height: 44px; display: grid; place-items: center; font-weight: 600; } .pager [aria-current] { background: var(--ink); color: var(--white); border-radius: 50%; } .pager a:hover { color: var(--orange); }
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+a.filter { display: inline-flex; align-items: center; }
 .cart-btns .btn { flex: 1 1 200px; }
 .sum-row { display: flex; justify-content: space-between; gap: 16px; }
 a.li-remove { font-size: 13px; text-decoration: underline; margin-inline-start: 10px; }
