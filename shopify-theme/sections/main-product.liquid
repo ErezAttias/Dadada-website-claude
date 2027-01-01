@@ -38,56 +38,7 @@
 <div id="pdp" data-section="{{ section.id }}">
 <div class="wrap" style="padding-top:clamp(20px,2.4vw,36px)">{%- render 'crumbs', parent_title: parent_title, parent_url: parent_url, title: pname -%}</div>
 <section class="wrap pdp" style="padding-block:clamp(20px,2.4vw,36px) var(--sec)" aria-labelledby="pd-h">
-  <div class="gal">
-    <div class="gal-main" id="galMain"><img id="galImg" class="photo" src="{{ cur.featured_image | default: product.featured_image | image_url: width: 1400 }}" alt="{{ cur.featured_image.alt | default: pname | escape }}" fetchpriority="high"><video id="galVid" class="gal-vid" muted loop playsinline preload="none" hidden></video></div>
-    <div class="gal-thumbs" role="group" aria-label="{{ 'product.images' | t }}">
-      {%- liquid
-        assign first_keys = ''
-        for v in product.variants
-          assign k = v.options[0] | handleize
-          if v.featured_media
-            assign first_keys = first_keys | append: '|' | append: v.featured_media.id | append: '=' | append: k
-          endif
-        endfor
-        assign first_keys = first_keys | append: '|'
-      -%}
-      {%- for m in product.media -%}
-        {%- liquid
-          assign probe = '|' | append: m.id | append: '='
-          if first_keys contains probe
-            assign group = first_keys | split: probe | last | split: '|' | first
-          endif
-          assign g = group
-          assign alt_bits = m.alt | split: ' - '
-          assign alt_key = alt_bits | last | handleize
-          assign probe2 = '|' | append: alt_key | append: '|'
-          if alt_bits.size > 1 and keys contains probe2
-            assign g = alt_key
-          elsif alt_bits.size > 1 and alt_bits.last contains ' + ' and m.media_type == 'image'
-            assign g = alt_key
-          endif
-          if product.variants.size == 1 or product.options.size > 1
-            assign g = ''
-          endif
-        -%}
-        {%- if m.media_type == 'image' or m.media_type == 'video' -%}
-        {%- liquid
-          assign vurl = ''
-          if m.media_type == 'video'
-            for s in m.sources
-              if s.format == 'mp4'
-                if vurl == '' or s.height <= 1080
-                  assign vurl = s.url
-                endif
-              endif
-            endfor
-          endif
-        -%}
-        <button type="button" aria-pressed="false" data-g="{{ forloop.index0 }}" data-fin="{{ g }}" data-src="{{ m.preview_image | image_url: width: 1400 }}" data-video="{{ vurl }}" data-fit="cover" data-alt="{{ m.alt | default: pname | escape }}" aria-label="{{ m.alt | default: pname | escape }}"{% if m.media_type == 'video' %} class="is-vid"{% endif %} hidden><img src="{{ m.preview_image | image_url: width: 240 }}" alt="" loading="lazy" width="240" height="240"></button>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-  </div>
+{%- render 'pd-gallery', product: product, cur: cur, pname: pname, keys: keys -%}
   <div class="buy" id="buy">
     {%- if cur.compare_at_price > cur.price -%}<div class="row"><span class="chip orange">{{ 'product.sale' | t }}</span></div>{%- endif -%}
     <h1 class="disp d2" id="pd-h">{{ pname }}</h1>
@@ -100,15 +51,7 @@
     <div class="buy-meta"><span id="pdPrice">{%- render 'price', variant: cur -%}</span></div>
     <div class="ap-terms">{{ form | payment_terms }}</div>
     <input type="hidden" name="id" id="pdId" value="{{ cur.id }}">
-    {%- unless product.has_only_default_variant -%}
-      {%- for o in product.options_with_values -%}
-      <div class="pd-opt"><p class="pd-optn"><b>{{ o.name | escape }}</b>{%- if forloop.first -%} <span id="pdFin">{{ cur.title | escape }}</span>{%- endif -%}</p>
-        {%- assign swatches = true -%}{%- for val in o.values -%}{%- capture bg -%}{%- render 'swatch-style', value: val -%}{%- endcapture -%}{%- assign bg = bg | strip -%}{%- if bg == blank -%}{%- assign swatches = false -%}{%- endif -%}{%- endfor -%}
-        {%- if swatches -%}<div class="fin-sws" role="group" aria-label="{{ o.name | escape }}" data-opt>{%- for val in o.values -%}<button type="button" class="fin-sw" data-v="{{ val | escape }}" aria-pressed="{% if val == o.selected_value %}true{% else %}false{% endif %}" aria-label="{{ val | escape }}" title="{{ val | escape }}"><i style="background:{% render 'swatch-style', value: val %}"></i></button>{%- endfor -%}</div>
-        {%- elsif o.values.size > 12 -%}<select class="pd-select" data-opt aria-label="{{ o.name | escape }}">{%- for val in o.values -%}<option{% if val == o.selected_value %} selected{% endif %}>{{ val | escape }}</option>{%- endfor -%}</select>
-        {%- else -%}<div class="fin-pills" role="group" aria-label="{{ o.name | escape }}" data-opt>{%- for val in o.values -%}<button type="button" class="fin-pill pd-pill" data-v="{{ val | escape }}" aria-pressed="{% if val == o.selected_value %}true{% else %}false{% endif %}">{{ val | escape }}</button>{%- endfor -%}</div>{%- endif -%}</div>
-      {%- endfor -%}
-    {%- endunless -%}
+{%- render 'pd-options', product: product, cur: cur -%}
     {%- liquid
       assign offers = blank
       assign sets = blank
@@ -124,41 +67,19 @@
         endfor
       endfor
     -%}
-    {%- if sets != blank -%}<div class="pk"><p class="label">{{ section.settings.sets_title | escape }}</p>
-      <div class="pk-opt pk-cur"><span class="pk-dot" aria-hidden="true"></span><span class="pk-tx"><b class="pk-name">{% if ptype == 'crib' %}Crib only{% elsif ptype == 'dresser' %}Dresser only{% else %}This piece{% endif %}</b><small>{{ pname }}</small></span><span class="pk-p"><b id="pkOne">{{ cur.price | money_without_trailing_zeros }}</b></span></div>
-      {%- for b in sets -%}{%- if b.available -%}<a class="pk-opt" href="{{ b.url }}"><span class="pk-dot" aria-hidden="true">→</span><span class="pk-tx"><b class="pk-name">{{ b.title | escape }}</b><small>{%- capture note -%}{%- render 'dd-set-note', handle: b.handle -%}{%- endcapture -%}{{ note | strip | default: 'Crib + dresser' }}</small></span><span class="pk-p"><b>{% if b.price_varies %}<small class="from">{{ 'product.from' | t }} </small>{% endif %}{{ b.price_min | money_without_trailing_zeros }}</b></span></a>{%- endif -%}{%- endfor -%}</div>{%- endif -%}
-    {%- if offers != blank -%}<fieldset class="addons"><legend class="label">{{ 'product.pairs' | t }}</legend>
-      {%- for p in offers -%}{%- if p.available and p != product -%}{%- assign v = p.selected_or_first_available_variant -%}{%- capture note -%}{%- render 'dd-data', handle: p.handle, key: 'kicker' -%}{%- endcapture -%}
-      <label class="addon"><input type="checkbox" data-addon="{{ v.id }}" data-price="{{ v.price }}"><span class="addon-im"><img src="{{ v.featured_image | default: p.featured_image | image_url: width: 160 }}" alt="" loading="lazy" width="52" height="52"></span><span class="addon-tx"><b>{%- render 'product-name', product: p -%}</b><small>{% unless p.has_only_default_variant %}{{ v.title | escape }}{% else %}{{ note | strip | default: p.type | escape }}{% endunless %}</small></span><span class="addon-p">+{{ v.price | money_without_trailing_zeros }}</span></label>
-      {%- endif -%}{%- endfor -%}</fieldset>{%- endif -%}
+{%- render 'pd-sets', product: product, cur: cur, sets: sets, ptype: ptype, pname: pname -%}
+{%- render 'pd-addons', product: product, offers: offers -%}
     <p class="small" id="pdPre" hidden>{{ section.settings.preorder | escape }}</p>
     <div class="buy-row"><button type="submit" class="btn btn-primary lg" id="pdAdd"{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}{{ 'product.add' | t }} · {{ cur.price | money_without_trailing_zeros }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>{%- render 'wish-button', product: product -%}</div>
     {%- endform -%}
     {%- if ptype == 'crib' or ptype == 'dresser' or ptype == 'kids' -%}<p class="buy-perks">{% if ptype == 'crib' %}{{ section.settings.perks_crib | escape }}{% else %}{{ section.settings.perks | escape }}{% endif %}</p>
     {%- if section.settings.asm_title != blank -%}<div class="asm"><span class="asm-ic" aria-hidden="true">{% render 'svg', name: 'box' %}</span><div><b>{{ section.settings.asm_title | escape }}</b><span>{{ section.settings.asm_text | escape }}</span></div><a class="link" href="{{ section.settings.asm_link }}" target="_blank" rel="noopener">How it works</a></div>{%- endif -%}{%- endif -%}
-    <div class="acc">
-      {%- liquid
-        assign c = product.metafields.custom
-        assign ab = c['01_description']
-        assign sf = c['02_safety']
-        assign dt = c['03_product_details']
-        assign sp = c['04_specifications'] | default: c.specifications
-        assign sh = c['06_shipping_and_returns'] | default: c.shipping_returns
-        assign am = c['07_assembly']
-      -%}
-      {%- if ab != blank -%}<details open><summary>{{ 'product.about' | t: name: short }}</summary><div class="acc-body rte">{{ ab | metafield_tag }}</div></details>
-      {%- elsif product.description != blank -%}<details open><summary>{{ 'product.about' | t: name: short }}</summary><div class="acc-body rte">{% if product.description contains '<style' %}{% assign rest = product.description | split: '</style>' | last %}{{ rest }}{% else %}{{ product.description }}{% endif %}</div></details>{%- endif -%}
-      {%- if dt != blank -%}<details><summary>{{ 'product.details' | t }}</summary><div class="acc-body rte">{{ dt | metafield_tag }}</div></details>{%- endif -%}
-      {%- if sp != blank -%}<details><summary>{{ 'product.specs' | t }}</summary><div class="acc-body rte">{{ sp | metafield_tag }}</div></details>{%- endif -%}
-      {%- if sf != blank -%}<details><summary>{{ 'product.safety' | t }}</summary><div class="acc-body rte">{{ sf | metafield_tag }}</div></details>{%- endif -%}
-      {%- if am != blank -%}<details><summary>{{ 'product.assembly' | t }}</summary><div class="acc-body rte">{{ am | metafield_tag }}</div></details>{%- endif -%}
-      <details><summary>{{ 'product.shipping' | t }}</summary><div class="acc-body rte">{% if sh != blank %}{{ sh | metafield_tag }}{% else %}{{ section.settings.shipping }}{% endif %}</div></details>
-    </div>
+{%- render 'pd-accordion', product: product, short: short -%}
     {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{%- render block -%}{%- endif -%}{%- endfor -%}
   </div>
 </section>
 <div class="sticky-buy" id="stickyBuy" aria-hidden="true"><span><b>{{ pname }}</b><span class="small muted" id="sbMeta"></span></span><button type="button" class="btn btn-primary" id="sbAdd" tabindex="-1">{{ 'product.add' | t }}</button></div>
-<script type="application/json" id="pdpData">{"current":{{ cur.id }},"max":{{ section.settings.max_images }},"variants":[{%- for v in product.variants -%}{"id":{{ v.id }},"title":{% if product.has_only_default_variant %}""{% else %}{{ v.title | json }}{% endif %},"options":{% if product.has_only_default_variant %}[]{% else %}{{ v.options | json }}{% endif %},"key":{{ v.options[0] | handleize | json }},"price":{{ v.price }},"was":{{ v.compare_at_price | default: 0 }},"ok":{{ v.available }},"pre":{% if v.available and v.inventory_management != blank and v.inventory_quantity <= 0 %}true{% else %}false{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
+{%- render 'pd-data', product: product, cur: cur, max: section.settings.max_images -%}
 <script type="application/ld+json">{{ product | structured_data }}</script>
 </div>
 

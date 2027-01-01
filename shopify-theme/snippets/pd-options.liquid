@@ -1,0 +1,9 @@
+{%- unless product.has_only_default_variant -%}
+      {%- for o in product.options_with_values -%}
+      <div class="pd-opt"><p class="pd-optn"><b>{{ o.name | escape }}</b>{%- if forloop.first -%} <span id="pdFin">{{ cur.title | escape }}</span>{%- endif -%}</p>
+        {%- assign swatches = true -%}{%- for val in o.values -%}{%- capture bg -%}{%- render 'swatch-style', value: val -%}{%- endcapture -%}{%- assign bg = bg | strip -%}{%- if bg == blank -%}{%- assign swatches = false -%}{%- endif -%}{%- endfor -%}
+        {%- if swatches -%}<div class="fin-sws" role="group" aria-label="{{ o.name | escape }}" data-opt>{%- for val in o.values -%}<button type="button" class="fin-sw" data-v="{{ val | escape }}" aria-pressed="{% if val == o.selected_value %}true{% else %}false{% endif %}" aria-label="{{ val | escape }}" title="{{ val | escape }}"><i style="background:{% render 'swatch-style', value: val %}"></i></button>{%- endfor -%}</div>
+        {%- elsif o.values.size > 12 -%}<select class="pd-select" data-opt aria-label="{{ o.name | escape }}">{%- for val in o.values -%}<option{% if val == o.selected_value %} selected{% endif %}>{{ val | escape }}</option>{%- endfor -%}</select>
+        {%- else -%}<div class="fin-pills" role="group" aria-label="{{ o.name | escape }}" data-opt>{%- for val in o.values -%}<button type="button" class="fin-pill pd-pill" data-v="{{ val | escape }}" aria-pressed="{% if val == o.selected_value %}true{% else %}false{% endif %}">{{ val | escape }}</button>{%- endfor -%}</div>{%- endif -%}</div>
+      {%- endfor -%}
+    {%- endunless -%}

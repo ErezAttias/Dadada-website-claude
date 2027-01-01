@@ -1,0 +1,18 @@
+<div class="acc">
+      {%- liquid
+        assign c = product.metafields.custom
+        assign ab = c['01_description']
+        assign sf = c['02_safety']
+        assign dt = c['03_product_details']
+        assign sp = c['04_specifications'] | default: c.specifications
+        assign sh = c['06_shipping_and_returns'] | default: c.shipping_returns
+        assign am = c['07_assembly']
+      -%}
+      {%- if ab != blank -%}<details open><summary>{{ 'product.about' | t: name: short }}</summary><div class="acc-body rte">{{ ab | metafield_tag }}</div></details>
+      {%- elsif product.description != blank -%}<details open><summary>{{ 'product.about' | t: name: short }}</summary><div class="acc-body rte">{% if product.description contains '<style' %}{% assign rest = product.description | split: '</style>' | last %}{{ rest }}{% else %}{{ product.description }}{% endif %}</div></details>{%- endif -%}
+      {%- if dt != blank -%}<details><summary>{{ 'product.details' | t }}</summary><div class="acc-body rte">{{ dt | metafield_tag }}</div></details>{%- endif -%}
+      {%- if sp != blank -%}<details><summary>{{ 'product.specs' | t }}</summary><div class="acc-body rte">{{ sp | metafield_tag }}</div></details>{%- endif -%}
+      {%- if sf != blank -%}<details><summary>{{ 'product.safety' | t }}</summary><div class="acc-body rte">{{ sf | metafield_tag }}</div></details>{%- endif -%}
+      {%- if am != blank -%}<details><summary>{{ 'product.assembly' | t }}</summary><div class="acc-body rte">{{ am | metafield_tag }}</div></details>{%- endif -%}
+      <details><summary>{{ 'product.shipping' | t }}</summary><div class="acc-body rte">{% if sh != blank %}{{ sh | metafield_tag }}{% else %}{{ section.settings.shipping }}{% endif %}</div></details>
+    </div>

@@ -1,0 +1,50 @@
+<div class="gal">
+    <div class="gal-main" id="galMain"><img id="galImg" class="photo" src="{{ cur.featured_image | default: product.featured_image | image_url: width: 1400 }}" alt="{{ cur.featured_image.alt | default: pname | escape }}" fetchpriority="high"><video id="galVid" class="gal-vid" muted loop playsinline preload="none" hidden></video></div>
+    <div class="gal-thumbs" role="group" aria-label="{{ 'product.images' | t }}">
+      {%- liquid
+        assign first_keys = ''
+        for v in product.variants
+          assign k = v.options[0] | handleize
+          if v.featured_media
+            assign first_keys = first_keys | append: '|' | append: v.featured_media.id | append: '=' | append: k
+          endif
+        endfor
+        assign first_keys = first_keys | append: '|'
+      -%}
+      {%- for m in product.media -%}
+        {%- liquid
+          assign probe = '|' | append: m.id | append: '='
+          if first_keys contains probe
+            assign group = first_keys | split: probe | last | split: '|' | first
+          endif
+          assign g = group
+          assign alt_bits = m.alt | split: ' - '
+          assign alt_key = alt_bits | last | handleize
+          assign probe2 = '|' | append: alt_key | append: '|'
+          if alt_bits.size > 1 and keys contains probe2
+            assign g = alt_key
+          elsif alt_bits.size > 1 and alt_bits.last contains ' + ' and m.media_type == 'image'
+            assign g = alt_key
+          endif
+          if product.variants.size == 1 or product.options.size > 1
+            assign g = ''
+          endif
+        -%}
+        {%- if m.media_type == 'image' or m.media_type == 'video' -%}
+        {%- liquid
+          assign vurl = ''
+          if m.media_type == 'video'
+            for s in m.sources
+              if s.format == 'mp4'
+                if vurl == '' or s.height <= 1080
+                  assign vurl = s.url
+                endif
+              endif
+            endfor
+          endif
+        -%}
+        <button type="button" aria-pressed="false" data-g="{{ forloop.index0 }}" data-fin="{{ g }}" data-src="{{ m.preview_image | image_url: width: 1400 }}" data-video="{{ vurl }}" data-fit="cover" data-alt="{{ m.alt | default: pname | escape }}" aria-label="{{ m.alt | default: pname | escape }}"{% if m.media_type == 'video' %} class="is-vid"{% endif %} hidden><img src="{{ m.preview_image | image_url: width: 240 }}" alt="" loading="lazy" width="240" height="240"></button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>

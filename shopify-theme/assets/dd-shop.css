@@ -33,3 +33,5 @@ a.pk-opt { color: inherit; }
 a.li-remove { font-size: 13px; text-decoration: underline; margin-inline-start: 10px; }
 .gift { display: grid; gap: 24px; justify-items: start; } .gift-code { font-size: 20px; }
 .scroll-hint svg { width: 16px; height: 16px; }
+.ftr-tg { display: none; }
+@media (max-width: 720px) { .ftr-top .ftr-tg { display: flex; } .ftr-tg + span { display: none; } }

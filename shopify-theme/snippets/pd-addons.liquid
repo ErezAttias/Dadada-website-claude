@@ -1,0 +1,4 @@
+{%- if offers != blank -%}<fieldset class="addons"><legend class="label">{{ 'product.pairs' | t }}</legend>
+      {%- for p in offers -%}{%- if p.available and p != product -%}{%- assign v = p.selected_or_first_available_variant -%}{%- capture note -%}{%- render 'dd-data', handle: p.handle, key: 'kicker' -%}{%- endcapture -%}
+      <label class="addon"><input type="checkbox" data-addon="{{ v.id }}" data-price="{{ v.price }}"><span class="addon-im"><img src="{{ v.featured_image | default: p.featured_image | image_url: width: 160 }}" alt="" loading="lazy" width="52" height="52"></span><span class="addon-tx"><b>{%- render 'product-name', product: p -%}</b><small>{% unless p.has_only_default_variant %}{{ v.title | escape }}{% else %}{{ note | strip | default: p.type | escape }}{% endunless %}</small></span><span class="addon-p">+{{ v.price | money_without_trailing_zeros }}</span></label>
+      {%- endif -%}{%- endfor -%}</fieldset>{%- endif -%}
