@@ -26,11 +26,11 @@
   assign keys = keys | append: '|'
   assign parent_url = product.collections.first.url
   assign parent_title = product.collections.first.title
-  if ptype == 'crib' and section.settings.cribs != blank
-    assign parent_url = section.settings.cribs.url
+  if ptype == 'crib' and settings.cribs_collection != blank
+    assign parent_url = settings.cribs_collection.url
     assign parent_title = 'Cribs'
-  elsif ptype == 'dresser' and section.settings.dressers != blank
-    assign parent_url = section.settings.dressers.url
+  elsif ptype == 'dresser' and settings.dressers_collection != blank
+    assign parent_url = settings.dressers_collection.url
     assign parent_title = 'Dressers'
   endif
 -%}

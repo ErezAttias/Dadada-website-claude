@@ -139,8 +139,6 @@
         "b10"
       ],
       "settings": {
-        "cribs": "baby-cribs",
-        "dressers": "dresser",
         "asm_link": "https://www.taskrabbit.com/partner/dadadababy"
       }
     },
@@ -286,8 +284,6 @@
     "related": {
       "type": "product-related",
       "settings": {
-        "cribs": "baby-cribs",
-        "dressers": "dresser",
         "compare": "shopify://pages/crib-comparison-chart"
       }
     }

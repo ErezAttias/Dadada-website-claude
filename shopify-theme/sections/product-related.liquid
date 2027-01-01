@@ -4,10 +4,10 @@
   endcapture
   assign ptype = ptype | strip
   assign col = product.collections.first
-  if ptype == 'crib' and section.settings.cribs != blank
-    assign col = section.settings.cribs
-  elsif ptype == 'dresser' and section.settings.dressers != blank
-    assign col = section.settings.dressers
+  if ptype == 'crib' and settings.cribs_collection != blank
+    assign col = settings.cribs_collection
+  elsif ptype == 'dresser' and settings.dressers_collection != blank
+    assign col = settings.dressers_collection
   endif
   assign n = 0
 -%}
@@ -33,16 +33,6 @@
       "label": "Heading",
       "default": "You might *also like.*",
       "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
-    },
-    {
-      "type": "collection",
-      "id": "cribs",
-      "label": "Cribs"
-    },
-    {
-      "type": "collection",
-      "id": "dressers",
-      "label": "Dressers"
     },
     {
       "type": "url",

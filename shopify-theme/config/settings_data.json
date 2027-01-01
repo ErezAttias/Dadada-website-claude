@@ -1,1 +1,7 @@
-{"current":{"cribs_collection":"baby-cribs","share_image":"shopify://shop_images/dd9-share.jpg"}}
+{
+  "current": {
+    "cribs_collection": "baby-cribs",
+    "share_image": "shopify://shop_images/dd9-share.jpg",
+    "dressers_collection": "dresser"
+  }
+}
