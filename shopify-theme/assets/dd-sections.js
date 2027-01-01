@@ -38,7 +38,7 @@
     var track = $("#stlTrack", root), rooms = $$(".stl-room", track), cur = 0, timer, hc = $("#hotCard", root), stl = root, openHot = null;
     function go(n) {
       cur = (n + rooms.length) % rooms.length; track.style.transform = "translateX(" + -100 * cur + "%)";
-      rooms.forEach(function (r, k) { var on = k === cur; r.toggleAttribute("aria-hidden", !on); $$(".hot", r).forEach(function (h) { h.tabIndex = on ? 0 : -1; }); });
+      rooms.forEach(function (r, k) { var on = k === cur; if (on) r.removeAttribute("aria-hidden"); else r.setAttribute("aria-hidden", "true"); $$(".hot", r).forEach(function (h) { h.tabIndex = on ? 0 : -1; }); });
       $("#stlNum", root).textContent = "0" + (cur + 1) + " / 0" + rooms.length; $("#stlName", root).textContent = rooms[cur].dataset.name; closeHot();
     }
     function auto() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!openHot) go(cur + 1); }, 7000); }
