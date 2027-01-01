@@ -1,0 +1,115 @@
+<footer class="ftr" id="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      {%- for block in section.blocks -%}
+        <nav aria-labelledby="f{{ forloop.index }}" {{ block.shopify_attributes }}><h3 class="label" id="f{{ forloop.index }}">{{ block.settings.title | escape }}</h3><ul>
+        {%- if block.settings.menu != blank -%}{%- for l in block.settings.menu.links -%}<li><a href="{{ l.url }}">{{ l.title | escape }}</a></li>{%- endfor -%}
+        {%- else -%}{%- assign rows = block.settings.links | newline_to_br | split: '<br />' -%}{%- for r in rows -%}{%- assign a = r | strip | split: '|' -%}{%- if a[1] != blank -%}<li><a href="{{ a[1] | strip | escape }}">{{ a[0] | strip | escape }}</a></li>{%- endif -%}{%- endfor -%}{%- endif -%}
+        </ul></nav>
+      {%- endfor -%}
+      {%- form 'customer', class: 'news', id: 'news' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <h3>{{ section.settings.news_title | escape }}</h3>
+        {%- if form.posted_successfully? -%}<p role="status"><b>{{ 'newsletter.success' | t }}</b></p>{%- else -%}
+        <p>{{ section.settings.news_text | escape }}</p>
+        <div class="news-field"><label class="sr" for="newsEmail">{{ 'newsletter.email' | t }}</label><input id="newsEmail" name="contact[email]" type="email" required placeholder="{{ 'newsletter.placeholder' | t }}" autocomplete="email"><button class="btn btn-primary sm" type="submit">{{ 'newsletter.submit' | t }}</button></div>
+        {%- if form.errors -%}<p role="alert" class="small">{{ form.errors.messages['email'] | escape }}</p>{%- endif -%}
+        <small>{{ section.settings.news_small | escape }}</small>{%- endif -%}
+      {%- endform -%}
+    </div>
+    <div class="ftr-word" aria-hidden="true">{%- render 'icon', name: 'logo' -%}</div>
+    <div class="ftr-bot">
+      <span>© {{ 'now' | date: '%Y' }} {{ section.settings.legal | escape }}</span>
+      <div class="pay pay-ic" aria-label="Payment methods">{%- for t in shop.enabled_payment_types -%}{{ t | payment_type_svg_tag }}{%- endfor -%}</div>
+      <nav aria-label="Social">{%- assign nets = 'instagram,pinterest,tiktok,youtube' | split: ',' -%}{%- for n in nets -%}{%- assign u = section.settings[n] -%}{%- if u != blank -%}<a href="{{ u | escape }}" rel="noopener" target="_blank">{%- render 'svg', name: n -%}<span>{{ n | capitalize }}</span></a>{%- endif -%}{%- endfor -%}</nav>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "news_title",
+      "label": "Newsletter title",
+      "default": "Join the dadada family"
+    },
+    {
+      "type": "textarea",
+      "id": "news_text",
+      "label": "Newsletter text",
+      "default": "Nursery ideas, new pieces and first dibs on restocks, about once a month."
+    },
+    {
+      "type": "textarea",
+      "id": "news_small",
+      "label": "Small print",
+      "default": "By signing up you agree to receive emails from dadada. Unsubscribe any time."
+    },
+    {
+      "type": "text",
+      "id": "legal",
+      "label": "Line after the year",
+      "default": "dadada · Furniture heritage since 1932 · Made in Italy"
+    },
+    {
+      "type": "text",
+      "id": "instagram",
+      "label": "Instagram",
+      "default": "https://www.instagram.com/dadadababyusa/"
+    },
+    {
+      "type": "text",
+      "id": "pinterest",
+      "label": "Pinterest",
+      "default": "https://www.pinterest.com/dadadababyusa/"
+    },
+    {
+      "type": "text",
+      "id": "tiktok",
+      "label": "TikTok",
+      "default": "https://www.tiktok.com/@dadadababyusa"
+    },
+    {
+      "type": "text",
+      "id": "youtube",
+      "label": "YouTube",
+      "default": "https://www.youtube.com/channel/UCJjhUp9R4fBLryvPjt2rNAQ"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "Leave empty to use the links below"
+        },
+        {
+          "type": "textarea",
+          "id": "links",
+          "label": "Links",
+          "info": "One per line: Cribs | /collections/baby-cribs"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,4 +1,4 @@
-{%- comment -%} Film that loads when the page asks for it. size: 'small' picks the lighter file. {%- endcomment -%}
+{%- comment -%} Film that loads when the page asks for it. size: 'small' picks the lighter file. original: the uploaded file, sharper than Shopify's 720p copy. original: the uploaded file, sharper than Shopify's 720p copy. {%- endcomment -%}
 {%- liquid
   assign hi = blank
   assign lo = blank
@@ -18,5 +18,17 @@
   if size == 'small' and lo != blank
     assign use = lo
   endif
+  assign src = use.url
+  if original and src contains '/videos/c/vp/'
+    assign bits = src | split: '/videos/c/vp/'
+    assign key = bits[1] | split: '/' | first
+    assign src = bits[0] | append: '/videos/c/o/v/' | append: key | append: '.mp4'
+  endif
+  assign src = use.url
+  if original and src contains '/videos/c/vp/'
+    assign bits = src | split: '/videos/c/vp/'
+    assign key = bits[1] | split: '/' | first
+    assign src = bits[0] | append: '/videos/c/o/v/' | append: key | append: '.mp4'
+  endif
 -%}
-<video{% if id %} id="{{ id }}"{% endif %}{% if class %} class="{{ class }}"{% endif %} muted loop playsinline preload="none"{% if video.preview_image %} poster="{{ video.preview_image | image_url: width: 800 }}"{% endif %} aria-label="{{ label | escape }}"><source data-src="{{ use.url }}" type="video/mp4"></video>
+<video{% if id %} id="{{ id }}"{% endif %}{% if class %} class="{{ class }}"{% endif %} muted loop playsinline preload="none"{% if video.preview_image %} poster="{{ video.preview_image | image_url: width: 800 }}"{% endif %} aria-label="{{ label | escape }}"><source data-src="{{ src }}" type="video/mp4"></video>

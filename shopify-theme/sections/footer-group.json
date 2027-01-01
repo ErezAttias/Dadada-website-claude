@@ -1,0 +1,49 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "b1": {
+          "type": "links",
+          "settings": {
+            "title": "Shop",
+            "links": "Cribs | /collections/baby-cribs\nDressers | /collections/dresser\nToddler & kids | /collections/toddler-furniture-dadada\nNursery sets | /collections/bundle-save\nFinishing touches | /collections/nursery-essentials\nSale | /collections/clearance\nGift card | /products/dadada-gift-card\nTake the quiz | /pages/quiz-choosing-the-perfect-baby-crib-and-nursery-dresser"
+          }
+        },
+        "b2": {
+          "type": "links",
+          "settings": {
+            "title": "About",
+            "links": "Our story | /pages/our-story\nSafety | /pages/safety\nSustainability | /pages/sustainability\nStockists | /pages/find-local-retailer\nJournal | /blogs/dadada-daily"
+          }
+        },
+        "b3": {
+          "type": "links",
+          "settings": {
+            "title": "Help",
+            "links": "Compare cribs | /pages/crib-comparison-chart\nCompare dressers | /pages/dresser-comparison-chart\nReviews | /pages/reviews\nShipping | /pages/shipping\nAssembly | /pages/assembly-instructions\nProduct registration | /pages/product-registration\nFAQs | /pages/faqs\nContact | /pages/contact"
+          }
+        },
+        "b4": {
+          "type": "links",
+          "settings": {
+            "title": "Legal",
+            "links": "Return policy | /pages/return-policy\nShipping policy | /pages/shipping\nPrivacy policy | /pages/privacy-policy\nTerms of use | /pages/terms-of-use"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

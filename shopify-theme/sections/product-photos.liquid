@@ -1,0 +1,70 @@
+{%- for block in section.blocks -%}{%- if block.settings.product == product and product != blank -%}{%- capture short -%}{%- render 'dd-data', handle: product.handle, key: 'short' -%}{%- endcapture -%}
+<section class="sec nu-sec" aria-labelledby="nu-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="nu-h">{%- render 'marks', text: section.settings.heading -%}</h2><p class="muted">How the {{ short | strip | default: product.title | escape }} looks at home.</p></div><ul class="nu-grid" role="list" tabindex="0" aria-label="Photos" {{ block.shopify_attributes }}>{%- for i in (1..6) -%}{%- assign k = 'image_' | append: i -%}{%- if block.settings[k] -%}<li>{%- render 'pic', image: block.settings[k], sizes: '(max-width: 720px) 60vw, 25vw' -%}</li>{%- endif -%}{%- endfor -%}</ul></div></section>{%- break -%}{%- endif -%}{%- endfor -%}
+
+{% schema %}
+{
+  "name": "Product photos at home",
+  "presets": [
+    {
+      "name": "Product photos at home"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "In their *nurseries.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "set",
+      "name": "Photos of one product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Picture 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Picture 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Picture 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_4",
+          "label": "Picture 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_5",
+          "label": "Picture 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_6",
+          "label": "Picture 6"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

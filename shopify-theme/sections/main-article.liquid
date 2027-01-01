@@ -1,0 +1,8 @@
+<article><header class="wrap art-hero">{%- render 'crumbs', parent_title: blog.title, parent_url: blog.url, title: article.title -%}<div class="row">{%- assign mins = article.content | strip_html | split: ' ' | size | divided_by: 220 | at_least: 1 -%}<span class="small muted">{{ 'blog.read' | t: count: mins }} · {{ article.published_at | time_tag: format: 'date' }}</span></div><h1 class="disp d2">{{ article.title | escape }}</h1>{%- if article.image -%}<div class="im">{%- render 'pic', image: article.image, eager: true -%}</div>{%- endif -%}</header>
+<div class="wrap-narrow prose rte" style="padding-block:clamp(36px,4vw,64px) var(--sec)">{{ article.content }}</div></article><script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Article"
+}
+{% endschema %}

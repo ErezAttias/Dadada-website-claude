@@ -1,0 +1,9 @@
+{%- if section.settings.wishlist -%}{%- endif -%}
+<header class="wrap page-head"><h1 class="disp d2">{{ 'search.title' | t }}</h1><form class="search-bar" action="{{ routes.search_url }}" role="search"><label class="sr" for="sq">{{ 'search.label' | t }}</label><input id="sq" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}"></form>{%- if search.performed -%}<p class="muted" role="status">{{ 'search.results' | t: count: search.results_count }}</p>{%- endif -%}</header>
+{%- if search.performed -%}{%- paginate search.results by 24 -%}<section class="wrap" style="padding-bottom:var(--sec)"><div class="pgrid">{%- for r in search.results -%}{%- if r.object_type == 'product' -%}{%- render 'product-card', product: r -%}{%- endif -%}{%- endfor -%}</div><div class="stack mt-m" style="--s:12px">{%- for r in search.results -%}{%- unless r.object_type == 'product' -%}<a class="link" href="{{ r.url }}">{{ r.title | escape }}</a>{%- endunless -%}{%- endfor -%}</div>{%- render 'pagination', paginate: paginate -%}</section>{%- endpaginate -%}{%- endif -%}
+
+{% schema %}
+{
+  "name": "Search"
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+<section class="bg-orange quizband" aria-labelledby="qz-{{ section.id }}"><h2 class="disp d2" id="qz-{{ section.id }}">{%- render 'marks', text: section.settings.heading -%}</h2><p>{{ section.settings.text | escape }}</p><a class="btn btn-lime lg" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a></section>
+
+{% schema %}
+{
+  "name": "Orange band",
+  "presets": [
+    {
+      "name": "Orange band"
+    }
+  ],
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Not sure *which crib?*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Four quick questions about your space and style."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Take the 60-second quiz"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}

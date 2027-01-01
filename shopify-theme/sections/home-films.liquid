@@ -1,0 +1,124 @@
+{%- liquid
+  assign vids = ''
+  assign quotes = ''
+  for block in section.blocks
+    if block.type == 'film'
+      assign vids = vids | append: forloop.index0 | append: ','
+    else
+      assign quotes = quotes | append: forloop.index0 | append: ','
+    endif
+  endfor
+  assign vids = vids | split: ','
+  assign quotes = quotes | split: ','
+  assign i = 0
+-%}
+<section class="sec homes bg-paper" id="homes" aria-labelledby="homes-h"><div class="wrap homes-head"><h2 class="disp d2 c-orange" id="homes-h">+<span id="homesN" data-n="{{ section.settings.number }}">{{ section.settings.number_text | escape }}</span> {% render 'marks', text: section.settings.heading %}</h2>
+  {%- if section.settings.award_title != blank -%}<a class="award" href="{{ section.settings.award_link }}">{%- if section.settings.award_image -%}<img src="{{ section.settings.award_image | image_url: width: 200 }}" alt="" width="100" height="100">{%- endif -%}<span><b>{{ section.settings.award_title | escape }}</b>{{ section.settings.award_text | escape }}</span></a>{%- endif -%}</div>
+  <div class="fan" id="fan" role="region" aria-roledescription="carousel" aria-label="Films and reviews from dadada homes">
+    {%- for v in vids -%}{%- assign vi = v | plus: 0 -%}{%- assign b = section.blocks[vi] -%}
+      <figure class="fc v" data-i="{{ i }}" {{ b.shopify_attributes }}>{%- if b.settings.video -%}{%- render 'video-tag', video: b.settings.video, label: b.settings.caption -%}{%- endif -%}</figure>{%- assign i = i | plus: 1 -%}
+      {%- if quotes.size > 0 -%}{%- assign m = forloop.index0 | modulo: quotes.size -%}{%- assign qi = quotes[m] | plus: 0 -%}{%- assign q = section.blocks[qi] -%}{%- assign lm = i | modulo: 4 -%}
+      <figure class="fc q{% if lm == 1 %} lime{% endif %}" data-i="{{ i }}" {{ q.shopify_attributes }}>{%- render 'stars' -%}<blockquote>“{{ q.settings.quote | escape }}”</blockquote><figcaption><b>{{ q.settings.name | escape }}</b>{%- if q.settings.product != blank -%}<a href="{{ q.settings.product.url }}" tabindex="-1">{%- render 'product-name', product: q.settings.product -%}</a>{%- endif -%}</figcaption></figure>{%- assign i = i | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="fan-nav"><button type="button" class="icon-btn" id="fanPrev" aria-label="{{ 'general.previous' | t }}">{% render 'svg', name: 'left' %}</button><button type="button" class="icon-btn" id="fanNext" aria-label="{{ 'general.next' | t }}">{% render 'svg', name: 'right' %}</button></div>
+  <div class="fan-bar" aria-hidden="true"><i id="fanBar"></i></div>
+</section>
+
+{% schema %}
+{
+  "name": "Films and reviews",
+  "presets": [
+    {
+      "name": "Films and reviews"
+    }
+  ],
+  "settings": [
+    {
+      "type": "number",
+      "id": "number",
+      "label": "Number of homes (counts up)",
+      "default": 10000
+    },
+    {
+      "type": "text",
+      "id": "number_text",
+      "label": "The same number, as text",
+      "default": "10,000"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "homes\n*made room for Dadada.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "image_picker",
+      "id": "award_image",
+      "label": "Award badge"
+    },
+    {
+      "type": "text",
+      "id": "award_title",
+      "label": "Award title",
+      "default": "Best Modern Crib, 2023"
+    },
+    {
+      "type": "text",
+      "id": "award_text",
+      "label": "Award text",
+      "default": "The Soho crib, named by Babylist"
+    },
+    {
+      "type": "url",
+      "id": "award_link",
+      "label": "Award link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "film",
+      "name": "Film",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Film"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

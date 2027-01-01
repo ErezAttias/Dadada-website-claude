@@ -1,0 +1,118 @@
+<section class="sec" id="safe" aria-labelledby="safe-h"><div class="wrap">
+  <div class="sec-head"><div><h2 class="disp d2 c-orange" id="safe-h">{%- render 'marks', text: section.settings.heading -%}</h2></div><div class="stack" style="--s:14px;max-width:44ch"><p class="lede">{{ section.settings.text | escape }}</p>{%- if section.settings.link_label != blank -%}<a class="link" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}</div></div>
+  <ul class="certs-row" role="list">
+  {%- for block in section.blocks -%}{%- assign b = block.settings -%}{%- assign ws = b.words | split: ' ' -%}{%- assign d = forloop.index0 | times: 0.07 -%}
+    <li class="cert rv" style="--d:{{ d }}s;--t:{{ b.top }}%;--bt:{{ b.bottom }}%" {{ block.shopify_attributes }}><div class="cert-arch">{%- render 'pic', image: b.image, class: 'cert-pic', pos: b.pos, sizes: '(max-width: 899px) 70vw, 20vw', decorative: true -%}<span class="cert-big" aria-hidden="true"><span class="w1">{{ ws[0] | escape }}</span>{%- if b.cut -%}{%- render 'pic', image: b.cut, class: 'cert-cut', pos: b.pos, sizes: '(max-width: 899px) 70vw, 20vw', decorative: true -%}{%- endif -%}<span class="w2">{{ ws[1] | escape }}</span></span></div>
+    <span class="cert-mark">{%- if b.badge -%}<img src="{{ b.badge | image_url: width: 160 }}" alt="" width="{{ b.badge.width }}" height="{{ b.badge.height }}" loading="lazy">{%- elsif b.anchor -%}<img src="{{ 'dd-anchor.svg' | asset_url }}" alt="" width="80" height="80" loading="lazy">{%- endif -%}</span><h3>{{ b.title | escape }}</h3><p>{{ b.text | escape }}</p></li>
+  {%- endfor -%}</ul>
+  <p class="scroll-hint">Swipe for more {% render 'svg', name: 'right' %}</p>
+</div></section>
+
+{% schema %}
+{
+  "name": "Safety and certificates",
+  "presets": [
+    {
+      "name": "Safety and certificates"
+    }
+  ],
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made safe,\n*made to last.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every dadada crib is built by hand from solid beech, then tested by the people whose job is to be picky."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "default": "See our safety standards"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "cert",
+      "name": "Certificate",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge",
+          "label": "Badge"
+        },
+        {
+          "type": "checkbox",
+          "id": "anchor",
+          "label": "Use the anchor icon when there is no badge",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture"
+        },
+        {
+          "type": "image_picker",
+          "id": "cut",
+          "label": "Cut-out that stands in front of the words"
+        },
+        {
+          "type": "text",
+          "id": "pos",
+          "label": "Picture position",
+          "default": "50% 50%"
+        },
+        {
+          "type": "text",
+          "id": "words",
+          "label": "Two words on hover",
+          "default": "Breathe easy"
+        },
+        {
+          "type": "range",
+          "id": "top",
+          "label": "First word, from top",
+          "default": 14,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "bottom",
+          "label": "Second word, from top",
+          "default": 70,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

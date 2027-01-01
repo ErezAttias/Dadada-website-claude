@@ -1,0 +1,88 @@
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="hero-media">{%- render 'pic', image: section.settings.poster, eager: true, decorative: true -%}
+    {%- if section.settings.video -%}{%- render 'video-tag', video: section.settings.video, class: 'v-wide', original: true, label: section.settings.video_label -%}{%- endif -%}
+    {%- if section.settings.video_phone -%}{%- render 'video-tag', video: section.settings.video_phone, class: 'v-phone', original: true, label: section.settings.video_label -%}{%- endif -%}
+  </div>
+  <div class="wrap hero-in">
+    <h1 class="disp d1">{%- assign ls = section.settings.heading | newline_to_br | split: '<br />' -%}{%- for l in ls -%}<span class="ln">{%- assign x = l | strip -%}{%- render 'marks', text: x -%}</span>{%- endfor -%}</h1>
+    <div class="hero-foot"><div class="hero-cta"><p class="lede">{{ section.settings.text | escape | newline_to_br }}</p>
+      {%- if section.settings.button != blank -%}<a class="btn btn-lime lg" href="{{ section.settings.link }}">{{ section.settings.button | escape }} <span class="ar" aria-hidden="true">→</span></a>{%- endif -%}</div>
+      {%- liquid
+        assign n = 0
+        assign sum = 0.0
+        for p in section.settings.rated
+          assign c = p.metafields.reviews.rating_count.value | default: 0 | plus: 0
+          assign r = p.metafields.reviews.rating.value.rating | default: 0 | times: 1.0
+          assign rc = r | times: c
+          assign n = n | plus: c
+          assign sum = sum | plus: rc
+        endfor
+      -%}
+      {%- if n > 0 -%}{%- assign avg = sum | divided_by: n | times: 10 | floor | divided_by: 10.0 -%}<span class="rating">{%- render 'stars' -%}{{ avg }} · {{ n }} reviews</span>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero film",
+  "presets": [
+    {
+      "name": "Hero film"
+    }
+  ],
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bring your *personality.*\nWe’ll bring *the crib.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Italian made cribs, made from solid beechwood.\nDesigned to look as good as the home around them."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Shop cribs"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Picture shown before the film"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Film (computer)"
+    },
+    {
+      "type": "video",
+      "id": "video_phone",
+      "label": "Film (phone)"
+    },
+    {
+      "type": "text",
+      "id": "video_label",
+      "label": "What the film shows, for screen readers",
+      "default": "A dadada film: expectant mothers, partners and friends at home with their cribs and dressers"
+    },
+    {
+      "type": "product_list",
+      "id": "rated",
+      "label": "Products counted in the review score",
+      "limit": 25
+    }
+  ]
+}
+{% endschema %}

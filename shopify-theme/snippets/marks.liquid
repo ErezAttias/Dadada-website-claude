@@ -1,0 +1,6 @@
+{%- comment -%} "Made *safe*" becomes "Made <b>safe</b>". tag: b (default) or em {%- endcomment -%}
+{%- liquid
+  assign tag = tag | default: 'b'
+  assign parts = text | escape | newline_to_br | split: '*'
+-%}
+{%- for p in parts -%}{%- assign odd = forloop.index0 | modulo: 2 -%}{%- if odd == 1 -%}<{{ tag }}>{{ p }}</{{ tag }}>{%- else -%}{{ p }}{%- endif -%}{%- endfor -%}

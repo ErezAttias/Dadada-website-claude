@@ -1,0 +1,4 @@
+{%- comment -%} Small product picture for the menu {%- endcomment -%}
+{%- capture f -%}{%- render 'dd-pair-shot', handle: product.handle, finish: '' -%}{%- endcapture -%}
+{%- assign f = f | strip -%}
+{%- if f != blank -%}<img data-src="{{ f | asset_url }}" alt="">{%- else -%}<img class="ph" data-src="{{ product.featured_image | image_url: width: 500 }}" alt="">{%- endif -%}

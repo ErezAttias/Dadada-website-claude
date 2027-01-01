@@ -1,0 +1,35 @@
+<section class="logos" aria-label="{{ section.settings.label | escape }}"><div class="logos-row">
+{%- for k in (0..1) -%}{%- for block in section.blocks -%}{%- if block.settings.image -%}<img src="{{ block.settings.image | image_url: height: 120 }}" alt="{% if k == 0 %}{{ block.settings.image.alt | escape }}{% endif %}"{% if k == 1 %} aria-hidden="true"{% endif %} width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">{%- endif -%}{%- endfor -%}{%- endfor -%}
+</div></section>
+
+{% schema %}
+{
+  "name": "Retailer logos",
+  "presets": [
+    {
+      "name": "Retailer logos"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label for screen readers",
+      "default": "Also sold at"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

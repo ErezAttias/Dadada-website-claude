@@ -1,0 +1,654 @@
+{
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "settings": {
+        "link": "shopify://collections/baby-cribs",
+        "poster": "shopify://shop_images/dd9-hero-poster.webp",
+        "video": "shopify://files/videos/dd9-hero.mp4",
+        "video_phone": "shopify://files/videos/dd9-hero-phone.mp4",
+        "rated": [
+          "soho-baby-crib-3-in-1-convertible",
+          "lala-3-in-1-convertible-crib",
+          "bliss-4-in-1-convertible-crib",
+          "spirit-8-in-1-convertible-crib",
+          "jolly-3-in-1-convertible-crib",
+          "soho-5-drawer-nursery-dresser",
+          "austin-5-drawer-nursery-dresser",
+          "bliss-6-drawer-nursery-dresser",
+          "merry-6-drawer-dresser",
+          "lala-big-6-drawer-dresser",
+          "central-park-3-drawer-dresser",
+          "austin-3-drawer-dresser",
+          "lala-little-3-drawer-dresser"
+        ]
+      }
+    },
+    "logos": {
+      "type": "home-logos",
+      "blocks": {
+        "b1": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/dd9-logo-1.png"
+          }
+        },
+        "b2": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/dd9-logo-2.png"
+          }
+        },
+        "b3": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/dd9-logo-3.png"
+          }
+        },
+        "b4": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/dd9-logo-4.png"
+          }
+        },
+        "b5": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/dd9-logo-5.png"
+          }
+        },
+        "b6": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/dd9-logo-6.png"
+          }
+        },
+        "b7": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/dd9-logo-7.png"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ],
+      "settings": {}
+    },
+    "best": {
+      "type": "home-best",
+      "blocks": {
+        "b1": {
+          "type": "category",
+          "settings": {
+            "title": "Cribs",
+            "image": "shopify://shop_images/dd9-cat-cribs.webp",
+            "link": "shopify://collections/baby-cribs"
+          }
+        },
+        "b2": {
+          "type": "category",
+          "settings": {
+            "title": "Dressers",
+            "image": "shopify://shop_images/dd9-cat-dressers.webp",
+            "link": "shopify://collections/dresser"
+          }
+        },
+        "b3": {
+          "type": "category",
+          "settings": {
+            "title": "Toddler & kids",
+            "image": "shopify://shop_images/dd9-cat-kids.webp",
+            "link": "shopify://collections/toddler-furniture-dadada"
+          }
+        },
+        "b4": {
+          "type": "category",
+          "settings": {
+            "title": "Nursery sets",
+            "image": "shopify://shop_images/dd9-cat-sets.webp",
+            "link": "shopify://collections/bundle-save"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "product_1": "soho-baby-crib-3-in-1-convertible",
+        "finish_1": "Natural",
+        "product_2": "austin-5-drawer-nursery-dresser",
+        "finish_2": "White + Natural",
+        "product_3": "lala-3-in-1-convertible-crib",
+        "finish_3": "Walnut",
+        "product_4": "soho-5-drawer-nursery-dresser",
+        "finish_4": "White + Natural"
+      }
+    },
+    "manifesto": {
+      "type": "home-manifesto",
+      "settings": {
+        "image": "shopify://shop_images/dd9-mani.webp"
+      }
+    },
+    "films": {
+      "type": "home-films",
+      "blocks": {
+        "b1": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-bliss.mp4",
+            "caption": "Her nursery reveal",
+            "product": "bliss-4-in-1-convertible-crib"
+          }
+        },
+        "b2": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-soho-build.mp4",
+            "caption": "Build day, dog supervising",
+            "product": "soho-baby-crib-3-in-1-convertible"
+          }
+        },
+        "b3": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-jolly.mp4",
+            "caption": "A jungle nursery",
+            "product": "jolly-3-in-1-convertible-crib"
+          }
+        },
+        "b4": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-soho-nursery.mp4",
+            "caption": "Leopard walls, calm crib",
+            "product": "soho-baby-crib-3-in-1-convertible"
+          }
+        },
+        "b5": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-lala.mp4",
+            "caption": "Unboxed and built together",
+            "product": "lala-3-in-1-convertible-crib"
+          }
+        },
+        "b6": {
+          "type": "quote",
+          "settings": {
+            "quote": "Assembly was quick and straightforward, and the crib feels incredibly sturdy and well-made.",
+            "product": "soho-baby-crib-3-in-1-convertible",
+            "name": "Holly K."
+          }
+        },
+        "b7": {
+          "type": "quote",
+          "settings": {
+            "quote": "This is my second nursery using dadada Baby… The Jolly crib is even more beautiful in person.",
+            "product": "jolly-3-in-1-convertible-crib",
+            "name": "Leah V. D."
+          }
+        },
+        "b8": {
+          "type": "quote",
+          "settings": {
+            "quote": "I have this crib in walnut and absolutely love it! … I recommend to friends and will be repurchasing for next baby!",
+            "product": "bliss-4-in-1-convertible-crib",
+            "name": "Jade L."
+          }
+        },
+        "b9": {
+          "type": "quote",
+          "settings": {
+            "quote": "Even more beautiful in person than it looks online… the assembly instructions were clear and easy to follow.",
+            "product": "lala-big-6-drawer-dresser",
+            "name": "Chelsea"
+          }
+        },
+        "b10": {
+          "type": "quote",
+          "settings": {
+            "quote": "I love that the crib grows with her as she gets older. The quality is great and it was super easy to put together.",
+            "product": "soho-baby-crib-3-in-1-convertible",
+            "name": "Megan"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "settings": {
+        "award_image": "shopify://shop_images/dd9-award-babylist.png",
+        "award_link": "shopify://products/soho-baby-crib-3-in-1-convertible"
+      }
+    },
+    "look": {
+      "type": "home-look",
+      "blocks": {
+        "b1": {
+          "type": "room",
+          "settings": {
+            "name": "Bliss nursery",
+            "image": "shopify://shop_images/dd9-look-bliss.webp",
+            "product_1": "bliss-4-in-1-convertible-crib",
+            "finish_1": "Walnut",
+            "pos_1": "22, 60",
+            "product_2": "bliss-6-drawer-nursery-dresser",
+            "finish_2": "White + Natural",
+            "pos_2": "82, 62"
+          }
+        },
+        "b2": {
+          "type": "room",
+          "settings": {
+            "name": "LaLa nursery",
+            "image": "shopify://shop_images/dd9-look-lala.webp",
+            "image_phone": "shopify://shop_images/dd9-look-lala-m.webp",
+            "wide": true,
+            "product_1": "lala-3-in-1-convertible-crib",
+            "finish_1": "Natural",
+            "pos_1": "67, 48",
+            "phone_1": "30, 56",
+            "product_2": "lala-big-6-drawer-dresser",
+            "pos_2": "91.5, 55",
+            "phone_2": "83, 58"
+          }
+        },
+        "b3": {
+          "type": "room",
+          "settings": {
+            "name": "Big-kid room",
+            "image": "shopify://shop_images/dd9-cat-kids.webp",
+            "product_1": "muse-bookshelf",
+            "pos_1": "36, 58",
+            "product_2": "muse-toddler-bed",
+            "pos_2": "79, 65"
+          }
+        },
+        "b4": {
+          "type": "room",
+          "settings": {
+            "name": "Soho nursery",
+            "image": "shopify://shop_images/dd9-look-soho.webp",
+            "product_1": "soho-baby-crib-3-in-1-convertible",
+            "finish_1": "Natural",
+            "pos_1": "27, 60",
+            "product_2": "soho-5-drawer-nursery-dresser",
+            "finish_2": "White + Natural",
+            "pos_2": "69, 64"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {}
+    },
+    "safe": {
+      "type": "home-safe",
+      "blocks": {
+        "b1": {
+          "type": "cert",
+          "settings": {
+            "title": "GREENGUARD Gold",
+            "text": "Tested for more than 10,000 chemicals and VOCs, for low emissions in the nursery.",
+            "image": "shopify://shop_images/dd9-cert-air.webp",
+            "pos": "38% 0%",
+            "words": "Breathe easy",
+            "top": 13,
+            "bottom": 70,
+            "badge": "shopify://shop_images/dd9-cert-gg.png",
+            "cut": "shopify://shop_images/dd9-cert-air-cut.webp"
+          }
+        },
+        "b2": {
+          "type": "cert",
+          "settings": {
+            "title": "European beech",
+            "text": "Kiln-dried solid beech, all the way through. No MDF, particleboard or plastic fillers.",
+            "image": "shopify://shop_images/dd9-cert-beech.webp",
+            "pos": "50% 50%",
+            "words": "Strong bones",
+            "top": 20,
+            "bottom": 72,
+            "badge": "shopify://shop_images/dd9-cert-tree.png",
+            "cut": "shopify://shop_images/dd9-cert-beech-cut.webp"
+          }
+        },
+        "b3": {
+          "type": "cert",
+          "settings": {
+            "title": "Non-toxic",
+            "text": "Water-based finishes, free of lead, phthalates and formaldehyde.",
+            "image": "shopify://shop_images/dd9-cert-safe.webp",
+            "pos": "50% 20%",
+            "words": "Safe finish",
+            "top": 58,
+            "bottom": 75,
+            "badge": "shopify://shop_images/dd9-cert-leaf.png"
+          }
+        },
+        "b4": {
+          "type": "cert",
+          "settings": {
+            "title": "CPSC and ASTM",
+            "text": "Meets U.S. mandatory crib standards, and exceeds CPSC, ASTM and Health Canada.",
+            "image": "shopify://shop_images/dd9-cert-tested.webp",
+            "pos": "60% 50%",
+            "words": "Sleep sound",
+            "top": 14,
+            "bottom": 52,
+            "badge": "shopify://shop_images/dd9-cert-astm.png"
+          }
+        },
+        "b5": {
+          "type": "cert",
+          "settings": {
+            "title": "Anti-tip kit",
+            "text": "In the box with every dresser we make, to anchor it to the wall.",
+            "image": "shopify://shop_images/dd9-cert-anchor.webp",
+            "pos": "50% 50%",
+            "words": "Steady footing",
+            "top": 17,
+            "bottom": 36,
+            "anchor": true
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "link": "shopify://pages/safety"
+      }
+    },
+    "pair": {
+      "type": "home-pair",
+      "blocks": {
+        "b1": {
+          "type": "crib",
+          "settings": {
+            "crib": "soho-baby-crib-3-in-1-convertible",
+            "dresser": "soho-5-drawer-nursery-dresser"
+          }
+        },
+        "b2": {
+          "type": "crib",
+          "settings": {
+            "crib": "lala-3-in-1-convertible-crib",
+            "dresser": "lala-big-6-drawer-dresser"
+          }
+        },
+        "b3": {
+          "type": "crib",
+          "settings": {
+            "crib": "bliss-4-in-1-convertible-crib",
+            "dresser": "bliss-6-drawer-nursery-dresser"
+          }
+        },
+        "b4": {
+          "type": "crib",
+          "settings": {
+            "crib": "spirit-8-in-1-convertible-crib",
+            "dresser": "austin-5-drawer-nursery-dresser"
+          }
+        },
+        "b5": {
+          "type": "crib",
+          "settings": {
+            "crib": "jolly-3-in-1-convertible-crib",
+            "dresser": "central-park-3-drawer-dresser"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "dressers": [
+          "soho-5-drawer-nursery-dresser",
+          "austin-5-drawer-nursery-dresser",
+          "bliss-6-drawer-nursery-dresser",
+          "merry-6-drawer-dresser",
+          "lala-big-6-drawer-dresser",
+          "central-park-3-drawer-dresser",
+          "austin-3-drawer-dresser",
+          "lala-little-3-drawer-dresser"
+        ]
+      }
+    },
+    "stages": {
+      "type": "home-stages",
+      "blocks": {
+        "b1": {
+          "type": "stage",
+          "settings": {
+            "title": "Newborn",
+            "note": "Crib · included",
+            "text": "The mattress platform lowers as they learn to stand.",
+            "image": "shopify://shop_images/dd9-stage-1.webp"
+          }
+        },
+        "b2": {
+          "type": "stage",
+          "settings": {
+            "title": "Toddler",
+            "note": "Conversion kit · $120",
+            "text": "One side comes off so they can climb in on their own.",
+            "image": "shopify://shop_images/dd9-stage-2.webp"
+          }
+        },
+        "b3": {
+          "type": "stage",
+          "settings": {
+            "title": "Day bed",
+            "note": "Same kit · nothing extra",
+            "text": "No rails at all. A seat for reading together.",
+            "image": "shopify://shop_images/dd9-stage-3.webp"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "link": "shopify://collections/baby-cribs"
+      }
+    },
+    "journal": {
+      "type": "home-journal",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "q": "What is a convertible crib?",
+            "a": "<p>A crib that grows with your baby. Every dadada crib converts to a toddler bed and beyond; some conversions need a kit that's sold separately.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "q": "Do the cribs come with a mattress?",
+            "a": "<p>No. Mattresses are sold separately, and every crib takes a US standard crib mattress, 52″ × 27.75″. Spirit also comes with its cradle mattress.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "q": "Will the toddler rail match my crib?",
+            "a": "<p>Rails are made from the same solid beech. Natural wood can shift slightly in tone with air and light, so a rail bought later may differ a little at first.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "q": "What's the crib weight limit?",
+            "a": "<p>Cribs are certified to hold up to 50 lb and comply with U.S. mandatory safety standards.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "q": "Are the finishes safe?",
+            "a": "<p>Yes. Lead-free, formaldehyde-free and phthalate-free, with no added PFAS or PFOA. Every crib is GREENGUARD Gold certified.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "blog": "dadada-daily",
+        "article_1": "dadada-daily/the-ultimate-guide-to-convertible-cribs",
+        "image_1": "shopify://shop_images/dd9-blog-1.webp",
+        "label_1": "Buying guide",
+        "article_2": "dadada-daily/behind-the-design-the-soho-crib-s-serene-new-colors",
+        "image_2": "shopify://shop_images/dd9-blog-2.webp",
+        "title_2": "The Soho Crib's Serene New Colors",
+        "label_2": "Behind the design",
+        "article_3": "dadada-daily/crib-safety-101-comparing-standards-and-certifications",
+        "image_3": "shopify://shop_images/dd9-blog-3.webp",
+        "title_3": "Crib Safety 101",
+        "label_3": "Safety"
+      }
+    },
+    "feed": {
+      "type": "home-feed",
+      "blocks": {
+        "b1": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-bliss.mp4",
+            "caption": "Her nursery reveal",
+            "product": "bliss-4-in-1-convertible-crib"
+          }
+        },
+        "b2": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-soho-build.mp4",
+            "caption": "Build day, dog supervising",
+            "product": "soho-baby-crib-3-in-1-convertible"
+          }
+        },
+        "b3": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-jolly.mp4",
+            "caption": "A jungle nursery",
+            "product": "jolly-3-in-1-convertible-crib"
+          }
+        },
+        "b4": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-soho-nursery.mp4",
+            "caption": "Leopard walls, calm crib",
+            "product": "soho-baby-crib-3-in-1-convertible"
+          }
+        },
+        "b5": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-ugc-lala.mp4",
+            "caption": "Unboxed and built together",
+            "product": "lala-3-in-1-convertible-crib"
+          }
+        },
+        "b6": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-v-soho.mp4",
+            "caption": "The Soho, up close",
+            "product": "soho-baby-crib-3-in-1-convertible"
+          }
+        },
+        "b7": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-v-lala.mp4",
+            "caption": "LaLa in natural",
+            "product": "lala-3-in-1-convertible-crib"
+          }
+        },
+        "b8": {
+          "type": "film",
+          "settings": {
+            "video": "shopify://files/videos/dd9-v-jolly.mp4",
+            "caption": "Jolly's curves",
+            "product": "jolly-3-in-1-convertible-crib"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "settings": {
+        "link": "https://instagram.com/dadadababyusa"
+      }
+    },
+    "quiz": {
+      "type": "quiz-band",
+      "settings": {
+        "link": "shopify://pages/quiz-choosing-the-perfect-baby-crib-and-nursery-dresser"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "logos",
+    "best",
+    "manifesto",
+    "films",
+    "look",
+    "safe",
+    "pair",
+    "stages",
+    "journal",
+    "feed",
+    "quiz"
+  ]
+}

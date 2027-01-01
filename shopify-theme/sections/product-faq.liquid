@@ -1,0 +1,50 @@
+{%- assign shown = 0 -%}{%- capture rows -%}{%- for block in section.blocks -%}{%- for p in block.settings.products -%}{%- if p == product -%}{%- assign shown = shown | plus: 1 -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.q | escape }}</summary><div class="acc-body">{{ block.settings.a }}</div></details>{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+{%- if shown > 0 -%}<section class="sec bg-paper" aria-labelledby="pf-h"><div class="wrap faqblock"><h2 class="disp d2 c-orange" id="pf-h">{%- render 'marks', text: section.settings.heading -%}</h2><div class="acc">{{ rows }}</div></div></section>{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product questions",
+  "presets": [
+    {
+      "name": "Product questions"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Good *to know.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "On these products"
+        },
+        {
+          "type": "text",
+          "id": "q",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "a",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

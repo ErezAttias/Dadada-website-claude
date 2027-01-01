@@ -1,0 +1,85 @@
+<section class="sec" aria-labelledby="set-h"><div class="wrap"><div class="pair rv" id="pair">
+  <div class="pair-top"><h2 class="disp d2 c-orange" id="set-h">{%- render 'marks', text: section.settings.heading -%}</h2></div>
+  <div class="mm-duo">
+    {%- for k in (0..1) -%}{%- liquid
+      assign s0 = 'Crib'
+      assign s1 = 'c'
+      assign s2 = 'crib'
+      if k == 1
+        assign s0 = 'Dr'
+        assign s1 = 'd'
+        assign s2 = 'dresser'
+      endif
+    -%}
+    <div class="mm-col" role="group" aria-label="Pick a {{ s2 }}" data-k="{{ s1 }}"><div class="mm-st"><button type="button" class="mm-ar" data-go="-1" aria-label="Previous {{ s2 }}">{% render 'svg', name: 'left' %}</button><a class="mm-it" id="mm{{ s0 }}" tabindex="-1" aria-hidden="true"></a><button type="button" class="mm-ar" data-go="1" aria-label="Next {{ s2 }}">{% render 'svg', name: 'right' %}</button></div>
+      <p class="mm-nm" aria-live="polite"><a id="mm{{ s0 }}N"></a> <span id="mm{{ s0 }}P"></span></p><div class="swatches" role="group" aria-label="{{ s2 }} finish" data-s="{{ s1 }}"></div>{%- if k == 1 -%}<p class="mm-note" id="mmNote"></p>{%- endif -%}</div>{%- endfor -%}
+  </div>
+  <div class="mm-buy"><p class="pair-price"><b id="pairNow"></b><s id="pairWas"></s></p><button type="button" class="btn btn-primary" id="addSet" data-label="{{ section.settings.button | escape }}">{{ section.settings.button | escape }}</button></div>
+  <script type="application/json" id="pairData">{"off":{{ section.settings.off }},
+  "cribs":[{%- assign sep = '' -%}{%- for block in section.blocks -%}{%- assign p = block.settings.crib -%}{%- if p != blank and p.available -%}{{ sep }}{{ p.handle | json }}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%}],
+  "dressers":[{%- assign sep = '' -%}{%- for p in section.settings.dressers -%}{%- if p.available -%}{{ sep }}{{ p.handle | json }}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%}],
+  "mates":{ {%- assign sep = '' -%}{%- for block in section.blocks -%}{%- assign p = block.settings.crib -%}{%- if p != blank and p.available -%}{{ sep }}{{ p.handle | json }}:{{ block.settings.dresser.handle | default: '' | json }}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%} },
+  "products":{ {%- assign sep = '' -%}{%- for block in section.blocks -%}{%- assign p = block.settings.crib -%}{%- if p != blank and p.available -%}{{ sep }}{%- render 'pair-product', product: p -%}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%}{%- for p in section.settings.dressers -%}{%- if p.available -%}{{ sep }}{%- render 'pair-product', product: p -%}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%} } }</script>
+</div></div></section>
+
+{% schema %}
+{
+  "name": "Matching pair",
+  "presets": [
+    {
+      "name": "Matching pair"
+    }
+  ],
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The matching pair.\n*One room, sorted.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Add the set"
+    },
+    {
+      "type": "product_list",
+      "id": "dressers",
+      "label": "Dressers",
+      "limit": 12
+    },
+    {
+      "type": "range",
+      "id": "off",
+      "label": "Saving shown, in %",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "info": "Keep at 0 unless the store really takes this off at checkout. This only changes what is shown."
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "crib",
+      "name": "Crib and its match",
+      "settings": [
+        {
+          "type": "product",
+          "id": "crib",
+          "label": "Crib"
+        },
+        {
+          "type": "product",
+          "id": "dresser",
+          "label": "Matching dresser"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

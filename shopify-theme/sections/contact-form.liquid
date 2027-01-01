@@ -1,0 +1,13 @@
+<section class="wrap-narrow" style="padding-bottom:var(--sec)">{%- form 'contact', class: 'dd-form' -%}{%- if form.posted_successfully? -%}<p class="h4" role="status">Thank you. We’ll write back soon.</p>{%- else -%}{%- if form.errors -%}<div role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+<label>Name<input type="text" name="contact[name]" autocomplete="name"></label><label>Email<input type="email" name="contact[email]" required autocomplete="email"></label><label>Order number (optional)<input type="text" name="contact[order]"></label><label>Message<textarea name="contact[body]" rows="6" required></textarea></label><button class="btn btn-primary" type="submit">Send</button>{%- endif -%}{%- endform -%}</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

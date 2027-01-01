@@ -1,0 +1,26 @@
+<section class="sec mani-sec" id="mani-sec"><div class="wrap mani"><div><h2 id="mani">{%- render 'marks', text: section.settings.heading, tag: 'em' -%}</h2></div><div class="mani-img rv">{%- render 'pic', image: section.settings.image, sizes: '(max-width: 899px) 100vw, 50vw' -%}</div></div></section>
+
+{% schema %}
+{
+  "name": "Statement",
+  "presets": [
+    {
+      "name": "Statement"
+    }
+  ],
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Text",
+      "default": "A room without a *crib*\nis not a *nursery*,\nand a nursery without\n*you* isn’t your child’s\n*home*.",
+      "info": "Stars mark the coloured words."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Picture"
+    }
+  ]
+}
+{% endschema %}

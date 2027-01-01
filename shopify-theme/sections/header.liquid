@@ -1,0 +1,276 @@
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{%- render 'icon', name: 'logo' -%}</a>
+    <nav class="nav" aria-label="Main">
+      <button type="button" id="megaBtn" aria-expanded="false" aria-controls="mega">{{ section.settings.shop_label | escape }} {% render 'svg', name: 'down' %}</button>
+      {%- for l in section.settings.menu.links -%}<a href="{{ l.url }}">{{ l.title | escape }}</a>{%- endfor -%}
+      {%- if section.settings.menu == blank -%}
+        {%- if section.settings.link_1 != blank %}<a href="{{ section.settings.link_1 }}">{{ section.settings.label_1 | escape }}</a>{% endif -%}
+        {%- if section.settings.link_2 != blank %}<a href="{{ section.settings.link_2 }}">{{ section.settings.label_2 | escape }}</a>{% endif -%}
+      {%- endif -%}
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" type="button" id="searchBtn" aria-label="{{ 'search.title' | t }}">{%- render 'icon', name: 'search' -%}</button>
+      <a class="icon-btn t-wish" href="{{ section.settings.wishlist_link | default: '/search?view=wishlist' }}" aria-label="{{ 'wishlist.title' | t }}">{%- render 'icon', name: 'heart' -%}<span class="badge-count" id="wishCount"></span></a>
+      <a class="icon-btn" href="{{ routes.cart_url }}" id="bagBtn" aria-label="{{ 'cart.title' | t }}">{%- render 'icon', name: 'bag' -%}<span class="badge-count" id="bagCount"></span></a>
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="{{ 'general.open_menu' | t }}" aria-expanded="false" aria-controls="sheet">{% render 'svg', name: 'menu' %}</button>
+    </div>
+  </div>
+  <div class="mega" id="mega" role="region" aria-label="{{ section.settings.shop_label | escape }}">
+    <div class="wrap mega-in">
+      <div class="mg-l">
+        <ul class="mg-cats" role="list">
+          {%- for block in section.blocks -%}{%- if block.type == 'category' -%}<li {{ block.shopify_attributes }}><a class="mg-cat" href="{{ block.settings.link }}" data-c="{{ block.id }}" data-all="{{ block.settings.all_label | escape }}">{{ block.settings.title | escape }}</a></li>{%- endif -%}{%- endfor -%}
+        </ul>
+        <a class="btn btn-secondary sm mg-contact" href="{{ section.settings.contact_link }}">Contact us <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+      <div class="mg-r">
+        <ul class="mg-intro">
+          {%- for block in section.blocks -%}{%- if block.type == 'photo' -%}<li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}"><img data-src="{{ block.settings.image | image_url: width: 800 }}" alt=""><span>{{ block.settings.title | escape }} <span aria-hidden="true">→</span></span></a></li>{%- endif -%}{%- endfor -%}
+        </ul>
+        {%- for block in section.blocks -%}{%- if block.type == 'category' -%}
+          <ul class="mg-grid" data-c="{{ block.id }}" hidden>
+            {%- for p in block.settings.products limit: 4 -%}
+              {%- capture kick -%}{%- render 'dd-data', handle: p.handle, key: 'kicker' -%}{%- endcapture -%}
+              {%- capture short -%}{%- render 'dd-data', handle: p.handle, key: 'short' -%}{%- endcapture -%}
+              <li><a class="mg-tile" href="{{ p.url }}"><span class="mg-pic">{%- render 'menu-pic', product: p -%}</span><b>{{ short | strip | default: p.title | escape }}</b><small>{% if kick != blank %}{{ kick | strip }} · {% endif %}{% if p.price_varies %}{{ 'product.from' | t | downcase }} {% endif %}{{ p.price_min | money_without_trailing_zeros }}</small></a></li>
+            {%- endfor -%}
+            {%- if block.settings.image -%}<li class="mg-mood"><a href="{{ block.settings.link }}"><img data-src="{{ block.settings.image | image_url: width: 700 }}" alt=""><span>{{ block.settings.all_label | escape }} <span aria-hidden="true">→</span></span></a></li>{%- endif -%}
+          </ul>
+        {%- endif -%}{%- endfor -%}
+        <a class="link" id="mgAll" href="{{ section.settings.promo_link }}">{{ section.settings.promo_label | escape }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sheet-menu" id="sheet" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}">
+  <div class="sm-top"><a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{%- render 'icon', name: 'logo' -%}</a><button class="icon-btn" type="button" data-close-sheet aria-label="{{ 'general.close_menu' | t }}">{% render 'svg', name: 'x' %}</button></div>
+  <nav aria-label="{{ 'general.menu' | t }}">
+    {%- if section.settings.phone_image -%}<a class="sm-fit" href="{{ section.settings.phone_link }}"><img data-src="{{ section.settings.phone_image | image_url: width: 800 }}" alt=""><span><small>{{ section.settings.phone_small | escape }}</small><b>{{ section.settings.phone_title | escape }}</b></span></a>{%- endif -%}
+    <div class="sm-acc">
+      {%- for block in section.blocks -%}{%- if block.type == 'category' -%}
+        {%- if block.settings.phone_products != blank -%}
+        <details><summary>{{ block.settings.title | escape }}</summary><ul>{%- for p in block.settings.phone_products -%}<li><a href="{{ p.url }}">{%- render 'product-name', product: p -%}</a></li>{%- endfor -%}<li><a class="all" href="{{ block.settings.link }}">{{ block.settings.all_label | escape }} →</a></li></ul></details>
+        {%- else -%}<a class="sm-row" href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a>{%- endif -%}
+      {%- endif -%}{%- endfor -%}
+    </div>
+    <div class="sm-acc sm-small">
+      {%- for block in section.blocks -%}{%- if block.type == 'phone_links' -%}
+        {%- if block.settings.links contains '|' -%}
+        <details {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }}</summary><ul>{%- assign rows = block.settings.links | newline_to_br | split: '<br />' -%}{%- for r in rows -%}{%- assign a = r | strip | split: '|' -%}{%- if a[1] != blank -%}<li><a href="{{ a[1] | strip | escape }}">{{ a[0] | strip | escape }}</a></li>{%- endif -%}{%- endfor -%}</ul></details>
+        {%- else -%}<a class="sm-row" {{ block.shopify_attributes }} href="{{ block.settings.links | strip | escape }}">{{ block.settings.title | escape }}</a>{%- endif -%}
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </nav>
+  <div class="sm-foot"><span>Made in Italy</span><span>GREENGUARD Gold</span></div>
+</div>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="{{ 'search.title' | t }}">
+  <div class="wrap search-in">
+    <form class="search-bar" action="{{ routes.search_url }}" method="get" role="search"><label class="sr" for="q">{{ 'search.label' | t }}</label><input id="q" name="q" type="search" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off"><button class="icon-btn" type="button" data-close-search aria-label="{{ 'general.close' | t }}">{% render 'svg', name: 'x' %}</button></form>
+    <div class="search-sugg">{%- assign sg = section.settings.suggestions | split: ',' -%}{%- for x in sg -%}<button type="button" class="filter" data-sugg="{{ x | strip | escape }}">{{ x | strip | escape }}</button>{%- endfor -%}</div>
+    <div id="searchRes">
+      {%- if section.settings.popular != blank -%}<p class="label muted" style="margin-bottom:12px">{{ section.settings.popular_title | escape }}</p><div class="search-res">{%- for p in section.settings.popular -%}<a href="{{ p.url }}"><span class="im">{%- render 'menu-pic', product: p -%}</span><b>{%- render 'product-name', product: p -%}</b><span class="small muted">{%- render 'price', product: p -%}</span></a>{%- endfor -%}</div>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header and menu",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Shop menu button",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Links next to it (menu)",
+      "info": "Leave empty to use the two links below"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Link 1 text",
+      "default": "Bundle & Save"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Link 2 text",
+      "default": "Take the quiz"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link 2"
+    },
+    {
+      "type": "text",
+      "id": "promo_label",
+      "label": "Link under the menu pictures",
+      "default": "Build a bundle and save"
+    },
+    {
+      "type": "url",
+      "id": "promo_link",
+      "label": "Its link"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact link"
+    },
+    {
+      "type": "url",
+      "id": "wishlist_link",
+      "label": "Wishlist link"
+    },
+    {
+      "type": "header",
+      "content": "Phone menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "phone_image",
+      "label": "Picture"
+    },
+    {
+      "type": "text",
+      "id": "phone_small",
+      "label": "Small line",
+      "default": "Not sure yet?"
+    },
+    {
+      "type": "text",
+      "id": "phone_title",
+      "label": "Title",
+      "default": "Take the quiz"
+    },
+    {
+      "type": "url",
+      "id": "phone_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Search panel"
+    },
+    {
+      "type": "text",
+      "id": "suggestions",
+      "label": "Suggestions, separated by commas",
+      "default": "Convertible crib, Walnut, Dresser, Toddler bed, Changing tray, Safety"
+    },
+    {
+      "type": "text",
+      "id": "popular_title",
+      "label": "List title",
+      "default": "Popular cribs"
+    },
+    {
+      "type": "product_list",
+      "id": "popular",
+      "label": "Products shown before typing",
+      "limit": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cribs"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "all_label",
+          "label": "“All” link",
+          "default": "Shop all cribs"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Tall picture"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products in the menu",
+          "limit": 4
+        },
+        {
+          "type": "product_list",
+          "id": "phone_products",
+          "label": "Products in the phone menu",
+          "limit": 20
+        }
+      ]
+    },
+    {
+      "type": "photo",
+      "name": "Opening picture",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cribs"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "phone_links",
+      "name": "Phone menu links",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Help"
+        },
+        {
+          "type": "textarea",
+          "id": "links",
+          "label": "Links",
+          "info": "One per line: Shipping | /pages/shipping. Or a single address for one plain link."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

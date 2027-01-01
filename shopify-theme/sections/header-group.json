@@ -1,0 +1,247 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement",
+      "blocks": {
+        "b1": {
+          "type": "message",
+          "settings": {
+            "text": "Free shipping to the 48 states"
+          }
+        },
+        "b2": {
+          "type": "message",
+          "settings": {
+            "text": "Ships in 1 business day"
+          }
+        },
+        "b3": {
+          "type": "message",
+          "settings": {
+            "text": "14-day returns"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "b1": {
+          "type": "category",
+          "settings": {
+            "title": "Cribs",
+            "link": "shopify://collections/baby-cribs",
+            "all_label": "Shop all cribs",
+            "image": "shopify://shop_images/dd9-mood-cribs.webp",
+            "products": [
+              "soho-baby-crib-3-in-1-convertible",
+              "lala-3-in-1-convertible-crib",
+              "bliss-4-in-1-convertible-crib",
+              "spirit-8-in-1-convertible-crib"
+            ],
+            "phone_products": [
+              "soho-baby-crib-3-in-1-convertible",
+              "lala-3-in-1-convertible-crib",
+              "bliss-4-in-1-convertible-crib",
+              "spirit-8-in-1-convertible-crib",
+              "jolly-3-in-1-convertible-crib"
+            ]
+          }
+        },
+        "b2": {
+          "type": "category",
+          "settings": {
+            "title": "Dressers",
+            "link": "shopify://collections/dresser",
+            "all_label": "Shop all dressers",
+            "image": "shopify://shop_images/dd9-mood-dressers.webp",
+            "products": [
+              "merry-6-drawer-dresser",
+              "bliss-6-drawer-nursery-dresser",
+              "lala-big-6-drawer-dresser",
+              "soho-5-drawer-nursery-dresser"
+            ],
+            "phone_products": [
+              "soho-5-drawer-nursery-dresser",
+              "austin-5-drawer-nursery-dresser",
+              "bliss-6-drawer-nursery-dresser",
+              "merry-6-drawer-dresser",
+              "lala-big-6-drawer-dresser",
+              "central-park-3-drawer-dresser",
+              "austin-3-drawer-dresser",
+              "lala-little-3-drawer-dresser"
+            ]
+          }
+        },
+        "b3": {
+          "type": "category",
+          "settings": {
+            "title": "Toddler & kids",
+            "link": "shopify://collections/toddler-furniture-dadada",
+            "all_label": "Shop toddler & kids",
+            "image": "shopify://shop_images/dd9-mood-kids.webp",
+            "products": [
+              "muse-toddler-bed",
+              "muse-bookshelf",
+              "fun-bed-twin-bed",
+              "crib-conversion-kit-toddler-bed-rails-1"
+            ],
+            "phone_products": [
+              "muse-toddler-bed",
+              "muse-bookshelf",
+              "fun-bed-twin-bed",
+              "crib-conversion-kit-toddler-bed-rails-1"
+            ]
+          }
+        },
+        "b4": {
+          "type": "category",
+          "settings": {
+            "title": "Nursery sets",
+            "link": "shopify://collections/bundle-save",
+            "all_label": "Shop all sets",
+            "image": "shopify://shop_images/dd9-mood-sets.webp",
+            "products": [
+              "harmony-bundle",
+              "the-signature-bundle",
+              "bliss-crib-walnut-dresser-bundle",
+              "soho-merry-set"
+            ],
+            "phone_products": [
+              "harmony-bundle",
+              "the-signature-bundle",
+              "bliss-crib-walnut-dresser-bundle",
+              "soho-merry-set"
+            ]
+          }
+        },
+        "b5": {
+          "type": "category",
+          "settings": {
+            "title": "Finishing touches",
+            "link": "shopify://collections/nursery-essentials",
+            "all_label": "Shop all finishing touches",
+            "image": "shopify://shop_images/dd9-mood-touches.webp",
+            "products": [
+              "moonlight-crib-mattress",
+              "storage-baskets",
+              "changing-trays",
+              "moses-basket-with-organic-cotton-double-gauze-bedding-set"
+            ],
+            "phone_products": [
+              "moonlight-crib-mattress",
+              "crib-mattress",
+              "storage-baskets",
+              "changing-trays",
+              "changing-tray-for-soho-chicago-dressers",
+              "changing-tray-for-lala-little-dresser",
+              "moses-basket-with-organic-cotton-double-gauze-bedding-set",
+              "dadada-gift-card"
+            ]
+          }
+        },
+        "b6": {
+          "type": "photo",
+          "settings": {
+            "title": "Cribs",
+            "image": "shopify://shop_images/dd9-menu-cribs.webp",
+            "link": "shopify://collections/baby-cribs"
+          }
+        },
+        "b7": {
+          "type": "photo",
+          "settings": {
+            "title": "Dressers",
+            "image": "shopify://shop_images/dd9-menu-dressers.webp",
+            "link": "shopify://collections/dresser"
+          }
+        },
+        "b8": {
+          "type": "photo",
+          "settings": {
+            "title": "Bundle & Save",
+            "image": "shopify://shop_images/dd9-menu-bundle.webp",
+            "link": "shopify://collections/bundle-save"
+          }
+        },
+        "b9": {
+          "type": "phone_links",
+          "settings": {
+            "title": "Shop by need",
+            "links": "Compare cribs | /pages/crib-comparison-chart\nCompare dressers | /pages/dresser-comparison-chart\nToddler conversion kit | /products/crib-conversion-kit-toddler-bed-rails-1\nGift card | /products/dadada-gift-card\nSale | /collections/clearance"
+          }
+        },
+        "b10": {
+          "type": "phone_links",
+          "settings": {
+            "title": "Help",
+            "links": "Shipping | /pages/shipping\nReturns | /pages/return-policy\nAssembly | /pages/assembly-instructions\nContact | /pages/contact"
+          }
+        },
+        "b11": {
+          "type": "phone_links",
+          "settings": {
+            "title": "Journal",
+            "links": "/blogs/dadada-daily"
+          }
+        },
+        "b12": {
+          "type": "phone_links",
+          "settings": {
+            "title": "Why dadada",
+            "links": "/pages/our-story"
+          }
+        },
+        "b13": {
+          "type": "phone_links",
+          "settings": {
+            "title": "Wishlist",
+            "links": "/search?view=wishlist"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13"
+      ],
+      "settings": {
+        "link_1": "shopify://collections/bundle-save",
+        "link_2": "shopify://pages/quiz-choosing-the-perfect-baby-crib-and-nursery-dresser",
+        "promo_link": "shopify://collections/bundle-save",
+        "contact_link": "shopify://pages/contact",
+        "phone_image": "shopify://shop_images/dd9-menu-quiz.webp",
+        "phone_link": "shopify://pages/quiz-choosing-the-perfect-baby-crib-and-nursery-dresser",
+        "popular": [
+          "soho-baby-crib-3-in-1-convertible",
+          "lala-3-in-1-convertible-crib",
+          "bliss-4-in-1-convertible-crib",
+          "spirit-8-in-1-convertible-crib",
+          "jolly-3-in-1-convertible-crib"
+        ]
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

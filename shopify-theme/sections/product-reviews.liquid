@@ -1,0 +1,33 @@
+{%- capture short -%}{%- render 'dd-data', handle: product.handle, key: 'short' -%}{%- endcapture -%}
+{%- if product.metafields.reviews.rating_count.value > 0 or request.design_mode -%}
+<section class="sec bg-paper" id="reviews" aria-labelledby="rv-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rv-h">Parents on <b>{{ short | strip | default: product.title | escape }}.</b></h2>{%- if section.settings.link != blank -%}<a class="btn btn-secondary sm" href="{{ section.settings.link }}">All dadada reviews</a>{%- endif -%}</div>
+{%- for block in section.blocks -%}{%- render block -%}{%- endfor -%}</div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "presets": [
+    {
+      "name": "Product reviews"
+    }
+  ],
+  "settings": [
+    {
+      "type": "url",
+      "id": "link",
+      "label": "All reviews link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}

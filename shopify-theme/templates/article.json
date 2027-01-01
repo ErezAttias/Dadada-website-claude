@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {}
+    },
+    "band": {
+      "type": "quiz-band",
+      "settings": {
+        "link": "shopify://pages/quiz-choosing-the-perfect-baby-crib-and-nursery-dresser"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "band"
+  ]
+}

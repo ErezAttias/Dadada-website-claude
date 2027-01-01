@@ -1,0 +1,20 @@
+<header class="wrap page-head"><h1 class="disp d2">{{ 'cart.title' | t }}</h1></header>
+<section class="wrap-narrow" style="padding-bottom:var(--sec)">
+{%- if cart.item_count == 0 -%}<div class="empty"><p class="h4" style="color:var(--ink)">{{ 'cart.empty' | t }}</p><p>{{ 'cart.empty_sub' | t }}</p><a class="btn btn-primary" href="{{ settings.cribs_collection.url | default: routes.all_products_collection_url }}">{{ 'cart.shop_cribs' | t }}</a></div>
+{%- else -%}<form action="{{ routes.cart_url }}" method="post">
+{%- for l in cart.items -%}<div class="line-item"><a class="li-img" href="{{ l.url }}"><img src="{{ l.image | image_url: width: 200 }}" alt="" width="84" height="84"></a><div><a class="li-name" href="{{ l.url }}">{{ l.product.title | escape }}</a>{%- unless l.product.has_only_default_variant -%}<div class="li-meta">{{ l.variant.title | escape }}</div>{%- endunless -%}{%- for p in l.properties -%}{%- assign h = p.first | slice: 0 -%}{%- if p.last != blank and h != '_' -%}<div class="li-meta">{{ p.first | escape }}: {{ p.last | escape }}</div>{%- endif -%}{%- endfor -%}{%- for d in l.line_level_discount_allocations -%}<div class="li-meta li-off">{{ d.discount_application.title | escape }} −{{ d.amount | money_without_trailing_zeros }}</div>{%- endfor -%}<label class="small">Qty <input class="qty-in" type="number" name="updates[]" value="{{ l.quantity }}" min="0" aria-label="{{ 'product.quantity' | t: name: l.product.title | escape }}"></label> <a class="li-remove" href="{{ l.url_to_remove }}">{{ 'cart.remove' | t }}</a></div><b class="price">{{ l.final_line_price | money_without_trailing_zeros }}</b></div>{%- endfor -%}
+{%- for d in cart.cart_level_discount_applications -%}<div class="sum-row"><span>{{ d.title | escape }}</span><span>−{{ d.total_allocated_amount | money_without_trailing_zeros }}</span></div>{%- endfor -%}
+<div class="sum-row total"><span>{{ 'cart.total' | t }}</span><span class="price">{{ cart.total_price | money_without_trailing_zeros }}</span></div><p class="small muted">{{ 'cart.note' | t }}</p>
+{%- for block in section.blocks -%}{%- render block -%}{%- endfor -%}
+<div class="row mt-m cart-btns"><button class="btn btn-secondary" type="submit" name="update">{{ 'cart.update' | t }}</button><button class="btn btn-primary" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button></div></form>{%- endif -%}</section>
+
+{% schema %}
+{
+  "name": "Bag",
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

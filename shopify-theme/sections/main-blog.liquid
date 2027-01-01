@@ -1,0 +1,17 @@
+{%- paginate blog.articles by 12 -%}<header class="wrap page-head"><h1 class="disp d2">{%- render 'marks', text: section.settings.heading -%}</h1></header>
+<section class="wrap" style="padding-bottom:var(--sec)"><div class="jgrid">{%- for a in blog.articles -%}{%- render 'journal-card', article: a -%}{%- endfor -%}</div>{%- render 'pagination', paginate: paginate -%}</section>{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Journal",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The *journal.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    }
+  ]
+}
+{% endschema %}

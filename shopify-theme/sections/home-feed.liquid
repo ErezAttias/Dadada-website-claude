@@ -1,0 +1,58 @@
+<section class="sec feed-sec" id="feedSec" aria-labelledby="feed-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="feed-h">{%- render 'marks', text: section.settings.heading -%}</h2><a class="link" href="{{ section.settings.link }}" target="_blank" rel="noopener">{{ section.settings.link_label | escape }}</a></div>
+  <div class="feed" id="feed">{%- for block in section.blocks -%}{%- if block.settings.video -%}<figure class="ft" hidden {{ block.shopify_attributes }}>{%- render 'video-tag', video: block.settings.video, label: block.settings.caption -%}<figcaption><span>{{ block.settings.caption | escape }}</span>{%- assign p = block.settings.product -%}{%- if p != blank -%}{%- capture sh -%}{%- render 'dd-data', handle: p.handle, key: 'short' -%}{%- endcapture -%}<a href="{{ p.url }}">Shop {{ sh | strip | default: p.title }} <span aria-hidden="true">→</span></a>{%- endif -%}</figcaption></figure>{%- endif -%}{%- endfor -%}</div>
+  <div class="feed-end" id="feedEnd"><button class="btn btn-secondary" type="button" id="feedMore">Load more</button><a class="btn btn-primary" id="feedLink" href="{{ section.settings.link }}" target="_blank" rel="noopener" hidden>See more on Instagram</a><span class="sr" id="feedMsg" aria-live="polite"></span></div></div></section>
+
+{% schema %}
+{
+  "name": "Film feed",
+  "presets": [
+    {
+      "name": "Film feed"
+    }
+  ],
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Scroll *their nurseries.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "default": "@dadadababyusa"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "max_blocks": 24,
+  "blocks": [
+    {
+      "type": "film",
+      "name": "Film",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Film"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

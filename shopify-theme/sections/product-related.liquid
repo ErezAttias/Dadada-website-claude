@@ -1,0 +1,54 @@
+{%- liquid
+  capture ptype
+    render 'dd-data', handle: product.handle, key: 'type'
+  endcapture
+  assign ptype = ptype | strip
+  assign col = product.collections.first
+  if ptype == 'crib' and section.settings.cribs != blank
+    assign col = section.settings.cribs
+  elsif ptype == 'dresser' and section.settings.dressers != blank
+    assign col = section.settings.dressers
+  endif
+  assign n = 0
+-%}
+{%- if col != blank -%}<section class="sec rl-sec" aria-labelledby="rl-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rl-h">{%- render 'marks', text: section.settings.heading -%}</h2>{%- if ptype == 'crib' and section.settings.compare != blank -%}<a class="link" href="{{ section.settings.compare }}">Compare all cribs</a>{%- endif -%}</div><div class="pgrid">{%- for p in col.products limit: 12 -%}{%- if n < 4 and p != product and p.available -%}{%- assign d = n | times: 0.05 -%}{%- render 'product-card', product: p, delay: d -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}</div></div></section>{%- endif -%}
+
+{% schema %}
+{
+  "name": "You might also like",
+  "presets": [
+    {
+      "name": "You might also like"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You might *also like.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "collection",
+      "id": "cribs",
+      "label": "Cribs"
+    },
+    {
+      "type": "collection",
+      "id": "dressers",
+      "label": "Dressers"
+    },
+    {
+      "type": "url",
+      "id": "compare",
+      "label": "Compare cribs link"
+    }
+  ]
+}
+{% endschema %}

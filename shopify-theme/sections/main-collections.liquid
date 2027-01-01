@@ -1,0 +1,7 @@
+<header class="wrap page-head"><h1 class="disp d2">{{ page_title | escape }}</h1></header><section class="wrap" style="padding-bottom:var(--sec)"><div class="pgrid">{%- for c in collections -%}{%- if c.products_count > 0 -%}<a class="ccard" href="{{ c.url }}"><span class="ccard-im">{%- assign im = c.image | default: c.products.first.featured_image -%}<img src="{{ im | image_url: width: 700 }}" alt="" loading="lazy"></span><span class="ccard-body"><b class="ccard-name">{{ c.title | escape }}</b></span></a>{%- endif -%}{%- endfor -%}</div></section>
+
+{% schema %}
+{
+  "name": "All collections"
+}
+{% endschema %}

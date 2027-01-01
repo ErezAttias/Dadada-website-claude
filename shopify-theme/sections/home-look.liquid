@@ -1,0 +1,165 @@
+<section class="stl" id="stl" aria-roledescription="carousel" aria-labelledby="stl-h">
+  <div class="stl-head"><h2 class="sr" id="stl-h">Shop the look</h2><p>{{ section.settings.hint | escape }}</p></div>
+  <div class="stl-track" id="stlTrack">
+    {%- for block in section.blocks -%}{%- assign room = forloop.index -%}
+    <div class="stl-room" role="group" aria-roledescription="slide" aria-label="{{ room }} of {{ section.blocks.size }}: {{ block.settings.name | escape }}" data-name="{{ block.settings.name | escape }}"{% unless forloop.first %} aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+      <picture>{%- if block.settings.image_phone -%}<source media="(max-width: 720px)" srcset="{{ block.settings.image_phone | image_url: width: 1000 }}">{%- endif -%}{%- render 'pic', image: block.settings.image -%}</picture>
+      <div class="hots{% if block.settings.wide %} wide{% endif %}">
+      {%- for n in (1..3) -%}{%- assign pk = 'product_' | append: n -%}{%- assign p = block.settings[pk] -%}{%- if p != blank -%}
+        {%- liquid
+          assign kf = 'finish_' | append: n
+          assign kx = 'pos_' | append: n
+          assign km = 'phone_' | append: n
+          assign want = block.settings[kf] | handleize
+          assign v = p.selected_or_first_available_variant
+          for x in p.variants
+            assign xf = x.title | handleize
+            if xf == want and x.available
+              assign v = x
+            endif
+          endfor
+          assign xy = block.settings[kx] | split: ','
+          assign mxy = block.settings[km] | default: block.settings[kx] | split: ','
+          assign vf = v.title | handleize
+          capture c
+            render 'dd-cut', handle: p.handle, finish: vf
+          endcapture
+          if c != blank
+            assign src = c | strip | split: '|' | first | asset_url
+          else
+            assign src = v.featured_image | default: p.featured_image | image_url: width: 300
+          endif
+        -%}
+        <button type="button" class="hot" style="--x:{{ xy[0] | strip }}%;--y:{{ xy[1] | strip }}%;--mx:{{ mxy[0] | strip }}%;--my:{{ mxy[1] | strip }}%" data-img="{{ src }}" data-name="{% render 'product-name', product: p %}" data-fin="{% unless p.has_only_default_variant %}{{ v.title | escape }}{% endunless %}" data-price="{{ v.price | money_without_trailing_zeros | escape }}" data-vid="{% if v.available %}{{ v.id }}{% endif %}" data-url="{{ v.url }}" aria-label="{% render 'product-name', product: p %}" aria-expanded="false"{% unless forloop.parentloop.first %} tabindex="-1"{% endunless %}></button>
+      {%- endif -%}{%- endfor -%}
+      </div>
+    </div>{%- endfor -%}
+  </div>
+  <div class="hot-card" id="hotCard" hidden></div>
+  <div class="stl-ui"><span class="stl-cap" aria-live="polite"><span class="n" id="stlNum">01 / 0{{ section.blocks.size }}</span><span id="stlName">{{ section.blocks[0].settings.name | escape }}</span></span><div class="stl-arrows"><button type="button" class="round" id="stlPrev" aria-label="{{ 'general.previous' | t }}">{% render 'svg', name: 'left' %}</button><button type="button" class="round" id="stlNext" aria-label="{{ 'general.next' | t }}">{% render 'svg', name: 'right' %}</button></div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the look",
+  "presets": [
+    {
+      "name": "Shop the look"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "hint",
+      "label": "Hint",
+      "default": "Pick a dot to see the piece"
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Soho nursery"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_phone",
+          "label": "Picture for phones"
+        },
+        {
+          "type": "checkbox",
+          "id": "wide",
+          "label": "Very wide picture",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Dot 1"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "finish_1",
+          "label": "Finish"
+        },
+        {
+          "type": "text",
+          "id": "pos_1",
+          "label": "Position: from left %, from top %",
+          "default": "50, 60"
+        },
+        {
+          "type": "text",
+          "id": "phone_1",
+          "label": "Position on phones"
+        },
+        {
+          "type": "header",
+          "content": "Dot 2"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "finish_2",
+          "label": "Finish"
+        },
+        {
+          "type": "text",
+          "id": "pos_2",
+          "label": "Position: from left %, from top %",
+          "default": "50, 60"
+        },
+        {
+          "type": "text",
+          "id": "phone_2",
+          "label": "Position on phones"
+        },
+        {
+          "type": "header",
+          "content": "Dot 3"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "finish_3",
+          "label": "Finish"
+        },
+        {
+          "type": "text",
+          "id": "pos_3",
+          "label": "Position: from left %, from top %",
+          "default": "50, 60"
+        },
+        {
+          "type": "text",
+          "id": "phone_3",
+          "label": "Position on phones"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

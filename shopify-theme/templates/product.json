@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "b1": {
+          "type": "award",
+          "settings": {
+            "product": "soho-baby-crib-3-in-1-convertible",
+            "awards": "Best Modern Crib · Babylist 2023\nMost Stylish Crib · ABC 15"
+          }
+        },
+        "b2": {
+          "type": "sets",
+          "settings": {
+            "for": [
+              "soho-baby-crib-3-in-1-convertible"
+            ],
+            "with": [
+              "harmony-bundle",
+              "the-signature-bundle"
+            ]
+          }
+        },
+        "b3": {
+          "type": "sets",
+          "settings": {
+            "for": [
+              "soho-5-drawer-nursery-dresser"
+            ],
+            "with": [
+              "harmony-bundle"
+            ]
+          }
+        },
+        "b4": {
+          "type": "sets",
+          "settings": {
+            "for": [
+              "austin-5-drawer-nursery-dresser"
+            ],
+            "with": [
+              "the-signature-bundle"
+            ]
+          }
+        },
+        "b5": {
+          "type": "sets",
+          "settings": {
+            "for": [
+              "bliss-4-in-1-convertible-crib"
+            ],
+            "with": [
+              "bliss-crib-walnut-dresser-bundle"
+            ]
+          }
+        },
+        "b6": {
+          "type": "pairs",
+          "settings": {
+            "for": [
+              "soho-baby-crib-3-in-1-convertible",
+              "lala-3-in-1-convertible-crib",
+              "bliss-4-in-1-convertible-crib",
+              "spirit-8-in-1-convertible-crib"
+            ],
+            "with": [
+              "crib-conversion-kit-toddler-bed-rails-1",
+              "moonlight-crib-mattress",
+              "organic-cotton-muslin-crib-sheet-driftwood"
+            ]
+          }
+        },
+        "b7": {
+          "type": "pairs",
+          "settings": {
+            "for": [
+              "jolly-3-in-1-convertible-crib"
+            ],
+            "with": [
+              "crib-conversion-kit-for-jolly-crib-toddler-bed-rail",
+              "moonlight-crib-mattress",
+              "organic-cotton-muslin-crib-sheet-driftwood"
+            ]
+          }
+        },
+        "b8": {
+          "type": "pairs",
+          "settings": {
+            "for": [
+              "soho-5-drawer-nursery-dresser",
+              "bliss-6-drawer-nursery-dresser",
+              "merry-6-drawer-dresser"
+            ],
+            "with": [
+              "changing-tray-for-soho-chicago-dressers",
+              "storage-baskets"
+            ]
+          }
+        },
+        "b9": {
+          "type": "pairs",
+          "settings": {
+            "for": [
+              "austin-5-drawer-nursery-dresser",
+              "austin-3-drawer-dresser",
+              "central-park-3-drawer-dresser",
+              "lala-big-6-drawer-dresser"
+            ],
+            "with": [
+              "changing-trays",
+              "storage-baskets"
+            ]
+          }
+        },
+        "b10": {
+          "type": "pairs",
+          "settings": {
+            "for": [
+              "lala-little-3-drawer-dresser"
+            ],
+            "with": [
+              "changing-tray-for-lala-little-dresser",
+              "storage-baskets"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "settings": {
+        "cribs": "baby-cribs",
+        "dressers": "dresser",
+        "asm_link": "https://www.taskrabbit.com/partner/dadadababy"
+      }
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "blocks": {
+        "b1": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ],
+      "settings": {
+        "link": "shopify://pages/reviews"
+      }
+    },
+    "stages": {
+      "type": "product-stages",
+      "blocks": {
+        "b1": {
+          "type": "stage",
+          "settings": {
+            "title": "Crib",
+            "text": "Birth to about 2 · up to 35 in tall"
+          }
+        },
+        "b2": {
+          "type": "stage",
+          "settings": {
+            "title": "Toddler bed",
+            "text": "1.5 to 2.5 years · with the toddler rail"
+          }
+        },
+        "b3": {
+          "type": "stage",
+          "settings": {
+            "title": "Daybed",
+            "text": "2.5 to 5 years · up to 50 lb"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "products": [
+          "soho-baby-crib-3-in-1-convertible"
+        ],
+        "link": "shopify://products/crib-conversion-kit-toddler-bed-rails-1"
+      }
+    },
+    "photos": {
+      "type": "product-photos",
+      "blocks": {
+        "b1": {
+          "type": "set",
+          "settings": {
+            "product": "soho-baby-crib-3-in-1-convertible",
+            "image_1": "shopify://shop_images/dd9-soho-keys.webp",
+            "image_2": "shopify://shop_images/dd9-soho-laptop.webp",
+            "image_3": "shopify://shop_images/dd9-soho-records.webp",
+            "image_4": "shopify://shop_images/dd9-soho-erva.webp",
+            "image_5": "shopify://shop_images/dd9-look-soho.webp",
+            "image_6": "shopify://shop_images/dd9-blog-3.webp"
+          }
+        }
+      },
+      "block_order": [
+        "b1"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "product-faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "products": [
+              "soho-baby-crib-3-in-1-convertible"
+            ],
+            "q": "Which mattress fits?",
+            "a": "<p>Any US standard crib mattress, 52″ × 28″. Leave no more than two fingers' width (about one inch) between the mattress and the crib side.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "products": [
+              "soho-baby-crib-3-in-1-convertible"
+            ],
+            "q": "Is the toddler bed kit included?",
+            "a": "<p>No. The toddler rail is sold separately for $120 and comes in matching finishes.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "products": [
+              "soho-baby-crib-3-in-1-convertible"
+            ],
+            "q": "How long does assembly take?",
+            "a": "<p>About 30 minutes. Tools and printed instructions are in the box, and assembly videos are online.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "products": [
+              "soho-baby-crib-3-in-1-convertible"
+            ],
+            "q": "When will it arrive?",
+            "a": "<p>It ships in one business day, free to the contiguous 48 states.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "products": [
+              "soho-baby-crib-3-in-1-convertible"
+            ],
+            "q": "What does the warranty cover?",
+            "a": "<p>Two years against manufacturing defects, for the original purchaser from an authorized retailer.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {}
+    },
+    "related": {
+      "type": "product-related",
+      "settings": {
+        "cribs": "baby-cribs",
+        "dressers": "dresser",
+        "compare": "shopify://pages/crib-comparison-chart"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "stages",
+    "photos",
+    "faq",
+    "related"
+  ]
+}

@@ -270,6 +270,7 @@
       var nm = $("#pdFin", root); if (nm) nm.textContent = cur.title;
       var pre = $("#pdPre", root); if (pre) pre.hidden = !cur.pre;
       $("#pdId", root).value = cur.id;
+      var one = $("#pkOne", root); if (one) one.textContent = money(cur.price);
     }
     function pick() {
       var sel = $$("[data-opt]", root).map(function (g) { var b = $('[aria-pressed="true"]', g); return b ? b.dataset.v : g.value; });

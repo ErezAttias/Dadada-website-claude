@@ -1,0 +1,135 @@
+<section class="sec info" aria-labelledby="jr-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="jr-h">{%- render 'marks', text: section.settings.heading -%}</h2><a class="link" href="{{ section.settings.blog.url }}">{{ 'blog.all' | t }}</a></div><div class="jgrid scroll">
+  {%- for i in (1..3) -%}{%- assign a = 'article_' | append: i -%}{%- assign im = 'image_' | append: i -%}{%- assign t = 'title_' | append: i -%}{%- assign l = 'label_' | append: i -%}{%- assign d = forloop.index0 | times: 0.07 -%}{%- assign art = section.settings[a] | default: section.settings.blog.articles[forloop.index0] -%}{%- if art != blank -%}{%- render 'journal-card', article: art, image: section.settings[im], title: section.settings[t], label: section.settings[l], delay: d -%}{%- endif -%}{%- endfor -%}</div></div>
+  {%- if section.blocks.size > 0 -%}<div class="wrap faqblock"><div class="stack" style="--s:10px"><h3 class="fq-h" id="fq-h">{%- render 'marks', text: section.settings.faq_heading -%}</h3><p class="muted">{{ section.settings.faq_text | escape | newline_to_br }}</p></div><div class="acc">{%- for block in section.blocks -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.q | escape }}</summary><div class="acc-body">{{ block.settings.a }}</div></details>{%- endfor -%}</div></div>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Journal and questions",
+  "presets": [
+    {
+      "name": "Journal and questions"
+    }
+  ],
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Read up. *Rest easy.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "header",
+      "content": "Story 1"
+    },
+    {
+      "type": "article",
+      "id": "article_1",
+      "label": "Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Picture (optional)"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Shorter title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Label"
+    },
+    {
+      "type": "header",
+      "content": "Story 2"
+    },
+    {
+      "type": "article",
+      "id": "article_2",
+      "label": "Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Picture (optional)"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Shorter title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Label"
+    },
+    {
+      "type": "header",
+      "content": "Story 3"
+    },
+    {
+      "type": "article",
+      "id": "article_3",
+      "label": "Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Picture (optional)"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Shorter title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Label"
+    },
+    {
+      "type": "header",
+      "content": "Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "faq_heading",
+      "label": "Heading",
+      "default": "Good questions,\n*honest answers.*"
+    },
+    {
+      "type": "textarea",
+      "id": "faq_text",
+      "label": "Text",
+      "default": "Mattresses, conversions, delivery:\nwhat parents ask us before they buy."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "q",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "a",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
