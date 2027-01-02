@@ -32,6 +32,12 @@
   elsif ptype == 'dresser' and settings.dressers_collection != blank
     assign parent_url = settings.dressers_collection.url
     assign parent_title = 'Dressers'
+  elsif ptype == 'kids' and collections['toddler-furniture-dadada'] != blank
+    assign parent_url = collections['toddler-furniture-dadada'].url
+    assign parent_title = 'Toddler & kids'
+  elsif ptype == 'touch' and collections['nursery-essentials'] != blank
+    assign parent_url = collections['nursery-essentials'].url
+    assign parent_title = 'Finishing touches'
   endif
 -%}
 <div id="pdp" data-section="{{ section.id }}">
@@ -46,10 +52,9 @@
     {%- for block in section.blocks -%}{%- if block.type == 'award' and block.settings.product == product -%}<ul class="pd-awards" role="list" {{ block.shopify_attributes }}>{%- assign aw = block.settings.awards | newline_to_br | split: '<br />' -%}{%- for a in aw -%}<li>{{ a | strip | escape }}</li>{%- endfor -%}</ul>{%- endif -%}{%- endfor -%}
     {%- assign bd = '' -%}{%- if ptype == 'crib' -%}{%- assign bd = section.settings.badges_crib -%}{%- elsif ptype == 'dresser' -%}{%- assign bd = section.settings.badges_dresser -%}{%- endif -%}
     {%- if bd != blank -%}<ul class="pd-badges" role="list">{%- assign rows = bd | newline_to_br | split: '<br />' -%}{%- for r in rows -%}{%- assign a = r | strip | split: '|' -%}<li><span class="pd-bi pd-bi-{{ a[0] | strip }}" aria-hidden="true"></span>{{ a[1] | strip | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
-    {%- form 'product', product, id: 'pdForm', class: 'pd-form' -%}
+    <div class="pd-form">
     <div class="buy-meta"><span id="pdPrice">{%- render 'price', variant: cur -%}</span></div>
-    {%- if settings.afterpay and cart.currency.iso_code == shop.currency -%}<div class="ap-terms"><square-placement id="pdAp" data-mpid="{{ shop.permanent_domain }}" data-platform="shopify-snippet" data-consumer-locale="{{ localization.language.iso_code | slice: 0, 2 }}_{{ localization.country.iso_code }}" data-currency="{{ cart.currency.iso_code }}" data-amount="{{ cur.price | divided_by: 100.0 }}" data-page-type="product" data-size="sm" data-logo-type="compact-badge" data-payment-amount-is-bold="true" data-show-if-outside-limits="true" data-show-lower-limit="false" data-show-upper-limit="true"></square-placement></div><script src="https://static.afterpay.com/shopify-afterpay-javascript.js" async></script>{%- else -%}<div class="ap-terms">{{ form | payment_terms }}</div>{%- endif -%}
-    <input type="hidden" name="id" id="pdId" value="{{ cur.id }}">
+    {%- if settings.afterpay and cart.currency.iso_code == shop.currency -%}<div class="ap-terms"><square-placement id="pdAp" data-mpid="{{ shop.permanent_domain }}" data-platform="shopify-snippet" data-consumer-locale="{{ localization.language.iso_code | slice: 0, 2 }}_{{ localization.country.iso_code }}" data-currency="{{ cart.currency.iso_code }}" data-amount="{{ cur.price | divided_by: 100.0 }}" data-page-type="product" data-size="sm" data-logo-type="compact-badge" data-payment-amount-is-bold="true" data-show-if-outside-limits="true" data-show-lower-limit="false" data-show-upper-limit="true"></square-placement></div><script src="https://static.afterpay.com/shopify-afterpay-javascript.js" async></script>{%- endif -%}
 {%- render 'pd-options', product: product, cur: cur -%}
     {%- liquid
       assign offers = blank
@@ -69,8 +74,10 @@
 {%- render 'pd-sets', product: product, cur: cur, sets: sets, ptype: ptype, pname: pname -%}
 {%- render 'pd-addons', product: product, offers: offers -%}
     <p class="small" id="pdPre" hidden>{{ section.settings.preorder | escape }}</p>
+    {%- comment -%} The form holds the buy button alone: the store's pre-order app labels the first button it finds in the form. {%- endcomment -%}
+    {%- form 'product', product, id: 'pdForm' -%}<input type="hidden" name="id" id="pdId" value="{{ cur.id }}">{%- unless settings.afterpay and cart.currency.iso_code == shop.currency -%}<div class="ap-terms">{{ form | payment_terms }}</div>{%- endunless -%}
     <div class="buy-row"><button type="submit" class="btn btn-primary lg" id="pdAdd"{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}{{ 'product.add' | t }} · {{ cur.price | money_without_trailing_zeros }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>{%- render 'wish-button', product: product -%}</div>
-    {%- endform -%}
+    {%- endform -%}</div>
     {%- if ptype == 'crib' or ptype == 'dresser' or ptype == 'kids' -%}<p class="buy-perks">{% if ptype == 'crib' %}{{ section.settings.perks_crib | escape }}{% else %}{{ section.settings.perks | escape }}{% endif %}</p>
     {%- if section.settings.asm_title != blank -%}<div class="asm"><span class="asm-ic" aria-hidden="true">{% render 'svg', name: 'box' %}</span><div><b>{{ section.settings.asm_title | escape }}</b><span>{{ section.settings.asm_text | escape }}</span></div><a class="link" href="{{ section.settings.asm_link }}" target="_blank" rel="noopener">How it works</a></div>{%- endif -%}{%- endif -%}
 {%- render 'pd-accordion', product: product, short: short -%}

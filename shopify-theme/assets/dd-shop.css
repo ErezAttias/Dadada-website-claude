@@ -90,11 +90,11 @@ a.li-remove { font-size: 13px; text-decoration: underline; margin-inline-start: 
 
 .gal-main img:not(.photo) { mix-blend-mode: normal; }
 .pcard-media.is-photo { background: var(--paper); } .pcard-media.is-photo > img:not(.life) { mix-blend-mode: multiply; }
-.pcard:has(.is-photo) .pcard-kick:not(:empty) { background: var(--white); border-radius: 99px; padding: 4px 10px; margin: -4px 0 0 -6px; right: auto; }
+.template-collection .pcard:has(.is-photo) .pcard-kick:not(:empty) { background: var(--white); border-radius: 99px; padding: 4px 10px; margin: -4px 0 0 -6px; right: auto; }
 .bag-set { display: grid; gap: 2px; margin-top: 16px; padding: 14px 16px; border-radius: var(--r); background: var(--paper); font-size: 14px; } .bag-set span { color: var(--ink-2); }
 .sf-more h2::first-letter, .sf-more h3::first-letter { text-transform: uppercase; } .sf-more h2, .sf-more h3 { display: block; }
 @media (max-width: 720px) { .stores { grid-template-columns: 1fr 1fr; gap: 8px; } .store { padding: 16px 14px; font-size: 14px; } .store img { height: 24px; max-width: 100%; object-fit: contain; object-position: left; } .store-n { height: auto; min-height: 24px; font-size: 16px; } }
 .art-hero .im img { object-position: 50% 12%; }
 .coll-x .split h2 { font-size: clamp(30px, 3.7vw, 58px); }
-.art .prose a, .art .prose a * { color: inherit !important; }
+.art .prose a, .art .prose a * { color: var(--ink) !important; }
 @media (max-width: 720px) { .coll-x .split h2 { font-size: clamp(28px, 8.6vw, 40px); } .store .link { font-size: 13px; } }

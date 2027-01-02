@@ -300,7 +300,11 @@
     $$("[data-addon]", root).forEach(function (c) { c.addEventListener("change", draw); });
     function add(e) {
       if (e) e.preventDefault(); if (!cur.ok) return;
-      var items = [{ id: cur.id, quantity: qty }]; $$("[data-addon]:checked", root).forEach(function (c) { items.push({ id: +c.dataset.addon, quantity: 1 }); });
+      var items = [{ id: cur.id, quantity: qty }], pr = {};
+      // notes that the pre-order app leaves in the form travel with the piece
+      $$('#pdForm [name^="properties["]', root).forEach(function (i) { if (i.value) pr[i.name.slice(11, -1)] = i.value; });
+      if (Object.keys(pr).length) items[0].properties = pr; var plan = $('#pdForm [name="selling_plan"]', root); if (plan && plan.value) items[0].selling_plan = plan.value;
+      $$("[data-addon]:checked", root).forEach(function (c) { items.push({ id: +c.dataset.addon, quantity: 1 }); });
       D.add(items).then(function () { $$("[data-addon]:checked", root).forEach(function (c) { c.checked = false; }); draw(); });
     }
     $("#pdForm", root).addEventListener("submit", add); $("#sbAdd", root).addEventListener("click", add);
