@@ -68,3 +68,4 @@ a.li-remove { font-size: 13px; text-decoration: underline; margin-inline-start: 
 .sf-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 899px) { .sf-cards { grid-template-columns: minmax(0, 1fr); } } .sf-list { display: grid; gap: 10px; padding-inline-start: 1.1em; }
 .rte .about-flex-text:only-child { width: 100% !important; } .rte .acc-body { padding: 0 0 22px; } .faq-page a { overflow-wrap: anywhere; } .rte iframe[src*="docs.google.com/forms"] { width: 100%; }
 .cmp thead .im.room img { padding: 0; object-fit: cover; mix-blend-mode: normal; }
+.cmp thead .im.room img, .bx-im.room img { object-position: 50% 92%; }
