@@ -48,7 +48,7 @@
     {%- if bd != blank -%}<ul class="pd-badges" role="list">{%- assign rows = bd | newline_to_br | split: '<br />' -%}{%- for r in rows -%}{%- assign a = r | strip | split: '|' -%}<li><span class="pd-bi pd-bi-{{ a[0] | strip }}" aria-hidden="true"></span>{{ a[1] | strip | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
     {%- form 'product', product, id: 'pdForm', class: 'pd-form' -%}
     <div class="buy-meta"><span id="pdPrice">{%- render 'price', variant: cur -%}</span></div>
-    <div class="ap-terms">{{ form | payment_terms }}</div>
+    {%- if settings.afterpay and cart.currency.iso_code == shop.currency -%}<div class="ap-terms"><square-placement id="pdAp" data-mpid="{{ shop.permanent_domain }}" data-platform="shopify-snippet" data-consumer-locale="{{ localization.language.iso_code | slice: 0, 2 }}_{{ localization.country.iso_code }}" data-currency="{{ cart.currency.iso_code }}" data-amount="{{ cur.price | divided_by: 100.0 }}" data-page-type="product" data-size="sm" data-logo-type="compact-badge" data-payment-amount-is-bold="true" data-show-if-outside-limits="true" data-show-lower-limit="false" data-show-upper-limit="true"></square-placement></div><script src="https://static.afterpay.com/shopify-afterpay-javascript.js" async></script>{%- else -%}<div class="ap-terms">{{ form | payment_terms }}</div>{%- endif -%}
     <input type="hidden" name="id" id="pdId" value="{{ cur.id }}">
 {%- render 'pd-options', product: product, cur: cur -%}
     {%- liquid

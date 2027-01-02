@@ -1,5 +1,12 @@
 {%- if page.handle == 'dresser-comparison-chart' -%}{%- render 'compare-dressers' -%}
 {%- elsif page.handle == 'crib-comparison-chart' -%}{%- render 'compare-cribs' -%}
+{%- elsif page.handle == 'our-story' -%}{%- render 'page-story' -%}
+{%- elsif page.handle == 'sustainability' -%}{%- render 'page-sustainability' -%}
+{%- elsif page.handle == 'assembly-instructions' -%}{%- render 'page-assembly' -%}
+{%- elsif page.handle == 'assembly-cribs' -%}{%- render 'page-assembly', group: 'cribs' -%}
+{%- elsif page.handle == 'assembly-dressers' -%}{%- render 'page-assembly', group: 'dressers' -%}
+{%- elsif page.handle == 'assembly-toddler' -%}{%- render 'page-assembly', group: 'toddler' -%}
+{%- elsif page.handle == 'assembly-kids' -%}{%- render 'page-assembly', group: 'kids' -%}
 {%- else -%}<header class="wrap-narrow page-head"><h1 class="disp d2">{{ page.title | escape }}</h1></header><div class="wrap-narrow prose rte" style="padding-bottom:var(--sec)">{{ page.content }}</div>{%- endif -%}
 
 {% schema %}

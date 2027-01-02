@@ -280,6 +280,7 @@
       $("#pdPrice", root).innerHTML = '<span class="price">' + money(cur.price) + (cur.was > cur.price ? "<s>" + money(cur.was) + "</s>" : "") + "</span>";
       var label = cur.ok ? T.addToBag + " · " + money(total()) : T.soldOut, add = $("#pdAdd", root), sb = $("#sbAdd", root);
       add.textContent = label; add.disabled = !cur.ok; sb.disabled = !cur.ok; sb.textContent = cur.ok ? T.addToBag : T.soldOut;
+      var ap = $("#pdAp", root); if (ap) ap.setAttribute("data-amount", (cur.price / 100).toFixed(2));
       $("#sbMeta", root).textContent = (cur.title ? cur.title + " · " : "") + money(cur.price);
       var nm = $("#pdFin", root); if (nm) nm.textContent = cur.title;
       var pre = $("#pdPre", root); if (pre) pre.hidden = !cur.pre;

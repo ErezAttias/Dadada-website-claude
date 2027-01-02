@@ -66,5 +66,16 @@
         "label": "Dressers collection"
       }
     ]
+  },
+  {
+    "name": "Payments",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "afterpay",
+        "label": "Show Afterpay instalments on product pages",
+        "default": true
+      }
+    ]
   }
 ]

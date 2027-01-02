@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-reviews",
+      "blocks": {
+        "ok": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "ok"
+      ],
+      "settings": {
+        "products": [
+          "soho-baby-crib-3-in-1-convertible",
+          "lala-3-in-1-convertible-crib",
+          "spirit-8-in-1-convertible-crib",
+          "bliss-4-in-1-convertible-crib",
+          "jolly-3-in-1-convertible-crib",
+          "soho-5-drawer-nursery-dresser",
+          "austin-5-drawer-nursery-dresser",
+          "central-park-3-drawer-dresser",
+          "austin-3-drawer-dresser",
+          "lala-big-6-drawer-dresser",
+          "bliss-6-drawer-nursery-dresser",
+          "merry-6-drawer-dresser",
+          "lala-little-3-drawer-dresser"
+        ]
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

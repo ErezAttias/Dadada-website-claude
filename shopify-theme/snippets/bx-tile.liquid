@@ -1,7 +1,19 @@
 {%- liquid
   assign cur = product.selected_or_first_available_variant
   assign all_sw = true
+  assign found = false
   for v in product.variants
+    if v.available and found == false
+      assign vf = v.title | handleize
+      capture c
+        render 'bx-shot', handle: product.handle, finish: vf
+      endcapture
+      assign c = c | strip
+      if c != blank
+        assign cur = v
+        assign found = true
+      endif
+    endif
     capture bg
       render 'swatch-style', value: v.title
     endcapture
@@ -12,11 +24,11 @@
   endfor
   assign vf = cur.title | handleize
   capture c
-    render 'dd-cut', handle: product.handle, finish: vf
+    render 'bx-shot', handle: product.handle, finish: vf
   endcapture
+  assign c = c | strip
   if c != blank
-    assign parts = c | split: '|'
-    assign src = parts[0] | asset_url
+    assign src = c | asset_url
   else
     assign src = cur.featured_image | default: product.featured_image | image_url: width: 600
   endif
@@ -24,7 +36,7 @@
     render 'product-name', product: product
   endcapture
 -%}
-<li class="bx-item" data-id="{{ product.handle }}"><div class="bx-im"><img src="{{ src }}" alt="{{ nm | strip }}" loading="lazy"></div>
+<li class="bx-item" data-id="{{ product.handle }}" data-f="{% for v in product.variants %}{% if v.id == cur.id %}{{ forloop.index0 }}{% endif %}{% endfor %}"><div class="bx-im{% if c == blank %} room{% endif %}"><img src="{{ src }}" alt="{{ nm | strip }}" loading="lazy"></div>
   <div class="bx-tx"><a class="bx-name" href="{{ product.url }}">{{ nm | strip }}</a>{%- unless product.has_only_default_variant -%}<span class="bx-fin">{{ cur.title | escape }}</span>{%- endunless -%}
   {%- if product.variants.size > 1 -%}{%- if all_sw -%}<div class="bx-sws" role="group" aria-label="Finish">{%- for v in product.variants -%}<button type="button" class="bx-sw" data-bf="{{ forloop.index0 }}" aria-pressed="{% if v.id == cur.id %}true{% else %}false{% endif %}" title="{{ v.title | escape }}{% unless v.available %}, {{ 'product.sold_out' | t | downcase }}{% endunless %}" aria-label="{{ v.title | escape }}{% unless v.available %}, {{ 'product.sold_out' | t | downcase }}{% endunless %}"{% unless v.available %} disabled{% endunless %}><i style="background:{% render 'swatch-style', value: v.title %}"></i></button>{%- endfor -%}</div>
   {%- else -%}<label class="sr" for="bxs-{{ product.id }}">{{ product.options[0] | escape }}</label><select class="bx-sel" id="bxs-{{ product.id }}">{%- for v in product.variants -%}<option value="{{ forloop.index0 }}"{% if v.id == cur.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}</option>{%- endfor -%}</select>{%- endif -%}{%- endif -%}</div>

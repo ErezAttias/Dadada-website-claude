@@ -30,7 +30,7 @@
       try { sessionStorage.setItem(KEY, JSON.stringify(bundle)); } catch (e) {}
       var q = D.quote(items(), C), n = bundle.length, h = hint(), count = n + (n === 1 ? " piece" : " pieces");
       sum.innerHTML = '<div class="bx-sum-in"><h2 class="h4">Your nursery' + (n ? ' <span class="muted">· ' + count + "</span>" : "") + "</h2>" +
-        (n ? '<ul class="bx-lines" role="list">' + bundle.map(function (x, i) { var p = P[x.h], f = p.finishes[x.f]; return '<li><span class="bx-li-im"><img src="' + esc(f.img) + '" alt=""></span><span class="bx-li-tx"><b>' + esc(p.full) + "</b><small>" + esc(f.name) + '</small></span><span class="bx-li-p">' + money(f.price) + '</span><button type="button" class="bx-x" data-bx="' + i + '" aria-label="Remove ' + esc(p.full) + '">×</button></li>'; }).join("") + "</ul>" : '<p class="small muted bx-empty">Your pieces will show up here.</p>') +
+        (n ? '<ul class="bx-lines" role="list">' + bundle.map(function (x, i) { var p = P[x.h], f = p.finishes[x.f]; return '<li><span class="bx-li-im' + (f.room ? " room" : "") + '"><img src="' + esc(f.img) + '" alt=""></span><span class="bx-li-tx"><b>' + esc(p.full) + "</b><small>" + esc(f.name) + '</small></span><span class="bx-li-p">' + money(f.price) + '</span><button type="button" class="bx-x" data-bx="' + i + '" aria-label="Remove ' + esc(p.full) + '">×</button></li>'; }).join("") + "</ul>" : '<p class="small muted bx-empty">Your pieces will show up here.</p>') +
         (h ? '<button type="button" class="bx-hint" data-hint>Add the ' + esc(h.m.p.full) + (h.m.p.finishes[h.m.f].name ? " in " + esc(low(h.m.p.finishes[h.m.f])) : "") + " and <b>save " + money(h.save) + "</b></button>" : "") +
         (q.save ? '<div class="sum-row"><span>Separately</span><span class="price">' + money(q.sub) + "</span></div>" + q.sets.map(function (s) { return '<div class="sum-row bx-save"><span>' + esc(s.title) + "</span><span>−" + money(s.save) + "</span></div>"; }).join("") : "") +
         '<div class="sum-row total"><span>Total</span><span class="price">' + money(q.total) + "</span></div>" +
@@ -45,7 +45,7 @@
     }
     function finish(li, f) {
       var h = li.dataset.id, v = P[h].finishes[f]; pos[h] = f;
-      $(".bx-im img", li).src = v.img; if ($(".bx-fin", li)) $(".bx-fin", li).textContent = v.name; $(".bx-add-p", li).textContent = money(v.price);
+      $(".bx-im img", li).src = v.img; $(".bx-im", li).classList.toggle("room", v.room); if ($(".bx-fin", li)) $(".bx-fin", li).textContent = v.name; $(".bx-add-p", li).textContent = money(v.price);
       $$(".bx-sw", li).forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.bf === f); });
       var s = $(".bx-sel", li); if (s) s.value = f;
     }
@@ -59,7 +59,7 @@
       else if ("go" in t.dataset && bundle.length) { t.disabled = true; D.add(D.quote(items(), C).add).then(function (ok) { if (ok) bundle = []; draw(); }); }
     });
     root.addEventListener("change", function (e) { if (e.target.matches(".bx-sel")) { finish(e.target.closest(".bx-item"), +e.target.value); draw(); } });
-    $$(".bx-item", root).forEach(function (li) { var h = li.dataset.id, b = bundle.filter(function (x) { return x.h === h; })[0]; pos[h] = P[h].finishes.findIndex(function (f) { return f.ok; }); if (b) pos[h] = b.f; finish(li, pos[h]); });
+    $$(".bx-item", root).forEach(function (li) { var h = li.dataset.id, b = bundle.filter(function (x) { return x.h === h; })[0]; pos[h] = +li.dataset.f; if (b) pos[h] = b.f; finish(li, pos[h]); });
     draw();
   });
 
@@ -110,9 +110,9 @@
       var r = cribs.slice().sort(function (a, b) { return (score[b] || 0) - (score[a] || 0); }), top = P[r[0]], next = P[r[1]], dr = P[M[r[0]]];
       var m = dr ? match(r[0], M[r[0]]) : { a: ok(r[0])[0] }, its = [{ h: r[0], k: m.a.k, id: m.a.id, price: m.a.price }]; if (dr) its.push({ h: M[r[0]], k: m.b.k, id: m.b.id, price: m.b.price });
       var q = D.quote(its, C);
-      function pick(p, f, role, k) { return '<div class="qz-pick"><span class="qz-pick-im"><img src="' + esc(f.img) + '" alt=""></span><span class="qz-pick-tx"><small>' + role + "</small><b>" + esc(p.full) + '</b><span class="small">' + (f.name ? esc(f.name) + " · " : "") + money(f.price) + ' · <a href="' + esc(p.url) + "?variant=" + f.id + '">Details</a></span></span><button type="button" class="btn btn-light sm" data-q="' + k + '" aria-label="Add the ' + esc(p.full) + '">Add</button></div>'; }
+      function pick(p, f, role, k) { return '<div class="qz-pick"><span class="qz-pick-im' + (f.room ? " room" : "") + '"><img src="' + esc(f.img) + '" alt=""></span><span class="qz-pick-tx"><small>' + role + "</small><b>" + esc(p.full) + '</b><span class="small">' + (f.name ? esc(f.name) + " · " : "") + money(f.price) + ' · <a href="' + esc(p.url) + "?variant=" + f.id + '">Details</a></span></span><button type="button" class="btn btn-light sm" data-q="' + k + '" aria-label="Add the ' + esc(p.full) + '">Add</button></div>'; }
       $("#qzStep", root).textContent = "Your match";
-      body.innerHTML = '<div class="qz-result"><div class="qz-duo"><div class="im"><img src="' + esc(m.a.img) + '" alt="' + esc(top.full) + '"></div>' + (dr ? '<div class="im"><img src="' + esc(m.b.img) + '" alt="' + esc(dr.full) + '"></div>' : "") + '</div><div class="stack" style="--s:20px"><span class="label">Your best fit</span><h1 class="disp d1" tabindex="-1" id="qzH">The <b>' + esc(top.full.replace(/ crib$/i, "")) + '.</b></h1><ul class="qz-why">' + WHY[r[0]].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      body.innerHTML = '<div class="qz-result"><div class="qz-duo"><div class="im' + (m.a.room ? " room" : "") + '"><img src="' + esc(m.a.img) + '" alt="' + esc(top.full) + '"></div>' + (dr ? '<div class="im' + (m.b.room ? " room" : "") + '"><img src="' + esc(m.b.img) + '" alt="' + esc(dr.full) + '"></div>' : "") + '</div><div class="stack" style="--s:20px"><span class="label">Your best fit</span><h1 class="disp d1" tabindex="-1" id="qzH">The <b>' + esc(top.full.replace(/ crib$/i, "")) + '.</b></h1><ul class="qz-why">' + WHY[r[0]].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
         '<div class="qz-picks">' + pick(top, m.a, "Your crib", 0) + (dr ? pick(dr, m.b, "The dresser that goes with it", 1) : "") + "</div>" +
         '<div class="qz-btns"><button type="button" class="btn btn-lime lg" data-q="all">' + (dr ? "Add both" : "Add to bag") + " · " + money(q.total) + (q.save ? "<s>" + money(q.sub) + "</s>" : "") + '</button><button type="button" class="btn btn-light lg" data-again>Start over</button></div>' +
         (q.save ? '<p class="small qz-lede">Together they are the ' + esc(q.sets[0].title) + ", " + money(q.save) + " less than one by one.</p>" : "") +

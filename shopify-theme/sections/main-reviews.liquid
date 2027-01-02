@@ -1,0 +1,55 @@
+{%- liquid
+  assign total = 0
+  assign sum = 0
+  assign top = 0
+  for p in section.settings.products
+    assign n = p.metafields.reviews.rating_count.value
+    if n > 0
+      assign total = total | plus: n
+      assign pts = p.metafields.reviews.rating.value.rating | times: n
+      assign sum = sum | plus: pts
+      if n > top
+        assign top = n
+      endif
+    endif
+  endfor
+  if total > 0
+    assign avg = sum | divided_by: total | times: 1.0 | round: 1
+  endif
+-%}
+<header class="wrap page-head">{%- render 'crumbs', title: page.title -%}<h1 class="disp d2">{%- render 'marks', text: section.settings.heading -%}</h1><p class="lede">{{ section.settings.text | escape }}</p></header>
+{%- if total > 0 -%}<section class="wrap" style="padding-bottom:clamp(32px,4vw,56px)"><div class="rv-top"><div class="rv-score"><b>{{ avg }}</b><span>{%- render 'stars', rating: avg -%}<br><span class="small muted">{{ total }} reviews</span></span></div>
+<ul class="rv-list" role="list">{%- for p in section.settings.products -%}{%- assign n = p.metafields.reviews.rating_count.value -%}{%- if n > 0 -%}<li><a href="{{ p.url }}"><span>{%- render 'product-name', product: p -%}</span><span class="rv-bar" aria-hidden="true"><i style="width:{{ n | times: 100.0 | divided_by: top | round }}%"></i></span><span class="small muted">{{ p.metafields.reviews.rating.value.rating }} · {{ n }}</span></a></li>{%- endif -%}{%- endfor -%}</ul></div></section>{%- endif -%}
+<section class="sec bg-paper"><div class="wrap">{%- for block in section.blocks -%}{%- render block -%}{%- endfor -%}</div></section>
+
+{% schema %}
+{
+  "name": "All reviews",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Parents *say it best.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Honest reviews from the families who built a nursery around dadada."
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products",
+      "limit": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+{%- comment -%} Clean studio picture of one finish, or nothing when there is only a room photo {%- endcomment -%}
+{%- liquid
+  assign f = finish
+  assign h = handle
+  case handle
+    when 'soho-baby-crib-3-in-1-convertible'
+      if finish == 'natural'
+        assign f = ''
+      endif
+    when 'lala-3-in-1-convertible-crib'
+      if finish == 'natural'
+        assign f = ''
+      endif
+    when 'spirit-8-in-1-convertible-crib'
+      if finish == 'natural'
+        assign f = ''
+      endif
+    when 'bliss-4-in-1-convertible-crib'
+      if finish == 'walnut'
+        assign f = ''
+      endif
+    when 'jolly-3-in-1-convertible-crib'
+      if finish == 'white-natural'
+        assign f = ''
+      endif
+    when 'merry-6-drawer-dresser'
+      if finish == 'default-title'
+        assign f = ''
+      endif
+    when 'bliss-6-drawer-nursery-dresser-interlock'
+      if finish == 'white-natural'
+        assign f = ''
+        assign h = 'bliss-6-drawer-nursery-dresser'
+      endif
+    else
+      if finish == 'white-natural'
+        assign f = ''
+      endif
+  endcase
+  render 'dd-pair-shot', handle: h, finish: f
+-%}
