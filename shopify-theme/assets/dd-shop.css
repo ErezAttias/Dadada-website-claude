@@ -69,3 +69,4 @@ a.li-remove { font-size: 13px; text-decoration: underline; margin-inline-start: 
 .rte .about-flex-text:only-child { width: 100% !important; } .rte .acc-body { padding: 0 0 22px; } .faq-page a { overflow-wrap: anywhere; } .rte iframe[src*="docs.google.com/forms"] { width: 100%; }
 .cmp thead .im.room img { padding: 0; object-fit: cover; mix-blend-mode: normal; }
 .cmp thead .im.room img, .bx-im.room img { object-position: 50% 92%; }
+.bx-im { position: relative; } .bx-im img { position: absolute; inset: 0; }
