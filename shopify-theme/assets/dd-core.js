@@ -93,7 +93,7 @@
         '<div class="qty" role="group" aria-label="' + esc(l.product_title) + '"><button type="button" data-key="' + esc(l.key) + '" data-q="' + (l.quantity - 1) + '" aria-label="Decrease">−</button><span>' + l.quantity + '</span><button type="button" data-key="' + esc(l.key) + '" data-q="' + (l.quantity + 1) + '" aria-label="Increase">+</button></div> <button type="button" class="li-remove" data-key="' + esc(l.key) + '" data-q="0">' + esc(t.remove) + '</button></div><b class="price">' + money(l.final_line_price) + "</b></div>";
     }).join("");
     var types = cart.items.map(function (l) { return l.handle; }), has = function (re) { return types.some(function (h) { return re.test(h); }); };
-    if (has(/crib/) && !has(/dresser(?!s)|bundle/) && !has(/^crib-conversion|sheet|mattress/) ) body.insertAdjacentHTML("beforeend", '<a class="bag-set" href="/collections/bundle-save"><b>Add the matching dresser</b><span>Crib and dresser, one set price</span></a>');
+    if (has(/convertible/) && !has(/dresser(?!s)|bundle|set$/)) body.insertAdjacentHTML("beforeend", '<a class="bag-set" href="/collections/bundle-save"><b>Add the matching dresser</b><span>Crib and dresser, one set price</span></a>');
     foot.innerHTML = '<div class="sum-row"><span>' + esc(t.subtotal) + '</span><span class="price">' + money(cart.items_subtotal_price) + "</span></div>" +
       (cart.cart_level_discount_applications || []).map(function (d) { return '<div class="sum-row" style="color:var(--orange-ink);font-weight:700"><span>' + esc(d.title) + "</span><span>−" + money(d.total_allocated_amount) + "</span></div>"; }).join("") +
       '<div class="sum-row"><span>' + esc(t.shipping) + "</span><span>" + esc(t.free) + "</span></div>" +
