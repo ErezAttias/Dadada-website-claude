@@ -7,7 +7,7 @@
   "newsletter": { "email": "Email", "placeholder": "Your email", "submit": "Sign up", "success": "You’re in. Welcome to the family." },
   "collection": { "filter": "Filter", "all": "All", "sort": "Sort", "empty": "Nothing matches that filter.", "count": { "one": "{{ count }} piece", "other": "{{ count }} pieces" } },
   "blog": { "read": "{{ count }} min read", "all": "All stories", "by": "By {{ author }}" },
-  "not_found": { "title": "This page wandered off.", "text": "The link may be old. Start again from the cribs, or search for what you need.", "button": "Shop cribs" },
+  "not_found": { "title": "This room is still empty.", "text": "The page you’re looking for has moved or never existed. The cribs are right where we left them.", "button": "Shop cribs" },
   "gift_card": { "title": "Your gift card", "expires": "Expires {{ date }}", "code": "Gift card code", "shop": "Start shopping" },
   "password": { "title": "We’ll be back soon.", "enter": "Enter with password", "label": "Password", "submit": "Enter" }
 }

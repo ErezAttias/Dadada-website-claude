@@ -21,7 +21,7 @@
     <div class="ftr-bot">
       <span>© {{ 'now' | date: '%Y' }} {{ section.settings.legal | escape }}</span>
       <div class="pay pay-ic" aria-label="Payment methods">{%- for t in shop.enabled_payment_types -%}{{ t | payment_type_svg_tag }}{%- endfor -%}</div>
-      <nav aria-label="Social">{%- assign nets = 'instagram,pinterest,tiktok,youtube' | split: ',' -%}{%- for n in nets -%}{%- assign u = section.settings[n] -%}{%- if u != blank -%}<a href="{{ u | escape }}" rel="noopener" target="_blank">{%- render 'svg', name: n -%}<span>{{ n | capitalize }}</span></a>{%- endif -%}{%- endfor -%}</nav>
+      <nav aria-label="Social">{%- assign nets = 'instagram,pinterest,tiktok,youtube' | split: ',' -%}{%- for n in nets -%}{%- assign u = section.settings[n] -%}{%- if u != blank -%}<a href="{{ u | escape }}" rel="noopener" target="_blank">{%- render 'svg', name: n -%}<span>{% case n %}{% when 'tiktok' %}TikTok{% when 'youtube' %}YouTube{% else %}{{ n | capitalize }}{% endcase %}</span></a>{%- endif -%}{%- endfor -%}</nav>
     </div>
   </div>
 </footer>

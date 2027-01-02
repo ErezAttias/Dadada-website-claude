@@ -53,7 +53,7 @@
         {%- if block.settings.phone_products != blank -%}
         <details><summary>{{ block.settings.title | escape }}</summary><ul>{%- for p in block.settings.phone_products -%}<li><a href="{{ p.url }}">{%- render 'product-name', product: p -%}</a></li>{%- endfor -%}<li><a class="all" href="{{ block.settings.link }}">{{ block.settings.all_label | escape }} →</a></li></ul></details>
         {%- else -%}<a class="sm-row" href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a>{%- endif -%}
-      {%- endif -%}{%- endfor -%}
+      {%- elsif block.type == 'phone_row' -%}<a class="sm-row" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</a>{%- endif -%}{%- endfor -%}
     </div>
     <div class="sm-acc sm-small">
       {%- for block in section.blocks -%}{%- if block.type == 'phone_links' -%}
@@ -268,6 +268,22 @@
           "id": "links",
           "label": "Links",
           "info": "One per line: Shipping | /pages/shipping. Or a single address for one plain link."
+        }
+      ]
+    },
+    {
+      "type": "phone_row",
+      "name": "Phone menu row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
         }
       ]
     }

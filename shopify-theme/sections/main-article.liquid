@@ -1,8 +1,38 @@
-<article><header class="wrap art-hero">{%- render 'crumbs', parent_title: blog.title, parent_url: blog.url, title: article.title -%}<div class="row">{%- assign mins = article.content | strip_html | split: ' ' | size | divided_by: 220 | at_least: 1 -%}<span class="small muted">{{ 'blog.read' | t: count: mins }} · {{ article.published_at | time_tag: format: 'date' }}</span></div><h1 class="disp d2">{{ article.title | escape }}</h1>{%- if article.image -%}<div class="im">{%- render 'pic', image: article.image, eager: true -%}</div>{%- endif -%}</header>
-<div class="wrap-narrow prose rte" style="padding-block:clamp(36px,4vw,64px) var(--sec)">{{ article.content }}</div></article><script type="application/ld+json">{{ article | structured_data }}</script>
+{%- liquid
+  assign hd = article.handle | split: '/' | last
+  capture jc
+    render 'jr-cat', handle: hd
+  endcapture
+  assign jc = jc | strip
+  capture jp
+    render 'jr-pic', handle: hd
+  endcapture
+  assign jp = jp | strip | split: '|'
+  assign mins = article.content | strip_html | split: ' ' | size | divided_by: 220 | at_least: 1
+  assign n = 0
+-%}
+<article id="story"><div class="art-prog" id="artProg"></div><header class="wrap art-hero">{%- render 'crumbs', parent_title: 'Journal', parent_url: '/blogs/dadada-daily', title: jc -%}<div class="row"><span class="chip lime">{{ jc }}</span><span class="small muted">{{ 'blog.read' | t: count: mins }} · {{ article.published_at | date: '%B %-d, %Y' }}</span></div><h1 class="disp d2">{{ article.title | escape }}</h1>{%- if jp[0] != blank -%}<div class="im"><img src="{{ jp[0] | asset_url }}" alt="" width="1400" height="900"></div>{%- elsif article.image -%}<div class="im">{%- render 'pic', image: article.image, eager: true -%}</div>{%- endif -%}</header>
+<div class="wrap art"><nav class="toc" id="artToc" aria-label="On this page"><span class="label muted">On this page</span></nav><div class="prose rte" id="artBody">{{ article.content }}</div>
+<aside class="art-shop" aria-label="Shop this story"><span class="label muted">Shop the story</span>{%- for p in section.settings.products -%}{%- assign v = p.selected_or_first_available_variant -%}{%- assign vk = v.title | handleize -%}{%- capture c1 -%}{%- render 'dd-cut', handle: p.handle, finish: vk -%}{%- endcapture -%}{%- assign c1 = c1 | strip | split: '|' | first -%}<a class="art-p" href="{{ p.url }}"><span class="li-img"><img src="{% if c1 != blank %}{{ c1 | asset_url }}{% else %}{{ p.featured_image | image_url: width: 200 }}{% endif %}" alt="" loading="lazy" width="72" height="72"></span><span><b class="li-name">{%- render 'product-name', product: p -%}</b><span class="li-meta">{% if p.price_varies %}{{ 'product.from' | t }} {% endif %}{{ p.price_min | money_without_trailing_zeros }}</span></span></a>{%- endfor -%}</aside></div></article>
+<section class="sec bg-paper"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange">Keep <b>reading.</b></h2><a class="link" href="/blogs/dadada-daily">{{ 'blog.all' | t }}</a></div><div class="jgrid">{%- for a in section.settings.more -%}{%- if n < 3 and a.id != article.id -%}{%- render 'journal-card', article: a -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}</div></div></section>
+<script type="application/ld+json">{{ article | structured_data }}</script>
 
 {% schema %}
 {
-  "name": "Article"
+  "name": "Article",
+  "settings": [
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Shop the story",
+      "limit": 4
+    },
+    {
+      "type": "article_list",
+      "id": "more",
+      "label": "Keep reading",
+      "limit": 4
+    }
+  ]
 }
 {% endschema %}

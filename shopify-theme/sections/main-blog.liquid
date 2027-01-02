@@ -1,5 +1,18 @@
-{%- paginate blog.articles by 12 -%}<header class="wrap page-head"><h1 class="disp d2">{%- render 'marks', text: section.settings.heading -%}</h1></header>
-<section class="wrap" style="padding-bottom:var(--sec)"><div class="jgrid">{%- for a in blog.articles -%}{%- render 'journal-card', article: a -%}{%- endfor -%}</div>{%- render 'pagination', paginate: paginate -%}</section>{%- endpaginate -%}
+{%- liquid
+  assign lead = section.settings.lead
+  assign skip = '|bfcm26exclusions|prime-day-exclusions|legalsale|'
+  assign n = 0
+-%}
+<div id="journal"><header class="wrap page-head">{%- render 'crumbs', title: 'Journal' -%}<h1 class="disp d2">{%- render 'marks', text: section.settings.heading -%}</h1><p class="lede">{{ section.settings.text | escape }}</p></header>
+<section class="wrap" style="padding-bottom:var(--sec)">
+{%- if lead != blank -%}{%- assign hd = lead.handle | split: '/' | last -%}{%- assign skip = skip | append: hd | append: '|' -%}{%- capture jc -%}{%- render 'jr-cat', handle: hd -%}{%- endcapture -%}{%- capture jp -%}{%- render 'jr-pic', handle: hd -%}{%- endcapture -%}{%- assign jp = jp | strip | split: '|' -%}{%- assign mins = lead.content | strip_html | split: ' ' | size | divided_by: 220 | at_least: 1 -%}
+<article class="split rv jlead"><div class="im">{%- if jp[0] != blank -%}<img src="{{ jp[0] | asset_url }}" alt="" width="1200" height="900">{%- else -%}{%- render 'pic', image: lead.image, sizes: '(max-width: 899px) 100vw, 50vw' -%}{%- endif -%}</div><div class="stack" style="--s:16px"><div class="row"><span class="chip lime">{{ jc | strip }}</span><span class="small muted">{{ 'blog.read' | t: count: mins }} · {{ lead.published_at | date: '%B %-d, %Y' }}</span></div><h2 class="disp d2 c-orange"><a href="{{ lead.url }}">{{ jp[1] | default: lead.title | escape }}</a></h2><p class="lede">{{ lead.excerpt_or_content | strip_html | truncatewords: 24 }}</p><a class="link" href="{{ lead.url }}">Read the guide <span class="ar" aria-hidden="true">→</span></a></div></article>{%- endif -%}
+<div class="coll-bar"><div class="filters jfilters" role="group" aria-label="Filter stories"><button type="button" class="filter" aria-pressed="true" data-v="">{{ 'blog.all' | t }}</button>{%- assign cs = 'Behind the design,Safety,Sleep,Buying guide,News,Nursery ideas,Parenting,Family life' | split: ',' -%}{%- for c in cs -%}<button type="button" class="filter" aria-pressed="false" data-v="{{ c }}">{{ c }}</button>{%- endfor -%}</div><span class="coll-count" id="jCount"></span></div>
+<div class="jgrid all">
+{%- for a in section.settings.first -%}{%- assign hd = a.handle | split: '/' | last -%}{%- assign skip = skip | append: hd | append: '|' -%}{%- render 'journal-card', article: a -%}{%- assign n = n | plus: 1 -%}{%- endfor -%}
+{%- if blog.handle != 'news' -%}{%- paginate blogs.news.articles by 100 -%}{%- for a in blogs.news.articles -%}{%- assign hd = a.handle | split: '/' | last -%}{%- assign pr = '|' | append: hd | append: '|' -%}{%- unless skip contains pr -%}{%- assign hide = false -%}{%- if n >= 12 -%}{%- assign hide = true -%}{%- endif -%}{%- render 'journal-card', article: a, hide: hide -%}{%- assign n = n | plus: 1 -%}{%- endunless -%}{%- endfor -%}{%- endpaginate -%}{%- endif -%}
+{%- paginate blog.articles by 200 -%}{%- for a in blog.articles -%}{%- assign hd = a.handle | split: '/' | last -%}{%- assign pr = '|' | append: hd | append: '|' -%}{%- unless skip contains pr -%}{%- assign hide = false -%}{%- if n >= 12 -%}{%- assign hide = true -%}{%- endif -%}{%- render 'journal-card', article: a, hide: hide -%}{%- assign n = n | plus: 1 -%}{%- endunless -%}{%- endfor -%}{%- endpaginate -%}
+</div><p class="j-more"><button type="button" class="btn btn-secondary" id="jMore">Load more stories</button></p></section></div>
 
 {% schema %}
 {
@@ -9,8 +22,25 @@
       "type": "textarea",
       "id": "heading",
       "label": "Heading",
-      "default": "The *journal.*",
+      "default": "The dadada *Daily.*",
       "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Buying guides, safety explainers, sleep advice and the stories behind our designs."
+    },
+    {
+      "type": "article",
+      "id": "lead",
+      "label": "Story on top"
+    },
+    {
+      "type": "article_list",
+      "id": "first",
+      "label": "First stories",
+      "limit": 12
     }
   ]
 }

@@ -43,7 +43,7 @@
     assign has_sw = true
   endif
 -%}
-<article class="pcard rv" data-id="{{ product.handle }}" style="--d:{{ delay | default: 0 }}s">
+<article class="pcard rv" data-id="{{ product.handle }}" data-k="{{ product.handle }} {{ product.type | handleize }} {{ kick | handleize }}" data-p="{{ product.price_min }}" style="--d:{{ delay | default: 0 }}s">
   <div class="pcard-fig">
     {%- render 'card-media', product: product, variant: cur, look: look, pid: pid, first: true, life: life, lifef: lifef -%}
     {%- if kick != blank or product.compare_at_price_min > product.price_min -%}

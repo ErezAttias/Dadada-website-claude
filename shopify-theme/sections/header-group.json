@@ -206,6 +206,13 @@
             "title": "Wishlist",
             "links": "/search?view=wishlist"
           }
+        },
+        "bsave": {
+          "type": "phone_row",
+          "settings": {
+            "title": "Bundle & Save",
+            "link": "shopify://collections/bundle-save"
+          }
         }
       },
       "block_order": [
@@ -213,6 +220,7 @@
         "b2",
         "b3",
         "b4",
+        "bsave",
         "b5",
         "b6",
         "b7",

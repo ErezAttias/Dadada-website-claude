@@ -9,9 +9,16 @@
   elsif ptype == 'dresser' and settings.dressers_collection != blank
     assign col = settings.dressers_collection
   endif
+  if ptype != 'crib' and ptype != 'dresser' and section.settings.others.count > 0
+    assign col = blank
+  endif
+  assign list = col.products
+  if col == blank
+    assign list = section.settings.others
+  endif
   assign n = 0
 -%}
-{%- if col != blank -%}<section class="sec rl-sec" aria-labelledby="rl-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rl-h">{%- render 'marks', text: section.settings.heading -%}</h2>{%- if ptype == 'crib' and section.settings.compare != blank -%}<a class="link" href="{{ section.settings.compare }}">Compare all cribs</a>{%- endif -%}</div><div class="pgrid">{%- for p in col.products limit: 12 -%}{%- if n < 4 and p != product and p.available -%}{%- assign d = n | times: 0.05 -%}{%- render 'product-card', product: p, delay: d -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}</div></div></section>{%- endif -%}
+{%- if list.size > 0 or col == blank and section.settings.others.count > 0 -%}<section class="sec rl-sec" aria-labelledby="rl-h"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange" id="rl-h">{%- render 'marks', text: section.settings.heading -%}</h2>{%- if ptype == 'crib' and section.settings.compare != blank -%}<a class="link" href="{{ section.settings.compare }}">Compare all cribs</a>{%- endif -%}</div><div class="pgrid">{%- for p in list limit: 12 -%}{%- if n < 4 and p != product and p.available -%}{%- assign d = n | times: 0.05 -%}{%- render 'product-card', product: p, delay: d -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}</div></div></section>{%- endif -%}
 
 {% schema %}
 {
@@ -38,6 +45,12 @@
       "type": "url",
       "id": "compare",
       "label": "Compare cribs link"
+    },
+    {
+      "type": "product_list",
+      "id": "others",
+      "label": "For pieces that are not a crib or a dresser",
+      "limit": 8
     }
   ]
 }

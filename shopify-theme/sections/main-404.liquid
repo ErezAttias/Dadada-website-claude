@@ -1,4 +1,4 @@
-<section class="wrap sec"><div class="stack" style="--s:22px"><h1 class="disp d1 c-orange">{{ 'not_found.title' | t }}</h1><p class="lede">{{ 'not_found.text' | t }}</p><div><a class="btn btn-primary" href="{{ settings.cribs_collection.url | default: routes.all_products_collection_url }}">{{ 'not_found.button' | t }}</a></div></div></section>
+<section class="nf"><div class="wrap stack center"><h1 class="disp d1 c-orange">This room is <b>still empty.</b></h1><p class="lede" style="margin-inline:auto">{{ 'not_found.text' | t }}</p><div class="row nf-b"><a class="btn btn-primary" href="{{ routes.root_url }}">Back home</a><a class="btn btn-secondary" href="{{ settings.cribs_collection.url | default: routes.all_products_collection_url }}">{{ 'not_found.button' | t }}</a></div></div></section>
 
 {% schema %}
 {

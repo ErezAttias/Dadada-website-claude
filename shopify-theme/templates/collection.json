@@ -2,17 +2,113 @@
   "sections": {
     "main": {
       "type": "main-collection",
+      "blocks": {
+        "cribs": {
+          "type": "page",
+          "settings": {
+            "collection": "baby-cribs",
+            "name": "Cribs",
+            "heading": "Cribs that *grow up.*",
+            "text": "Five convertible cribs in European beech, made in Italy. Each one becomes a toddler bed, and some go much further.",
+            "products": [
+              "soho-baby-crib-3-in-1-convertible",
+              "lala-3-in-1-convertible-crib",
+              "bliss-4-in-1-convertible-crib",
+              "spirit-8-in-1-convertible-crib",
+              "jolly-3-in-1-convertible-crib"
+            ],
+            "filters": "3-in-1 | 3-in-1\n4-in-1 | 4-in-1\n8-in-1 | 8-in-1",
+            "extra": "sets",
+            "band": "cribs"
+          }
+        },
+        "dressers": {
+          "type": "page",
+          "settings": {
+            "collection": "dresser",
+            "name": "Dressers",
+            "heading": "Bring the tiny socks.\n*We’ll bring the drawers.*",
+            "text": "All 34 inches tall. Add a tray and any of them becomes a changing table, then lift it off when the diaper years are over.",
+            "products": [
+              "merry-6-drawer-dresser",
+              "bliss-6-drawer-nursery-dresser",
+              "bliss-6-drawer-nursery-dresser-interlock",
+              "lala-big-6-drawer-dresser",
+              "soho-5-drawer-nursery-dresser",
+              "soho-5-drawer-nursery-dresser-2",
+              "austin-5-drawer-nursery-dresser",
+              "central-park-3-drawer-dresser",
+              "austin-3-drawer-dresser",
+              "lala-little-3-drawer-dresser"
+            ],
+            "filters": "Six drawers | 6-drawer\nFive drawers | 5-drawer\nThree drawers | 3-drawer",
+            "link": "shopify://pages/dresser-comparison-chart",
+            "link_label": "Compare all dressers",
+            "extra": "trays",
+            "band": "dressers"
+          }
+        },
+        "kids": {
+          "type": "page",
+          "settings": {
+            "collection": "toddler-furniture-dadada",
+            "name": "Toddler & kids",
+            "heading": "They grow up.\n*Your taste stays.*",
+            "text": "Beds, a bookshelf and conversion kits for the years after the crib, in the same clean lines as the nursery.",
+            "products": [
+              "muse-toddler-bed",
+              "muse-bookshelf",
+              "fun-bed-twin-bed",
+              "kids-twin-mattress",
+              "crib-conversion-kit-toddler-bed-rails-1",
+              "crib-conversion-kit-for-jolly-crib-toddler-bed-rail"
+            ],
+            "band": "cribs"
+          }
+        },
+        "touches": {
+          "type": "page",
+          "settings": {
+            "collection": "nursery-essentials",
+            "name": "Finishing touches",
+            "heading": "The last layer.\n*Finishing touches.*",
+            "text": "Mattresses, sheets, changing trays and the small pieces that finish a dadada nursery.",
+            "products": [
+              "crib-mattress",
+              "moonlight-crib-mattress",
+              "moses-basket-with-organic-cotton-double-gauze-bedding-set",
+              "storage-baskets",
+              "changing-tray-for-soho-chicago-dressers",
+              "changing-trays",
+              "changing-tray-for-lala-little-dresser"
+            ],
+            "rest": true,
+            "filters": "Sleep | mattress, moses\nSheets & bedding | sheet, pillowcase, comforter, 3-piece\nFor the room | tray, storage, wallpaper",
+            "band": "cribs"
+          }
+        },
+        "sale": {
+          "type": "page",
+          "settings": {
+            "collection": "clearance",
+            "name": "Sale",
+            "heading": "On sale, *for now.*",
+            "text": "The same pieces and finishes, for less.",
+            "band": "none"
+          }
+        }
+      },
+      "block_order": [
+        "cribs",
+        "dressers",
+        "kids",
+        "touches",
+        "sale"
+      ],
       "settings": {}
-    },
-    "band": {
-      "type": "quiz-band",
-      "settings": {
-        "link": "shopify://pages/quiz-choosing-the-perfect-baby-crib-and-nursery-dresser"
-      }
     }
   },
   "order": [
-    "main",
-    "band"
+    "main"
   ]
 }

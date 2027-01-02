@@ -311,9 +311,40 @@
 
   /* ---------- collection: Shopify's filters and sorting, without a reload ---------- */
   D.section("#coll", function (root) {
+    if (root.hasAttribute("data-own")) {
+      var grid = $(".pgrid", root), cards = $$(".pcard", grid), sel = $("#sort", root), f = "";
+      function drawOwn() {
+        var w = f.split(",").map(function (x) { return x.trim(); }).filter(Boolean), list = cards.slice(), n = 0;
+        if (sel.value) list.sort(function (a, b) { return (a.dataset.p - b.dataset.p) * (sel.value === "lo" ? 1 : -1); });
+        list.forEach(function (c) { var on = !w.length || w.some(function (x) { return c.dataset.k.indexOf(x) > -1; }); c.hidden = !on; if (on) n++; grid.append(c); });
+        $("#collCount", root).textContent = n + " of " + cards.length + " pieces";
+      }
+      sel.addEventListener("change", drawOwn);
+      root.addEventListener("click", function (e) { var b = e.target.closest("button.filter"); if (!b) return; f = b.dataset.f; $$("button.filter", root).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); drawOwn(); });
+      return;
+    }
     function load(url) { root.classList.add("busy"); var u = new URL(url, location.href); history.replaceState(null, "", u); u.searchParams.set("section_id", root.dataset.section); fetch(u).then(function (r) { return r.text(); }).then(function (h) { var n = new DOMParser().parseFromString(h, "text/html").querySelector("#coll"); root.replaceWith(n); D.run(n.parentNode); }); }
     var s = $("#sort", root); if (s) s.addEventListener("change", function () { var u = new URL(location.href); u.searchParams.set("sort_by", s.value); u.searchParams.delete("page"); load(u); });
     root.addEventListener("click", function (e) { var a = e.target.closest("a.filter"); if (a) { e.preventDefault(); load(a.href); } });
+  });
+
+  /* ---------- journal: filter by subject, twelve at a time ---------- */
+  D.section("#journal", function (root) {
+    var cards = $$(".jgrid .jcard", root), more = $("#jMore", root), f = "", shown = 12;
+    function draw() {
+      var list = cards.filter(function (c) { return !f || c.dataset.c === f; });
+      cards.forEach(function (c) { c.hidden = true; }); list.slice(0, shown).forEach(function (c) { c.hidden = false; });
+      $("#jCount", root).textContent = list.length + " stories"; more.hidden = shown >= list.length;
+    }
+    $$("button.filter", root).forEach(function (b) { b.addEventListener("click", function () { f = b.dataset.v; shown = 12; $$("button.filter", root).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); draw(); }); });
+    more.addEventListener("click", function () { shown += 12; draw(); }); draw();
+  });
+  /* ---------- a story: contents on the side, reading line on top ---------- */
+  D.section("#story", function (root) {
+    var body = $("#artBody", root), prog = $("#artProg", root), toc = $("#artToc", root), hs = $$("h2", body).filter(function (h) { return h.textContent.trim(); }), links = [];
+    if (hs.length > 1) hs.forEach(function (h, i) { if (!h.id) h.id = "part-" + (i + 1); var a = document.createElement("a"); a.href = "#" + h.id; a.textContent = h.textContent.trim(); toc.append(a); links.push(a); }); else toc.hidden = true;
+    function onS() { var r = body.getBoundingClientRect(), c = -1; prog.style.transform = "scaleX(" + Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) + ")"; hs.forEach(function (h, i) { if (h.getBoundingClientRect().top < innerHeight * .3) c = i; }); links.forEach(function (a, i) { a.classList.toggle("on", i === c); }); }
+    addEventListener("scroll", onS, { passive: true }); onS();
   });
 
   /* ---------- wishlist page ---------- */

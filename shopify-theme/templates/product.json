@@ -284,7 +284,15 @@
     "related": {
       "type": "product-related",
       "settings": {
-        "compare": "shopify://pages/crib-comparison-chart"
+        "compare": "shopify://pages/crib-comparison-chart",
+        "others": [
+          "muse-toddler-bed",
+          "muse-bookshelf",
+          "storage-baskets",
+          "moonlight-crib-mattress",
+          "crib-mattress",
+          "moses-basket-with-organic-cotton-double-gauze-bedding-set"
+        ]
       }
     }
   },

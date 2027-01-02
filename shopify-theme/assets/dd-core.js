@@ -11,6 +11,10 @@
     var whole = cents % 100 === 0, n = (cents / 100).toLocaleString("en-US", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
     return T.money.replace(/\{\{\s*\w+\s*\}\}/, n);
   };
+  /* short name and clean picture of a product, when the theme has them */
+  D.slug = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+  D.nice = function (handle, title) { var p = T.map && T.map.p[handle]; return (p && p.n) || title; };
+  D.clean = function (handle, finish) { var p = T.map && T.map.p[handle], i = p && p.i; if (!i) return ""; var f = finish == null ? Object.keys(i)[0] : D.slug(finish || "default-title"); return i[f] ? T.map.u[i[f]] : ""; };
   D.img = function (u, w) { return u ? u + (u.indexOf("?") > -1 ? "&" : "?") + "width=" + w : ""; };
   D.reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   D.loadVideo = function (v) { if (v.dataset.loaded) return; $$("source", v).forEach(function (s) { s.src = s.dataset.src; }); v.load(); v.dataset.loaded = 1; };
@@ -85,7 +89,7 @@
     }
     body.innerHTML = (added ? '<p class="small" role="status" style="color:var(--orange-ink);font-weight:700;margin-bottom:6px">✓ ' + esc(t.added) + "</p>" : "") + cart.items.map(function (l) {
       var props = l.properties ? Object.keys(l.properties).filter(function (k) { return k[0] !== "_" && l.properties[k]; }).map(function (k) { return '<div class="li-meta">' + esc(k) + ": " + esc(l.properties[k]) + "</div>"; }).join("") : "";
-      return '<div class="line-item"><a class="li-img" href="' + esc(l.url) + '"><img src="' + esc(D.img(l.image, 200)) + '" alt=""></a><div><a class="li-name" href="' + esc(l.url) + '">' + esc(l.product_title) + "</a>" + (l.variant_title ? '<div class="li-meta">' + esc(l.variant_title) + "</div>" : "") + props + (l.line_level_discount_allocations || []).map(function (d) { return '<div class="li-meta li-off">' + esc(d.discount_application.title) + " −" + money(d.amount) + "</div>"; }).join("") +
+      return '<div class="line-item"><a class="li-img" href="' + esc(l.url) + '"><img src="' + esc(D.clean(l.handle, l.variant_title || "") || D.img(l.image, 200)) + '" alt=""></a><div><a class="li-name" href="' + esc(l.url) + '">' + esc(D.nice(l.handle, l.product_title)) + "</a>" + (l.variant_title ? '<div class="li-meta">' + esc(l.variant_title) + "</div>" : "") + props + (l.line_level_discount_allocations || []).map(function (d) { return '<div class="li-meta li-off">' + esc(d.discount_application.title) + " −" + money(d.amount) + "</div>"; }).join("") +
         '<div class="qty" role="group" aria-label="' + esc(l.product_title) + '"><button type="button" data-key="' + esc(l.key) + '" data-q="' + (l.quantity - 1) + '" aria-label="Decrease">−</button><span>' + l.quantity + '</span><button type="button" data-key="' + esc(l.key) + '" data-q="' + (l.quantity + 1) + '" aria-label="Increase">+</button></div> <button type="button" class="li-remove" data-key="' + esc(l.key) + '" data-q="0">' + esc(t.remove) + '</button></div><b class="price">' + money(l.final_line_price) + "</b></div>";
     }).join("");
     foot.innerHTML = '<div class="sum-row"><span>' + esc(t.subtotal) + '</span><span class="price">' + money(cart.items_subtotal_price) + "</span></div>" +
@@ -197,7 +201,7 @@
       fetch(T.routes.search + ".json?q=" + encodeURIComponent(v) + "&resources[type]=product,article&resources[limit]=8&resources[options][unavailable_products]=last").then(function (r) { return r.json(); }).then(function (j) {
         if (n !== seq) return;
         var r = j.resources.results, ps = r.products || [], as = r.articles || [];
-        res.innerHTML = (ps.length ? '<p class="label muted" style="margin-bottom:12px">' + esc(T.t.products) + '</p><div class="search-res">' + ps.map(function (p) { return '<a href="' + esc(p.url) + '"><span class="im"><img src="' + esc(D.img(p.image, 400)) + '" alt="" loading="lazy"></span><b>' + esc(p.title) + '</b><span class="small muted">' + money(Math.round(parseFloat(p.price_min || p.price) * 100)) + "</span></a>"; }).join("") + "</div>" : "") +
+        res.innerHTML = (ps.length ? '<p class="label muted" style="margin-bottom:12px">' + esc(T.t.products) + '</p><div class="search-res">' + ps.map(function (p) { return '<a href="' + esc(p.url) + '"><span class="im"><img src="' + esc(D.clean(p.handle) || D.img(p.image, 400)) + '" alt="" loading="lazy"></span><b>' + esc(D.nice(p.handle, p.title)) + '</b><span class="small muted">' + (parseFloat(p.price_max) > parseFloat(p.price_min) ? esc(T.t.from) + " " : "") + money(Math.round(parseFloat(p.price_min || p.price) * 100)) + "</span></a>"; }).join("") + "</div>" : "") +
           (as.length ? '<p class="label muted" style="margin:24px 0 12px">' + esc(T.t.stories) + '</p><div class="stack" style="--s:8px">' + as.map(function (a) { return '<a class="link" href="' + esc(a.url) + '">' + esc(a.title) + "</a>"; }).join("") + "</div>" : "") +
           (ps.length || as.length ? '<p class="mt-m"><a class="link" href="' + T.routes.searchPage + "?q=" + encodeURIComponent(v) + '">' + esc(T.t.all) + " →</a></p>" : '<p class="h4">' + esc(T.t.noResults) + " “" + esc(v) + "”.</p>");
       }).catch(function () {});
@@ -208,7 +212,7 @@
   D.section("#ftr", function (f) {
     var mq = matchMedia("(max-width: 720px)"), navs = $$(".ftr-top nav", f);
     navs.forEach(function (n) { var h = $("h3", n), t = h.textContent; h.innerHTML = '<button type="button" class="ftr-tg">' + esc(t) + "</button><span>" + esc(t) + "</span>"; $("button", h).addEventListener("click", function () { var on = n.classList.toggle("ftr-tg-off"); this.setAttribute("aria-expanded", !on); }); });
-    function draw() { navs.forEach(function (n, i) { n.classList.toggle("ftr-tg-off", mq.matches && i > 0); $("button", n).setAttribute("aria-expanded", !(mq.matches && i > 0)); }); f.classList.toggle("is-acc", mq.matches); }
+    function draw() { navs.forEach(function (n) { n.classList.toggle("ftr-tg-off", mq.matches); $("button", n).setAttribute("aria-expanded", !mq.matches); }); f.classList.toggle("is-acc", mq.matches); }
     mq.addEventListener("change", draw); draw();
   });
 

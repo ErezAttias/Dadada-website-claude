@@ -1,1 +1,14 @@
-<article class="jcard rv" style="--d:{{ delay | default: 0 }}s"><div class="im">{%- assign im = image | default: article.image -%}{%- render 'pic', image: im, sizes: '(max-width: 720px) 80vw, 33vw' -%}</div><div class="meta">{%- assign lab = label | default: article.tags.first -%}{%- if lab != blank -%}<span class="chip line">{{ lab | escape }}</span>{%- endif -%}{%- assign mins = article.content | strip_html | split: ' ' | size | divided_by: 220 | at_least: 1 -%}<span>{{ 'blog.read' | t: count: mins }}</span></div><h3><a href="{{ article.url }}">{{ title | default: article.title | escape }}</a></h3></article>
+{%- liquid
+  assign hd = article.handle | split: '/' | last
+  capture jc
+    render 'jr-cat', handle: hd
+  endcapture
+  assign jc = label | default: jc | strip
+  capture jp
+    render 'jr-pic', handle: hd
+  endcapture
+  assign jp = jp | strip | split: '|'
+  assign im = image | default: article.image
+  assign mins = article.content | strip_html | split: ' ' | size | divided_by: 220 | at_least: 1
+-%}
+<article class="jcard rv" data-c="{{ jc | escape }}" style="--d:{{ delay | default: 0 }}s"{% if hide %} hidden{% endif %}><div class="im">{%- if image == blank and jp[0] != blank -%}<img src="{{ jp[0] | asset_url }}" alt="" loading="lazy" width="1200" height="900">{%- else -%}{%- render 'pic', image: im, sizes: '(max-width: 720px) 80vw, 33vw' -%}{%- endif -%}</div><div class="meta"><span class="chip line">{{ jc | escape }}</span><span>{{ 'blog.read' | t: count: mins }}</span></div><h3><a href="{{ article.url }}">{{ title | default: jp[1] | default: article.title | escape }}</a></h3></article>

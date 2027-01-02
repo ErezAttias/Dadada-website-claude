@@ -2,7 +2,15 @@
   "sections": {
     "main": {
       "type": "main-blog",
-      "settings": {}
+      "settings": {
+        "lead": "dadada-daily/the-ultimate-guide-to-convertible-cribs",
+        "first": [
+          "dadada-daily/behind-the-design-the-soho-crib-s-serene-new-colors",
+          "dadada-daily/crib-safety-101-comparing-standards-and-certifications",
+          "dadada-daily/when-how-to-move-from-crib-to-toddler-bed",
+          "dadada-daily/mini-crib-vs-standard-crib-which-one-is-right-for-your-nursery"
+        ]
+      }
     }
   },
   "order": [

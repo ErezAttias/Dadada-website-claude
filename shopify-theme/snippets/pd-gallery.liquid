@@ -1,5 +1,12 @@
+{%- liquid
+  assign curk = cur.options[0] | handleize
+  capture c0
+    render 'dd-cut', handle: product.handle, finish: curk
+  endcapture
+  assign c0 = c0 | strip | split: '|' | first
+-%}
 <div class="gal">
-    <div class="gal-main" id="galMain"><img id="galImg" class="photo" src="{{ cur.featured_image | default: product.featured_image | image_url: width: 1400 }}" alt="{{ cur.featured_image.alt | default: pname | escape }}" fetchpriority="high"><video id="galVid" class="gal-vid" muted loop playsinline preload="none" hidden></video></div>
+    <div class="gal-main" id="galMain"><img id="galImg"{% if c0 == blank %} class="photo"{% endif %} src="{% if c0 != blank %}{{ c0 | asset_url }}{% else %}{{ cur.featured_image | default: product.featured_image | image_url: width: 1400 }}{% endif %}" alt="{{ cur.featured_image.alt | default: pname | escape }}" fetchpriority="high"><video id="galVid" class="gal-vid" muted loop playsinline preload="none" hidden></video></div>
     <div class="gal-thumbs" role="group" aria-label="{{ 'product.images' | t }}">
       {%- liquid
         assign first_keys = ''
@@ -11,6 +18,12 @@
         endfor
         assign first_keys = first_keys | append: '|'
       -%}
+      {%- for v in product.variants -%}
+        {%- assign vk = v.options[0] | handleize -%}
+        {%- capture c1 -%}{%- render 'dd-cut', handle: product.handle, finish: vk -%}{%- endcapture -%}
+        {%- assign c1 = c1 | strip | split: '|' | first -%}
+        {%- if c1 != blank -%}<button type="button" aria-pressed="false" data-g="c{{ forloop.index0 }}" data-fin="{{ vk }}" data-src="{{ c1 | asset_url }}" data-video="" data-fit="cut" data-alt="{{ pname | escape }}{% unless product.has_only_default_variant %}, {{ v.title | escape }}{% endunless %}" aria-label="{{ pname | escape }}{% unless product.has_only_default_variant %}, {{ v.title | escape }}{% endunless %}" class="is-cut" hidden><img src="{{ c1 | asset_url }}" alt="" loading="lazy" width="240" height="240"></button>{%- endif -%}
+      {%- endfor -%}
       {%- for m in product.media -%}
         {%- liquid
           assign probe = '|' | append: m.id | append: '='

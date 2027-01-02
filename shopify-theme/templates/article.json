@@ -2,17 +2,21 @@
   "sections": {
     "main": {
       "type": "main-article",
-      "settings": {}
-    },
-    "band": {
-      "type": "quiz-band",
       "settings": {
-        "link": "shopify://pages/quiz-choosing-the-perfect-baby-crib-and-nursery-dresser"
+        "products": [
+          "soho-baby-crib-3-in-1-convertible",
+          "bliss-4-in-1-convertible-crib"
+        ],
+        "more": [
+          "dadada-daily/the-ultimate-guide-to-convertible-cribs",
+          "dadada-daily/behind-the-design-the-soho-crib-s-serene-new-colors",
+          "dadada-daily/crib-safety-101-comparing-standards-and-certifications",
+          "dadada-daily/when-how-to-move-from-crib-to-toddler-bed"
+        ]
       }
     }
   },
   "order": [
-    "main",
-    "band"
+    "main"
   ]
 }

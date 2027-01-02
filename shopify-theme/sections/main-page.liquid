@@ -8,13 +8,20 @@
 {%- elsif page.handle == 'assembly-dressers' -%}{%- render 'page-assembly', group: 'dressers' -%}
 {%- elsif page.handle == 'assembly-toddler' -%}{%- render 'page-assembly', group: 'toddler' -%}
 {%- elsif page.handle == 'assembly-kids' -%}{%- render 'page-assembly', group: 'kids' -%}
+{%- elsif page.handle == 'find-local-retailer' -%}{%- render 'page-stockists' -%}
 {%- else -%}{%- liquid
   assign t = page.title
   assign up = t | upcase
   if t == up
     assign t = t | downcase | capitalize
   endif
--%}<header class="wrap-narrow page-head"><h1 class="disp d2">{{ t | escape }}</h1></header><div class="wrap-narrow prose rte{% if page.handle == 'faqs' %} faq-page{% endif %}" style="padding-bottom:var(--sec)">{{ page.content }}</div>{%- if page.handle == 'faqs' -%}<script>
+  assign help = false
+  assign hs = '|shipping|return-policy|product-registration|contact|faqs|privacy-policy|terms-of-use|'
+  assign pr = '|' | append: page.handle | append: '|'
+  if hs contains pr
+    assign help = true
+  endif
+-%}{%- if help -%}<header class="wrap page-head">{%- render 'crumbs', title: t -%}<h1 class="disp d2">{%- if page.handle == 'faqs' -%}Little questions. <b>Straight answers.</b>{%- else -%}{{ t | escape }}<b>.</b>{%- endif -%}</h1></header><div class="wrap sup"{% unless page.handle == 'contact' %} style="padding-bottom:var(--sec)"{% endunless %}>{%- render 'side-nav', handle: page.handle -%}{%- else -%}<header class="wrap-narrow page-head"><h1 class="disp d2">{{ t | escape }}</h1></header>{%- endif -%}<div class="{% unless help %}wrap-narrow {% endunless %}prose rte{% if page.handle == 'faqs' %} faq-page{% endif %}"{% unless help %} style="padding-bottom:var(--sec)"{% endunless %}>{{ page.content }}</div>{%- if help -%}</div>{%- endif -%}{%- if page.handle == 'faqs' -%}<script>
 (function () {
   var box = document.querySelector('.faq-page'), acc = document.createElement('div'), body = null; if (!box) return;
   acc.className = 'acc';

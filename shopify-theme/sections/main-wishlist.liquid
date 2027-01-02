@@ -1,4 +1,4 @@
-<div id="wishPage"><header class="wrap page-head"><h1 class="disp d2">{{ 'wishlist.title' | t }}</h1></header><section class="wrap" style="padding-bottom:var(--sec)"><div id="wishEmpty" class="empty" hidden><p>{{ 'wishlist.empty' | t }}</p><a class="btn btn-primary" href="{{ settings.cribs_collection.url }}">{{ 'cart.shop_cribs' | t }}</a></div><div class="pgrid"></div></section></div>
+<div id="wishPage"><header class="wrap page-head">{%- assign wt = 'wishlist.title' | t -%}{%- render 'crumbs', title: wt -%}<h1 class="disp d2">Your <b>wishlist.</b></h1><p class="lede">Saved on this device. Share it with whoever is doing the registry.</p></header><section class="wrap" style="padding-bottom:var(--sec)"><div id="wishEmpty" class="empty" hidden><p>{{ 'wishlist.empty' | t }}</p><a class="btn btn-primary" href="{{ settings.cribs_collection.url }}">{{ 'cart.shop_cribs' | t }}</a></div><div class="pgrid"></div></section></div>
 
 {% schema %}
 {

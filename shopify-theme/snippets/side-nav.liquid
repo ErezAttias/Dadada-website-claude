@@ -1,0 +1,12 @@
+{%- liquid
+  assign legal = false
+  if handle == 'privacy-policy' or handle == 'terms-of-use'
+    assign legal = true
+  endif
+  if legal
+    assign rows = 'return-policy|Return policy,shipping|Shipping policy,privacy-policy|Privacy policy,terms-of-use|Terms of use' | split: ','
+  else
+    assign rows = 'shipping|Shipping,return-policy|Returns,assembly-instructions|Assembly,product-registration|Register,contact|Contact,faqs|FAQ' | split: ','
+  endif
+-%}
+<nav class="sup-nav" aria-label="{% if legal %}Legal{% else %}Help topics{% endif %}">{%- for r in rows -%}{%- assign a = r | split: '|' -%}<a href="/pages/{{ a[0] }}"{% if a[0] == handle %} aria-current="true"{% endif %}>{{ a[1] }}</a>{%- endfor -%}</nav>

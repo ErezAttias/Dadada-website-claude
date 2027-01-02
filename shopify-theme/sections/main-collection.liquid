@@ -1,16 +1,39 @@
-{%- paginate collection.products by 24 -%}
-<div id="coll" data-section="{{ section.id }}">
-<header class="wrap page-head">{%- assign ct = collection.title -%}{%- if collection == settings.dressers_collection -%}{%- assign ct = 'Dressers' -%}{%- elsif collection == settings.cribs_collection -%}{%- assign ct = 'Cribs' -%}{%- endif -%}{%- render 'crumbs', title: ct -%}<h1 class="disp d2">{{ ct | escape }}</h1>{%- if collection.description != blank and section.settings.show_text -%}<div class="lede rte">{{ collection.description }}</div>{%- endif -%}</header>
-<section class="wrap" aria-label="{{ collection.title | escape }}" style="padding-bottom:var(--sec)">
+{%- liquid
+  assign hb = blank
+  for b in section.blocks
+    if b.settings.collection == collection
+      assign hb = b
+    endif
+  endfor
+  assign ct = hb.settings.name | default: collection.title
+  assign picks = hb.settings.products
+  assign own = false
+  if picks.count > 0
+    assign own = true
+  endif
+-%}
+{%- paginate collection.products by 48 -%}
+<div id="coll" data-section="{{ section.id }}"{% if own %} data-own{% endif %}>
+<header class="wrap page-head">{%- render 'crumbs', title: ct -%}<h1 class="disp d2">{%- if hb.settings.heading != blank -%}{%- render 'marks', text: hb.settings.heading -%}{%- else -%}{{ ct | escape }}{%- endif -%}</h1>{%- if hb.settings.text != blank -%}<p class="lede">{{ hb.settings.text | escape }}</p>{%- elsif collection.description != blank and section.settings.show_text -%}<div class="lede rte">{{ collection.description }}</div>{%- endif -%}</header>
+<section class="wrap" aria-label="{{ ct | escape }}" style="padding-bottom:var(--sec)">
+{%- capture cards -%}
+  {%- assign n = 0 -%}{%- assign seen = '|' -%}
+  {%- if own -%}{%- for p in picks -%}{%- assign d = n | modulo: 8 | times: 0.04 -%}{%- render 'product-card', product: p, delay: d -%}{%- assign n = n | plus: 1 -%}{%- assign seen = seen | append: p.handle | append: '|' -%}{%- endfor -%}{%- endif -%}
+  {%- if own == false or hb.settings.rest -%}{%- for p in collection.products -%}{%- assign pr = '|' | append: p.handle | append: '|' -%}{%- unless seen contains pr -%}{%- assign d = n | modulo: 8 | times: 0.04 -%}{%- render 'product-card', product: p, delay: d -%}{%- assign n = n | plus: 1 -%}{%- endunless -%}{%- endfor -%}{%- endif -%}
+{%- endcapture -%}
   <div class="coll-bar"><div class="filters" role="group" aria-label="{{ 'collection.filter' | t }}">
-    {%- assign any = false -%}{%- assign shown = false -%}{%- capture fl -%}{%- for f in collection.filters -%}{%- unless f.param_name contains 'availability' -%}{%- if f.type == 'list' and f.values.size > 1 and f.values.size < 13 and shown == false -%}{%- assign shown = true -%}{%- for v in f.values -%}{%- if v.active -%}{%- assign any = true -%}{%- endif -%}{%- if v.count > 0 or v.active -%}<a class="filter" href="{% if v.active %}{{ v.url_to_remove }}{% else %}{{ v.url_to_add }}{% endif %}" aria-pressed="{% if v.active %}true{% else %}false{% endif %}" role="button">{{ v.label | escape }}</a>{%- endif -%}{%- endfor -%}{%- endif -%}{%- endunless -%}{%- endfor -%}{%- endcapture -%}
-    {%- if shown -%}<a class="filter" href="{{ collection.url }}" role="button" aria-pressed="{% if any %}false{% else %}true{% endif %}">{{ 'collection.all' | t }}</a>{{ fl }}{%- else -%}<span class="coll-count">{{ 'collection.count' | t: count: collection.products_count }}</span>{%- endif -%}
+    {%- if own and hb.settings.filters != blank -%}<button type="button" class="filter" aria-pressed="true" data-f="">{{ 'collection.all' | t }}</button>{%- assign rows = hb.settings.filters | newline_to_br | split: '<br />' -%}{%- for r in rows -%}{%- assign a = r | strip | split: '|' -%}<button type="button" class="filter" aria-pressed="false" data-f="{{ a[1] | strip | escape }}">{{ a[0] | strip | escape }}</button>{%- endfor -%}
+    {%- else -%}<span class="coll-count">{%- assign tot = n -%}{%- unless own -%}{%- assign tot = collection.products_count -%}{%- endunless -%}{{ 'collection.count' | t: count: tot }}</span>{%- endif -%}
   </div>
-  <div class="sort"><label for="sort">{{ 'collection.sort' | t }}</label><select id="sort">{%- assign sb = collection.sort_by | default: collection.default_sort_by -%}{%- for o in collection.sort_options -%}<option value="{{ o.value }}"{% if o.value == sb %} selected{% endif %}>{{ o.name | escape }}</option>{%- endfor -%}</select></div></div>
-  <div class="pgrid">{%- for p in collection.products -%}{%- assign d = forloop.index0 | modulo: 8 | times: 0.04 -%}{%- render 'product-card', product: p, delay: d -%}{%- else -%}<p class="muted">{{ 'collection.empty' | t }}</p>{%- endfor -%}</div>
-  {%- if shown -%}<p class="coll-count mt-m">{{ 'collection.count' | t: count: collection.products_count }}</p>{%- endif -%}
-  {%- render 'pagination', paginate: paginate -%}
-</section></div>
+  <div class="sort"><label for="sort">{{ 'collection.sort' | t }}</label><select id="sort">{%- if own -%}<option value="">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option>{%- else -%}{%- assign sb = collection.sort_by | default: collection.default_sort_by -%}{%- for o in collection.sort_options -%}<option value="{{ o.value }}"{% if o.value == sb %} selected{% endif %}>{{ o.name | escape }}</option>{%- endfor -%}{%- endif -%}</select></div></div>
+  <div class="pgrid">{{ cards }}{%- if n == 0 -%}<p class="muted">{{ 'collection.empty' | t }}</p>{%- endif -%}</div>
+  {%- if own -%}<p class="coll-count mt-m" id="collCount" aria-live="polite">{{ n }} of {{ n }} pieces</p>{%- else -%}{%- render 'pagination', paginate: paginate -%}{%- endif -%}
+  {%- if hb.settings.link != blank -%}<p class="mt-m"><a class="link" href="{{ hb.settings.link }}">{{ hb.settings.link_label | escape }}</a></p>{%- endif -%}
+</section>
+{%- if hb.settings.extra == 'sets' -%}<section class="sec coll-x"><div class="wrap"><div class="setband rv"><div class="setband-img"><img src="{{ 'dd-j-convertible.webp' | asset_url }}" alt="A mother beside a walnut Bliss crib" loading="lazy" width="1200" height="900"></div><div class="setband-copy"><h2 class="disp d2">Crib + dresser. <b>One set price.</b></h2><p class="lede">Our ready-made sets cost less than the same two pieces bought apart.</p><a class="btn btn-lime" href="/collections/bundle-save">Shop the sets</a></div></div></div></section>
+{%- elsif hb.settings.extra == 'trays' -%}{%- assign t1 = all_products['changing-tray-for-soho-chicago-dressers'] -%}{%- assign t2 = all_products['changing-trays'] -%}{%- assign t3 = all_products['changing-tray-for-lala-little-dresser'] -%}<section class="sec coll-x"><div class="wrap split"><div class="im rv">{%- render 'pic', image: t2.images[1], sizes: '(max-width: 899px) 100vw, 50vw' -%}</div><div class="stack rv" style="--s:20px"><h2 class="disp d2 c-orange">A dresser now. <b>A changing table too.</b></h2><p class="lede">Every dadada dresser stands 34 inches tall, a good height for changing a diaper without bending. Set a tray on top for the baby years. When they’re done, lift it off and the dresser stays in the room.</p><ul class="tray-l" role="list">{%- if t1.title != blank -%}<li><a href="{{ t1.url }}">Soho, Bliss, Merry</a><b>{{ t1.price_min | money_without_trailing_zeros }}</b></li>{%- endif -%}{%- if t2.title != blank -%}<li><a href="{{ t2.url }}">Austin, Central Park, LaLa Big</a><b>{{ t2.price_min | money_without_trailing_zeros }}</b></li>{%- endif -%}{%- if t3.title != blank -%}<li><a href="{{ t3.url }}">LaLa Little</a><b>{{ t3.price_min | money_without_trailing_zeros }}</b></li>{%- endif -%}</ul></div></div></section>{%- endif -%}
+{%- if hb.settings.band != 'none' -%}{%- render 'quiz-duo', compare: hb.settings.band -%}{%- endif -%}
+</div>
 {%- endpaginate -%}
 
 {% schema %}
@@ -22,6 +45,104 @@
       "id": "show_text",
       "label": "Show the collection description",
       "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "page",
+      "name": "Collection page text",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Short name"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+                    "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products, in order",
+          "limit": 30,
+          "info": "Empty: the collection decides."
+        },
+        {
+          "type": "checkbox",
+          "id": "rest",
+          "label": "Then show the rest of the collection",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "filters",
+          "label": "Filters",
+          "info": "One per line: label | words to look for, separated by commas."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link under the grid"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text"
+        },
+        {
+          "type": "select",
+          "id": "extra",
+          "label": "Section under the grid",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "sets",
+              "label": "Nursery sets"
+            },
+            {
+              "value": "trays",
+              "label": "Changing trays"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "band",
+          "label": "Orange band",
+          "default": "cribs",
+          "options": [
+            {
+              "value": "cribs",
+              "label": "Quiz and compare cribs"
+            },
+            {
+              "value": "dressers",
+              "label": "Quiz and compare dressers"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

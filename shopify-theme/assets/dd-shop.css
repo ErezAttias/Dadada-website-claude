@@ -70,3 +70,21 @@ a.li-remove { font-size: 13px; text-decoration: underline; margin-inline-start: 
 .cmp thead .im.room img { padding: 0; object-fit: cover; mix-blend-mode: normal; }
 .cmp thead .im.room img, .bx-im.room img { object-position: 50% 92%; }
 .bx-im { position: relative; } .bx-im img { position: absolute; inset: 0; }
+
+.gal-main img:not(.photo) { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; }
+.gal-thumbs .is-cut img { object-fit: cover; object-position: 50% 82%; }
+.search-res .im img { mix-blend-mode: multiply; }
+
+.coll-x { padding-top: 0; } .tray-l { list-style: none; padding: 0; margin: 0; } .tray-l li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); } .tray-l a:hover { text-decoration: underline; }
+.pcard[hidden], .jcard[hidden] { display: none; } .coll-bar button.filter { cursor: pointer; }
+
+.jlead { margin-bottom: clamp(40px, 5vw, 80px); } .jlead .im { aspect-ratio: 4 / 3; } .jlead .im img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; } .j-more { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 56px); } .jgrid .im img { width: 100%; height: 100%; object-fit: cover; }
+
+.art-p { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; } .art-p .li-img { width: 72px; height: 72px; } .art-p .li-meta { display: block; } .art .toc[hidden] { display: block; visibility: hidden; } .art .prose > :first-child { margin-top: 0; }
+@media (max-width: 1199px) { .art .toc[hidden] { display: none; } }
+
+.sup > .prose { max-width: 760px; min-width: 0; } .sup > .prose > :first-child { margin-top: 0; } .sup > .faq-page { max-width: none; } .sup-form .dd-form { max-width: 760px; }
+.sup .registration__instructions, .sup .prose [style*="center"] { text-align: start !important; }
+.st-h { margin: 0 0 18px; } .stores + .st-h { margin-top: clamp(36px, 4vw, 56px); } .store { align-content: start; } .store img { justify-self: start; } .store-n { height: 30px; margin-bottom: 8px; display: flex; align-items: center; font-size: 19px; } .store .link { justify-self: start; } .st-map { padding-top: 0; }
+.sf-more { padding-top: 0; }
+.nf-b { justify-content: center; } .nf-b .btn { min-width: 150px; }
