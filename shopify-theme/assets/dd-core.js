@@ -47,10 +47,30 @@
   var bag = $("#bag"), cart = T.cart, busy = false;
   function post(url, body) { return fetch(url + ".js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message || T.t.error); return j; }); }); }
   function refresh() { return fetch(T.routes.cart + ".js", { headers: { Accept: "application/json" } }).then(function (r) { return r.json(); }).then(function (c) { cart = c; renderBag(); syncBadges(); return c; }); }
+  // items: [{ h, k, id, price }]. Two pieces that are one of the store's own sets go in as that set, when it costs less.
+  D.quote = function (items, combos) {
+    var left = items.slice(), out = { sub: 0, save: 0, add: [], sets: [] };
+    items.forEach(function (x) { out.sub += x.price; });
+    for (;;) {
+      var best = null;
+      combos.forEach(function (c) {
+        var got = c.parts.map(function (p) { return left.filter(function (x) { return x.h === p[0] && x.k === p[1]; })[0]; });
+        if (!got[0] || !got[1]) return;
+        var save = got[0].price + got[1].price - c.price;
+        if (save > 0 && (!best || save > best.save)) best = { id: c.id, title: c.title, save: save, got: got };
+      });
+      if (!best) break;
+      left = left.filter(function (x) { return best.got.indexOf(x) < 0; });
+      out.sets.push(best); out.save += best.save; out.add.push({ id: best.id, quantity: 1 });
+    }
+    left.forEach(function (x) { out.add.push({ id: x.id, quantity: 1 }); });
+    out.total = out.sub - out.save;
+    return out;
+  };
   // items: [{ id, quantity, properties }]
   D.add = function (items, opts) {
     if (busy) return Promise.resolve(); busy = true;
-    return post(T.routes.add, { items: items }).then(refresh).then(function () { if (!(opts && opts.silent)) openBag(true); }).catch(function (e) { D.toast(e.message); }).then(function () { busy = false; });
+    return post(T.routes.add, { items: items }).then(refresh).then(function () { if (!(opts && opts.silent)) openBag(true); return true; }).catch(function (e) { D.toast(e.message); return false; }).then(function (ok) { busy = false; return ok; });
   };
   function change(key, qty) {
     if (busy) return; busy = true; bag.classList.add("busy");

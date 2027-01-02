@@ -1,0 +1,79 @@
+<div id="bxPage">
+<section class="bx-hero"><div class="bx-hero-im">{%- render 'pic', image: section.settings.image, sizes: '(max-width: 767px) 100vw, 50vw', eager: true -%}</div>
+  <div class="bx-hero-tx">{%- render 'crumbs', title: collection.title -%}<h1 class="disp d2">{%- render 'marks', text: section.settings.heading -%}</h1><p class="lede">{{ section.settings.text | escape }}</p></div></section>
+<section class="wrap bx"><div class="bx-steps">
+  {%- for block in section.blocks -%}{%- assign n = forloop.index | prepend: '0' -%}
+  <section class="bx-step" aria-labelledby="bx-{{ block.id }}" {{ block.shopify_attributes }}><header class="bx-step-h"><span class="bx-n">{{ n }}</span><div><h2 class="disp d3" id="bx-{{ block.id }}">{{ block.settings.title | escape }}</h2><p class="muted">{{ block.settings.text | escape }}</p></div></header>
+    <ul class="bx-grid" role="list">{%- for p in block.settings.products -%}{%- if p.available -%}{%- render 'bx-tile', product: p -%}{%- endif -%}{%- endfor -%}</ul></section>
+  {%- endfor -%}</div>
+  <aside class="bx-sum" id="bxSum" aria-label="Your nursery"></aside></section>
+<div class="bx-bar" id="bxBar" aria-hidden="true"></div>
+{%- if section.settings.sets.count > 0 -%}<section class="sec bg-paper"><div class="wrap"><div class="sec-head"><h2 class="disp d2 c-orange">{%- render 'marks', text: section.settings.sets_heading -%}</h2></div><div class="pgrid">{%- for p in section.settings.sets -%}{%- if p.available -%}{%- render 'product-card', product: p -%}{%- endif -%}{%- endfor -%}</div></div></section>{%- endif -%}
+<script type="application/json" id="bxData">{"products":{ {%- assign sep = '' -%}{%- for block in section.blocks -%}{%- for p in block.settings.products -%}{%- if p.available -%}{{ sep }}{%- render 'bx-product', product: p -%}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%}{%- endfor -%} },"combos":{%- render 'dd-combos' -%}}</script>
+</div>
+<script src="{{ 'dd-build.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Bundle builder",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Build your nursery.\n*Save on the pairs.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Pick the crib, the dresser and everything after. When two pieces are a dadada set, you pay the set price."
+    },
+    {
+      "type": "textarea",
+      "id": "sets_heading",
+      "label": "Heading",
+      "default": "Ready-made *sets.*",
+      "info": "Put *stars* around words to make them bold. A new line here is a new line on the page."
+    },
+    {
+      "type": "product_list",
+      "id": "sets",
+      "label": "Ready-made sets",
+      "limit": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "The crib"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "limit": 14
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

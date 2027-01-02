@@ -1,0 +1,1 @@
+<span class="cmp-sws">{%- for v in product.variants -%}{%- if v.available -%}{%- capture bg -%}{%- render 'swatch-style', value: v.title -%}{%- endcapture -%}{%- if bg != blank -%}<i role="img" aria-label="{{ v.title | escape }}" title="{{ v.title | escape }}" style="background:{{ bg | strip }}"></i>{%- else -%}White + natural{%- endif -%}{%- endif -%}{%- endfor -%}</span>

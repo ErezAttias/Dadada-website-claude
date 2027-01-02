@@ -15,7 +15,7 @@
       <p class="mm-nm" aria-live="polite"><a id="mm{{ s0 }}N"></a> <span id="mm{{ s0 }}P"></span></p><div class="swatches" role="group" aria-label="{{ s2 }} finish" data-s="{{ s1 }}"></div>{%- if k == 1 -%}<p class="mm-note" id="mmNote"></p>{%- endif -%}</div>{%- endfor -%}
   </div>
   <div class="mm-buy"><p class="pair-price"><b id="pairNow"></b><s id="pairWas"></s></p><button type="button" class="btn btn-primary" id="addSet" data-label="{{ section.settings.button | escape }}">{{ section.settings.button | escape }}</button></div>
-  <script type="application/json" id="pairData">{"off":{{ section.settings.off }},
+  <script type="application/json" id="pairData">{"combos":{%- render 'dd-combos' -%},"off":{{ section.settings.off }},
   "cribs":[{%- assign sep = '' -%}{%- for block in section.blocks -%}{%- assign p = block.settings.crib -%}{%- if p != blank and p.available -%}{{ sep }}{{ p.handle | json }}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%}],
   "dressers":[{%- assign sep = '' -%}{%- for p in section.settings.dressers -%}{%- if p.available -%}{{ sep }}{{ p.handle | json }}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%}],
   "mates":{ {%- assign sep = '' -%}{%- for block in section.blocks -%}{%- assign p = block.settings.crib -%}{%- if p != blank and p.available -%}{{ sep }}{{ p.handle | json }}:{{ block.settings.dresser.handle | default: '' | json }}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%} },

@@ -1,4 +1,6 @@
-<header class="wrap-narrow page-head"><h1 class="disp d2">{{ page.title | escape }}</h1></header><div class="wrap-narrow prose rte" style="padding-bottom:var(--sec)">{{ page.content }}</div>
+{%- if page.handle == 'dresser-comparison-chart' -%}{%- render 'compare-dressers' -%}
+{%- elsif page.handle == 'crib-comparison-chart' -%}{%- render 'compare-cribs' -%}
+{%- else -%}<header class="wrap-narrow page-head"><h1 class="disp d2">{{ page.title | escape }}</h1></header><div class="wrap-narrow prose rte" style="padding-bottom:var(--sec)">{{ page.content }}</div>{%- endif -%}
 
 {% schema %}
 {

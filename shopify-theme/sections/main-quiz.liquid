@@ -1,0 +1,10 @@
+<section class="qz" id="quiz"><div class="wrap qz-top"><a class="link" href="{{ routes.root_url }}">{% render 'svg', name: 'left' %} Exit</a><div class="qz-bar" aria-hidden="true"><i id="qzBar" style="width:0"></i></div><span class="label" id="qzStep"></span></div><div class="wrap qz-body" id="qzBody" aria-live="polite"><h1 class="disp d2">{{ page.title | escape }}</h1></div>
+{%- assign list = "soho-baby-crib-3-in-1-convertible,lala-3-in-1-convertible-crib,bliss-4-in-1-convertible-crib,spirit-8-in-1-convertible-crib,jolly-3-in-1-convertible-crib,soho-5-drawer-nursery-dresser,lala-big-6-drawer-dresser,bliss-6-drawer-nursery-dresser,austin-5-drawer-nursery-dresser,central-park-3-drawer-dresser" | split: ',' -%}
+<script type="application/json" id="qzData">{"products":{ {%- assign sep = '' -%}{%- for h in list -%}{%- assign p = all_products[h] -%}{%- if p.available -%}{{ sep }}{%- render 'bx-product', product: p -%}{%- assign sep = ',' -%}{%- endif -%}{%- endfor -%} },"combos":{%- render 'dd-combos' -%},"mates":{"soho-baby-crib-3-in-1-convertible": "soho-5-drawer-nursery-dresser", "lala-3-in-1-convertible-crib": "lala-big-6-drawer-dresser", "bliss-4-in-1-convertible-crib": "bliss-6-drawer-nursery-dresser", "spirit-8-in-1-convertible-crib": "austin-5-drawer-nursery-dresser", "jolly-3-in-1-convertible-crib": "central-park-3-drawer-dresser"}}</script></section>
+<script src="{{ 'dd-build.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Quiz"
+}
+{% endschema %}

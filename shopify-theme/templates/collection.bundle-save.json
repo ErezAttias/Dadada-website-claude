@@ -1,0 +1,100 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-bundle",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "The crib",
+            "text": "Where every nursery starts.",
+            "products": [
+              "soho-baby-crib-3-in-1-convertible",
+              "lala-3-in-1-convertible-crib",
+              "bliss-4-in-1-convertible-crib",
+              "spirit-8-in-1-convertible-crib",
+              "jolly-3-in-1-convertible-crib"
+            ]
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "The dresser",
+            "text": "34 inches tall, so it doubles as a changing table.",
+            "products": [
+              "soho-5-drawer-nursery-dresser",
+              "austin-5-drawer-nursery-dresser",
+              "bliss-6-drawer-nursery-dresser",
+              "bliss-6-drawer-nursery-dresser-interlock",
+              "merry-6-drawer-dresser",
+              "lala-big-6-drawer-dresser",
+              "central-park-3-drawer-dresser",
+              "austin-3-drawer-dresser",
+              "lala-little-3-drawer-dresser",
+              "soho-5-drawer-nursery-dresser-2"
+            ]
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Sleep",
+            "text": "A mattress made for the crib, and the kit that comes after it.",
+            "products": [
+              "crib-mattress",
+              "moonlight-crib-mattress",
+              "crib-conversion-kit-toddler-bed-rails-1",
+              "crib-conversion-kit-for-jolly-crib-toddler-bed-rail"
+            ]
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Finishing touches",
+            "text": "Sheets, a changing tray and somewhere to put it all.",
+            "products": [
+              "organic-cotton-muslin-crib-sheet-driftwood",
+              "cotton-muslin-crib-sheet-blue-rainbow",
+              "spirit-mini-crib-organic-gauze-fitted-sheet",
+              "changing-tray-for-soho-chicago-dressers",
+              "changing-trays",
+              "changing-tray-for-lala-little-dresser",
+              "storage-baskets"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/dd9-soho-records.webp",
+        "sets": [
+          "harmony-bundle",
+          "the-signature-bundle",
+          "bliss-crib-walnut-dresser-bundle",
+          "bliss-crib-white-natural-dresser-bundle",
+          "soho-merry-set",
+          "soho-noir-set",
+          "austin-lala-nursery-set",
+          "jolly-3-in-1-convertible-crib-free-toddler-rail"
+        ]
+      }
+    },
+    "band": {
+      "type": "quiz-band",
+      "settings": {
+        "link": "shopify://pages/quiz-choosing-the-perfect-baby-crib-and-nursery-dresser"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "band"
+  ]
+}

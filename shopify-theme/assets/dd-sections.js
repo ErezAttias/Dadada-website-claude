@@ -66,7 +66,9 @@
   // mix and match: one whole piece per column. The dresser follows the crib until someone picks a dresser,
   // and its finish follows the crib's finish until someone picks a finish.
   D.section("#pair", function (root) {
-    var data = JSON.parse($("#pairData", root).textContent), P = data.products, O = { cribs: data.cribs, dressers: data.dressers }, M = data.mates, off = data.off;
+    var data = JSON.parse($("#pairData", root).textContent), P = data.products, O = { cribs: data.cribs, dressers: data.dressers }, M = data.mates, off = data.off, C = data.combos || [];
+    function items() { return SLOTS.map(function (s) { var h = s[2][pick[s[1]]], f = P[h].finishes[fin[s[1]]]; return { h: h, k: slug(f.name), id: f.id, price: f.price }; }); }
+    function slug(n) { return n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
     if (!O.cribs.length || !O.dressers.length) return;
     O.cribs.forEach(function (c) { if (O.dressers.indexOf(M[c]) < 0) M[c] = O.dressers[0]; });
     var SLOTS = [["Crib", "c", O.cribs], ["Dr", "d", O.dressers]];
@@ -148,7 +150,8 @@
         show(el, src, k === moved ? dir : 0);
       });
       var ok = P[O.cribs[pick.c]].finishes[fin.c].ok && P[O.dressers[pick.d]].finishes[fin.d].ok, btn = $("#addSet", root);
-      $("#pairWas", root).textContent = off ? money(sub) : ""; $("#pairNow", root).textContent = money(Math.round(sub * (1 - off / 100)));
+      var q = D.quote(items(), off ? [] : C);
+      $("#pairWas", root).textContent = off || q.save ? money(sub) : ""; $("#pairNow", root).textContent = money(off ? Math.round(sub * (1 - off / 100)) : q.total);
       btn.disabled = !ok; btn.textContent = ok ? btn.dataset.label : T.soldOut;
     }
     function swap(k, by) {
@@ -177,7 +180,7 @@
     }, { rootMargin: "900px 0px" });
     pio.observe($(".mm-duo", root));
     
-    $("#addSet", root).addEventListener("click", function () { D.add([{ id: P[O.cribs[pick.c]].finishes[fin.c].id, quantity: 1 }, { id: P[O.dressers[pick.d]].finishes[fin.d].id, quantity: 1 }]); });
+    $("#addSet", root).addEventListener("click", function () { D.add(D.quote(items(), off ? [] : C).add); });
 
   });
   D.section("#homes", function (root) {
