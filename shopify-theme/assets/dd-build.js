@@ -1,5 +1,6 @@
 /* dadada theme · bundle builder, comparison tables, quiz */
-(function () {
+// the section loads this file, which can run before dd-core.js: wait for the page, then register ahead of D.run
+(function (go) { if (window.DD) go(); else document.addEventListener("DOMContentLoaded", go); })(function () {
   "use strict";
   var D = window.DD, $ = D.$, $$ = D.$$, esc = D.esc, money = D.money;
   if (D.built) return; D.built = 1;
@@ -128,4 +129,4 @@
     });
     step();
   });
-})();
+});
