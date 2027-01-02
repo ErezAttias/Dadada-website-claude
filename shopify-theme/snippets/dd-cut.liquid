@@ -2,6 +2,8 @@
 {%- liquid
   assign k = handle | append: "|" | append: finish
   case k
+    when "merry-6-drawer-dresser|default-title"
+      echo "dd-cut-x-merry.webp|0.4"
     when "soho-5-drawer-nursery-dresser|white"
       echo "dd-cut-x-soho5-white.webp|0.4"
     when "soho-5-drawer-nursery-dresser-2|black-natural"
