@@ -67,3 +67,4 @@ a.li-remove { font-size: 13px; text-decoration: underline; margin-inline-start: 
 .cmp-8 { min-width: 1300px; } .cmp-8 thead .h4 { font-size: 15px; white-space: normal; } .cmp-8 thead th { vertical-align: top; } .cmp-8 .btn { font-size: 13px; padding-inline: 4px; }
 .sf-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (max-width: 899px) { .sf-cards { grid-template-columns: minmax(0, 1fr); } } .sf-list { display: grid; gap: 10px; padding-inline-start: 1.1em; }
 .rte .about-flex-text:only-child { width: 100% !important; } .rte .acc-body { padding: 0 0 22px; } .faq-page a { overflow-wrap: anywhere; } .rte iframe[src*="docs.google.com/forms"] { width: 100%; }
+.cmp thead .im.room img { padding: 0; object-fit: cover; mix-blend-mode: normal; }
