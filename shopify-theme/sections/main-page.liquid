@@ -1,13 +1,32 @@
 {%- if page.handle == 'dresser-comparison-chart' -%}{%- render 'compare-dressers' -%}
 {%- elsif page.handle == 'crib-comparison-chart' -%}{%- render 'compare-cribs' -%}
 {%- elsif page.handle == 'our-story' -%}{%- render 'page-story' -%}
+{%- elsif page.handle == 'safety' -%}{%- render 'page-safety' -%}
 {%- elsif page.handle == 'sustainability' -%}{%- render 'page-sustainability' -%}
 {%- elsif page.handle == 'assembly-instructions' -%}{%- render 'page-assembly' -%}
 {%- elsif page.handle == 'assembly-cribs' -%}{%- render 'page-assembly', group: 'cribs' -%}
 {%- elsif page.handle == 'assembly-dressers' -%}{%- render 'page-assembly', group: 'dressers' -%}
 {%- elsif page.handle == 'assembly-toddler' -%}{%- render 'page-assembly', group: 'toddler' -%}
 {%- elsif page.handle == 'assembly-kids' -%}{%- render 'page-assembly', group: 'kids' -%}
-{%- else -%}<header class="wrap-narrow page-head"><h1 class="disp d2">{{ page.title | escape }}</h1></header><div class="wrap-narrow prose rte" style="padding-bottom:var(--sec)">{{ page.content }}</div>{%- endif -%}
+{%- else -%}{%- liquid
+  assign t = page.title
+  assign up = t | upcase
+  if t == up
+    assign t = t | downcase | capitalize
+  endif
+-%}<header class="wrap-narrow page-head"><h1 class="disp d2">{{ t | escape }}</h1></header><div class="wrap-narrow prose rte{% if page.handle == 'faqs' %} faq-page{% endif %}" style="padding-bottom:var(--sec)">{{ page.content }}</div>{%- if page.handle == 'faqs' -%}<script>
+(function () {
+  var box = document.querySelector('.faq-page'), acc = document.createElement('div'), body = null; if (!box) return;
+  acc.className = 'acc';
+  function start(q) { var d = document.createElement('details'), s = document.createElement('summary'); s.textContent = q; body = document.createElement('div'); body.className = 'acc-body rte'; d.append(s, body); acc.append(d); }
+  box.querySelectorAll('li').forEach(function (li) {
+    var b = li.querySelector(':scope > b, :scope > strong'), q = b && b.textContent.trim();
+    if (q && q.slice(-1) === '?') start(q);
+    else if (body && !li.querySelector('li')) { var p = document.createElement('p'); p.innerHTML = li.innerHTML.replace(/(<br>\s*)+$/, ''); if (p.textContent.trim()) body.append(p); }
+  });
+  if (acc.children.length > 3) box.replaceChildren(acc);
+})();
+</script>{%- endif -%}{%- endif -%}
 
 {% schema %}
 {
