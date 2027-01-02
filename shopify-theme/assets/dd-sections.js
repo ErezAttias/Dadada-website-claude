@@ -307,6 +307,8 @@
       $$("[data-addon]:checked", root).forEach(function (c) { items.push({ id: +c.dataset.addon, quantity: 1 }); });
       D.add(items).then(function () { $$("[data-addon]:checked", root).forEach(function (c) { c.checked = false; }); draw(); });
     }
+    // the pre-order app renames the buy button; a finish that is in stock gets its own label back
+    new MutationObserver(function () { var b = $("#pdAdd", root); if (!cur.pre && b.textContent.trim() !== (cur.ok ? T.addToBag + " · " + money(total()) : T.soldOut)) draw(); }).observe($("#pdAdd", root), { childList: true, characterData: true, subtree: true });
     $("#pdForm", root).addEventListener("submit", add); $("#sbAdd", root).addEventListener("click", add);
     var sb = $("#stickyBuy", root), seen = {}, sio = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id] = [e.isIntersecting, e.boundingClientRect.top < 0]; }); var a = seen.pdAdd, g = seen.galMain, vis = !!a && !a[0] && (a[1] || !!g && !g[0] && g[1]); sb.classList.toggle("on", vis); sb.setAttribute("aria-hidden", !vis); $("#sbAdd", root).tabIndex = vis ? 0 : -1; });
     sio.observe($("#pdAdd", root)); sio.observe($("#galMain", root));
